@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 const ctx = vm.createContext({});
-for (const f of ['js/core.js', 'js/units-g2.js', 'js/units-g3.js', 'js/art.js', 'js/figures.js', 'js/book.js', 'js/easy.js', 'js/high.js', 'js/units-h1.js', 'js/units-h2.js', 'js/units-h3.js', 'js/extra.js', 'js/comic.js', 'js/canada.js']) vm.runInContext(readFileSync(new URL('../' + f, import.meta.url), 'utf8'), ctx);
+for (const f of ['js/core.js', 'js/units-g2.js', 'js/units-g3.js', 'js/art.js', 'js/figures.js', 'js/book.js', 'js/easy.js', 'js/high.js', 'js/units-g1.js', 'js/units-h1.js', 'js/units-h2.js', 'js/units-h3.js', 'js/extra.js', 'js/comic.js', 'js/canada.js']) vm.runInContext(readFileSync(new URL('../' + f, import.meta.url), 'utf8'), ctx);
 let n = 0, bad = [];
 for (const u of ctx.MS.units) u.levels.forEach((gen, lv) => {
   for (let i = 0; i < 2000; i++) {
@@ -47,3 +47,9 @@ for (const u of M.units) {
 }
 console.log(`bank: ${M.units.length * 3 * 100} questions, ${short.length} failures`);
 if (short.length) { console.log(short.join('\n')); process.exit(1); }
+
+// 버전: js/version.js 와 CHANGELOG 맨 위 버전이 같은지 (업데이트 버튼이 이 숫자를 사용)
+const read = f => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
+const app = /APP_VERSION = '(\d+\.\d+\.\d+)'/.exec(read('js/version.js'))?.[1], log = /^## v(\d+\.\d+\.\d+)/m.exec(read('CHANGELOG.md'))?.[1];
+console.log(`version ${app}`);
+if (!app || app !== log) { console.log(`js/version.js ${app} != CHANGELOG ${log}`); process.exit(1); }

@@ -3,6 +3,16 @@
 (function (G) {
   const none = (ko, en) => ['', ko, en];
   G.MS.canada = {
+    g1u1: ['Grade 6–7', '소인수, 거듭제곱(Number)', 'Prime factors, powers'],
+    g1u2: ['Grade 7–8', '정수와 분수의 계산(Number)', 'Integer and fraction operations'],
+    g1u3: ['Grade 7–8', '문자와 식(Algebra)', 'Algebraic expressions'],
+    g1u4: ['Grade 7–8', '방정식(Equations)', 'Solving equations'],
+    g1u5: ['Grade 6–8', '좌표평면·정비례, 반비례는 거의 없음', 'Coordinates and proportion; little inverse variation'],
+    g1u6: ['Grade 8', '평행선과 각(Geometry)', 'Angles and parallel lines'],
+    g1u7: ['Grade 7–8 (일부)', '작도와 합동 조건은 조금만 다뤄요', 'Partly: little on constructions and congruence tests'],
+    g1u8: ['Grade 7–8', '다각형의 각, 원의 둘레와 넓이', 'Polygon angles, circles'],
+    g1u9: ['Grade 7 → MTH1W', '기둥은 7학년, 뿔과 구는 9학년', 'Prisms and cylinders Gr 7; cones and spheres Gr 9'],
+    g1u10: ['Grade 7–8', '대푯값과 도수분포(Data)', 'Averages and frequency tables'],
     g2u1: ['Grade 9 · MTH1W', '수와 연산(Number)', 'Number'],
     g2u2: ['Grade 9 · MTH1W', '지수법칙·식 계산(Algebra)', 'Exponent laws, algebra'],
     g2u3: ['Grade 9 · MTH1W', '부등식(Algebra)', 'Inequalities'],

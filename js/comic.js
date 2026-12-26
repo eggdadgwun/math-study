@@ -1,6 +1,16 @@
 /* 그림으로 따라 풀기: 4칸 만화 / picture-by-picture worked examples  [그림, 식, 한국어, English] */
 (function (G) {
   G.MS.comic = {
+    g1u1: [['🍪', '12, 18', '쿠키 12개와 사탕 18개.', '12 cookies, 18 sweets.'], ['🔨', '2^2 × 3, 2 × 3^2', '소수 블록으로 쪼개요.', 'Break into primes.'], ['🤝', '2 × 3', '둘 다 가진 블록만!', 'Only the shared ones!'], ['🎉', '6', '최대 6봉지로 똑같이!', 'Up to 6 equal bags!']],
+    g1u2: [['🌡️', '-3 °C', '아침은 영하 3도.', '3 below zero.'], ['☀️', '+5', '낮에 5도 올랐어요.', 'It rises by 5.'], ['👣', '-3 → 0 → +2', '오른쪽으로 다섯 걸음!', 'Five steps right!'], ['🎉', '(-3) + (+5) = 2', '낮은 영상 2도.', 'Now 2 °C.']],
+    g1u3: [['🎁', 'x', '상자 속 구슬은 몇 개?', 'How many inside?'], ['📦', '3x + 2', '상자 3개와 구슬 2개.', '3 boxes and 2 more.'], ['🔓', 'x = 4', '열어 보니 4개!', 'Open it: four!'], ['🎉', '3 × 4 + 2 = 14', '모두 14개!', '14 in all!']],
+    g1u4: [['⚖️', '2x + 1 = 7', '저울이 평평해요.', 'The scale is level.'], ['➖', '2x = 6', '양쪽에서 1개씩 빼요.', 'Take 1 off each side.'], ['➗', 'x = 3', '양쪽을 반으로!', 'Halve both sides!'], ['🎉', '2 × 3 + 1 = 7 ✓', '넣어서 확인!', 'Check it!']],
+    g1u5: [['🥖', 'x개, y원 / y won', '빵 1개에 500원.', 'One roll is 500 won.'], ['🧾', '1→500, 2→1000', '2배 사면 값도 2배!', 'Twice as many, twice the cost!'], ['📍', '(1, 500), (2, 1000)', '점을 찍어요.', 'Plot the points.'], ['📈', 'y = 500x', '원점을 지나는 직선!', 'A line through the origin!']],
+    g1u6: [['✂️', '∠a = 50°', '가위를 50° 벌렸어요.', 'Scissors open 50°.'], ['👀', '∠b = 50°', '마주 보는 쪽도 50°!', 'The opposite side too!'], ['📏', '180°', '날 하나는 일직선.', 'One blade is a line.'], ['🎉', '180° − 50° = 130°', '이웃한 각은 130°!', 'Next to it: 130°!']],
+    g1u7: [['📐', 'AB = DE', '한 변이 같아요.', 'One side matches.'], ['📏', 'BC = EF', '다른 한 변도 같아요.', 'Another side too.'], ['🔺', '∠B = ∠E', '사이에 낀 각도 같아요.', 'And the angle between.'], ['👯', '△ABC≡△DEF', 'SAS! 완전 쌍둥이.', 'SAS! Perfect twins.']],
+    g1u8: [['🍕', 'r = 6', '반지름 6인 피자.', 'A pizza of radius 6.'], ['🔪', '60°', '60° 조각을 잘라요.', 'Cut a 60° slice.'], ['🧮', '{60|360} = {1|6}', '전체의 6분의 1!', 'One sixth of it!'], ['🎉', '36π × {1|6} = 6π', '조각의 넓이는 6π.', 'The slice is 6π.']],
+    g1u9: [['🥫', 'r = 3, h = 4', '원기둥 컵이에요.', 'A cylinder cup.'], ['⭕', 'π × 3^2 = 9π', '바닥 넓이부터.', 'Base area first.'], ['⬆️', '9π × 4 = 36π', '높이만큼 쌓아요.', 'Stack it up.'], ['🍦', '36π ÷ 3 = 12π', '원뿔은 그 3분의 1!', 'A cone is a third!']],
+    g1u10: [['👟', '5, 1, 3, 9, 3', '운동화 켤레 수.', 'Pairs of shoes.'], ['↔️', '1, 3, 3, 5, 9', '작은 것부터 줄 세워요.', 'Line them up.'], ['🎯', '3', '가운데가 중앙값!', 'The middle: median!'], ['➗', '21 ÷ 5 = 4.2', '똑같이 나누면 평균.', 'Share equally: mean.']],
     g2u1: [['🍫', '{3|11}', '초콜릿 3개를 11명이 나눠요.', 'Share 3 bars among 11.'], ['🔁', '0.272727…', '나눠 보니 27이 계속 나와요!', 'Divide: 27 keeps coming back!'], ['✂️', '100x − x = 27', '같은 꼬리끼리 빼서 싹둑!', 'Subtract to snip the tail!'], ['🎉', 'x = {27|99} = {3|11}', '원래 분수로 돌아왔어요.', 'Back to the fraction.']],
     g2u2: [['📦', 'a^2 × a^3', '상자 두 개를 만났어요.', 'Two boxes meet.'], ['🔍', '(a a) × (a a a)', '열어 보면 a가 몇 개?', 'Open them: how many a’s?'], ['🖐️', '1,2,3,4,5', '세어 보니 5개!', 'Count: five!'], ['🎉', 'a^5', '그래서 지수는 더해요.', 'So add the exponents.']],
     g2u3: [['⚖️', '−2x > 6', '기울어진 저울이에요.', 'A tilted scale.'], ['➗', '÷ (−2)', '음수로 나누려고 해요.', 'Divide by a negative.'], ['🔄', '> → <', '저울이 홱 뒤집혀요!', 'The scale flips!'], ['🎉', 'x < −3', '−4를 넣어 확인: 8 > 6 ✓', 'Check −4: 8 > 6 ✓']],

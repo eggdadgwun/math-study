@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.2.0 - 2026-12-25
+- 새 버전이 나오면 "업데이트가 있어요" 버튼 표시 / update button
+- 중1 10개 단원 추가: 그림 개념, 초/중/상급, 100문항 문제은행 / Grade 7 units
+
 ## v1.1.0 - 2026-12-25
 - 그림 중심 새 화면, 문제집 방식 구성 / picture-first redesign
 - 고1~고3 22개 단원 추가 / high school units

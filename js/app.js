@@ -29,7 +29,7 @@
 
   /* ---------- 문제 / questions ---------- */
   const unit = id => MS.units.find(u => u.id === id);
-  const GRADES = [2, 3, 4, 5, 6];
+  const GRADES = [1, 2, 3, 4, 5, 6];
   const gname = g => (g <= 3 ? T('중' + g, 'Grade ' + (g + 6)) : T('고' + (g - 3), 'Grade ' + (g + 6)));
   MS.units.forEach(u => { if (!u.course) u.course = MS.L(u.term + '학기', 'Semester ' + u.term); });
   const courses = g => MS.units.filter(u => u.grade === g).reduce((a, u) => (a.some(c => c.ko === u.course.ko) ? a : a.concat(u.course)), []);

@@ -85,7 +85,7 @@
 
   /* 각 수준의 생성기를 묶기. q.v = 유형 번호(비슷한 문제 생성에 사용) */
   for (const u of MS.units) u.levels = u.levels.map((base, l) => {
-    const list = [base].concat(X[u.id + '.' + (l + 1)] || []);
+    const list = [].concat(base, X[u.id + '.' + (l + 1)] || []); // base: 생성기 하나 또는 배열
     return v => { const i = v === undefined || !list[v] ? int(0, list.length - 1) : v; return Object.assign(list[i](), { v: i }); };
   });
 

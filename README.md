@@ -1,9 +1,9 @@
 # 수학 스터디 · Math Study
 
-중2~고3 수학 학습 웹앱 (2022 개정 교육과정, 한국어/English)
+중1~고3 수학 학습 웹앱 (2022 개정 교육과정, 한국어/English)
 
 ## 기능
-- 38개 단원: 그림 개념카드 + 4칸 그림 풀이, 유형·서술형·단원 마무리
+- 48개 단원: 그림 개념카드 + 4칸 그림 풀이, 유형·서술형·단원 마무리
 - 단원 × 초/중/상급마다 100문항 문제은행
 - 틀리면 자세한 해설과 비슷한 문제 자동 생성 (API 키 필요 없음)
 - 실전 시험, 오답노트, 학습 기록
@@ -54,6 +54,10 @@ API 키는 코드나 저장소 파일에 절대 넣지 마세요. 모델은 `GEM
 
 ## 버전 관리
 작업은 브랜치에서 하고 main에 merge, 배포할 때 태그(`v1.1.0`)를 붙이고 `CHANGELOG.md`를 갱신합니다.
+배포할 때마다 `js/version.js` 의 숫자를 올리세요. 그래야 학생 화면에 **업데이트가 있어요** 버튼이 뜹니다.
+- 웹주소로 열었을 때: 버튼을 누르면 새 버전으로 다시 열립니다. 기록은 그대로입니다.
+- 파일로 열었을 때: GitHub의 최신 버전과 비교하고, 버튼을 누르면 새 ZIP 파일을 받습니다. 압축을 풀어 기존 폴더에 덮어쓰세요.
+- 버전 파일만 읽으며 학생 정보는 보내지 않습니다.
 
 ## 테스트
 ```bash
@@ -61,4 +65,4 @@ node tests/test.mjs
 ```
 
 ---
-**English:** Static bilingual math study app (Korean grades 8–12). Open `index.html`. The student app never calls an AI API; a parent can use `tools/parent.html` or `tools/generate.mjs` with their own key to make reviewed Gemini questions.
+**English:** Static bilingual math study app (Korean grades 7–12). Open `index.html`. The student app never calls an AI API; a parent can use `tools/parent.html` or `tools/generate.mjs` with their own key to make reviewed Gemini questions.

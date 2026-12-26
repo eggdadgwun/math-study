@@ -17,7 +17,7 @@ import { createInterface } from 'node:readline';
 
 const arg = (name, def) => { const i = process.argv.indexOf('--' + name); return i > 0 ? process.argv[i + 1] : def; };
 const ctx = vm.createContext({});
-for (const f of ['core', 'units-g2', 'units-g3', 'art', 'figures', 'book', 'easy', 'high', 'units-h1', 'units-h2', 'units-h3', 'extra']) vm.runInContext(readFileSync(new URL(`../js/${f}.js`, import.meta.url), 'utf8'), ctx);
+for (const f of ['core', 'units-g2', 'units-g3', 'art', 'figures', 'book', 'easy', 'high', 'units-g1', 'units-h1', 'units-h2', 'units-h3', 'extra']) vm.runInContext(readFileSync(new URL(`../js/${f}.js`, import.meta.url), 'utf8'), ctx);
 const units = ctx.MS.units;
 
 const gradeName = g => (g <= 3 ? '중' + g : '고' + (g - 3));

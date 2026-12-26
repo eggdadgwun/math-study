@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://raw.githubusercontent.com/eggdadgwun/math-study/">
 <title>수학 스터디 · Math Study</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -13,9 +13,11 @@
   <span id="me"></span>
   <select id="user" aria-label="student"></select>
   <button id="lang"></button>
+  <button id="update" hidden></button>
   <nav id="nav"></nav>
 </header>
 <main id="app"></main>
+<script src="js/version.js"></script>
 <script src="js/core.js"></script>
 <script src="js/units-g2.js"></script>
 <script src="js/units-g3.js"></script>
@@ -24,6 +26,7 @@
 <script src="js/book.js"></script>
 <script src="js/easy.js"></script>
 <script src="js/high.js"></script>
+<script src="js/units-g1.js"></script>
 <script src="js/units-h1.js"></script>
 <script src="js/units-h2.js"></script>
 <script src="js/units-h3.js"></script>
@@ -32,5 +35,6 @@
 <script src="js/canada.js"></script>
 <script src="data/ai-questions.js"></script>
 <script src="js/app.js"></script>
+<script src="js/update.js"></script>
 </body>
 </html>
