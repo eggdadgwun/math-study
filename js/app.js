@@ -18,13 +18,20 @@
 
   /* ---------- 수식 표시 / math formatting (입력은 항상 escape) ---------- */
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  /* 적분 기호: ∫[a, b] 는 교과서처럼 길게 그리고 위끝·아래끝을 붙임. [F]⟨a, b⟩ 는 대입 괄호 */
+  const INT = '<svg class="isign" viewBox="0 0 24 60" aria-hidden="true"><path d="M21.5 8.5C21.5 3.5 15.5 1.5 13.2 9C11.6 14.5 12.6 24 11.8 34C11.2 43 10.8 47 9.6 51.5C7.6 58.5 2 56.5 2.5 51.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M12.6 14C13.4 24 11.6 36 10.9 46" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="20.6" cy="9" r="2.6" fill="currentColor"/><circle cx="3.4" cy="51" r="2.6" fill="currentColor"/></svg>';
+  const limits = (lo, hi) => { const m = t => t.trim().replace(/^-/, '−'); return '<span class="lims"><span>' + m(hi) + '</span><span>' + m(lo) + '</span></span>'; };
+  const integrals = s => s
+    .replace(/∫\[([^,\]]*),([^\]]*)\]\s*/g, (_, lo, hi) => '<span class="intg" role="img" aria-label="' + T(lo.trim() + '부터 ' + hi.trim() + '까지 적분', 'integral from ' + lo.trim() + ' to ' + hi.trim()) + '">' + INT + limits(lo, hi) + '</span>')
+    .replace(/∫\s*/g, '<span class="intg" role="img" aria-label="' + T('적분', 'integral') + '">' + INT + '</span>')
+    .replace(/\[([^\[\]]*)\]⟨([^,⟩]*),([^⟩]*)⟩/g, (_, f, lo, hi) => '<span class="evl"><span class="evb">' + f + '</span>' + limits(lo, hi) + '</span>');
   const fmt = v => {
     let s = esc(P(v));
     s = s.replace(/√\(([^()]*)\)/g, '√<span class="ov">$1</span>');
     s = s.replace(/\^\(([^()]*)\)/g, '<sup>$1</sup>').replace(/\^(-?\d+|[a-z])/g, '<sup>$1</sup>').replace(/log_(\d+|[a-z])/g, 'log<sub>$1</sub>');
     s = s.replace(/⟦([^⟧]*)⟧/g, (_, m) => '<span class="mat">' + m.split(';').map(r => '<span>' + r.split(',').map(x => '<i>' + x + '</i>').join('') + '</span>').join('') + '</span>');
     s = s.replace(/\{([^{}|]+)\|([^{}|]+)\}/g, '<span class="fr"><span>$1</span><span>$2</span></span>');
-    return s.replace(/(^|[\s(=,|>±])-(?=[\d\w√(<])/g, '$1−').replace(/ - /g, ' − ').replace(/\n/g, '<br>');
+    return integrals(s.replace(/(^|[\s(=,|>±])-(?=[\d\w√(<])/g, '$1−').replace(/ - /g, ' − ').replace(/\n/g, '<br>'));
   };
 
   /* ---------- 문제 / questions ---------- */
@@ -329,7 +336,7 @@
     const d = me();
     const week = Array.from({ length: 7 }, (_, i) => { const x = new Date(); x.setDate(x.getDate() - 6 + i); return { n: d.days[x.getFullYear() + '-' + (x.getMonth() + 1) + '-' + x.getDate()] || 0, l: (x.getMonth() + 1) + '/' + x.getDate() }; });
     const max = Math.max(20, ...week.map(w => w.n));
-    app.innerHTML = '<section class="card center"><div class="avatars">' + [0, 1, 2, 3].map(i => '<button data-ava="' + i + '" class="' + (ava(db.cur) === i ? 'on' : '') + '">' + A.avatar(i) + '</button>').join('') + '</div><p><input id="name" maxlength="30" value="' + esc(db.users[db.cur].name) + '"> <button id="rename">' + T('저장', 'Save') + '</button></p></section>' +
+    app.innerHTML = '<section class="card center"><div class="avatars">' + A.AVATARS.map(([, k, e], i) => '<button data-ava="' + i + '" title="' + T(k, e) + '" aria-label="' + T(k, e) + '" class="' + (ava(db.cur) === i ? 'on' : '') + '">' + A.avatar(i) + '</button>').join('') + '</div><p><input id="name" maxlength="30" value="' + esc(db.users[db.cur].name) + '"> <button id="rename">' + T('저장', 'Save') + '</button></p></section>' +
       '<section class="card"><h4>📊 ' + T('최근 7일', 'Last 7 days') + '</h4><div class="week">' + week.map(w => '<div><b>' + w.n + '</b><i style="height:' + Math.round(90 * w.n / max) + 'px"></i><small>' + w.l + '</small></div>').join('') + '</div></section>' +
       '<section class="card"><h4>🏅 ' + T('배지', 'Badges') + '</h4><div class="badges">' + badges().map(([i, n, ok]) => '<div class="' + (ok ? 'on' : '') + '"><span>' + i + '</span>' + n + '</div>').join('') + '</div></section>' +
       '<section class="card"><h4>🗺️ ' + T('단원별 기록', 'By unit') + '</h4>' + gradeTabs() + MS.units.filter(u => u.grade === gradeTab).map(u => '<div class="row">' + A.icon(u.id, 'icon small') + '<div class="grow">' + esc(P(u.title)) + [0, 1, 2].map(l => { const s = d.stats[u.id + ':' + l], v = s ? Math.round(100 * s.right / s.total) : 0; return '<div class="meter"><small>' + T(...LEVELS[l]) + '</small><span class="bar l' + l + '"><i style="width:' + v + '%"></i></span><small>' + (s ? v + '%' : '—') + '</small></div>'; }).join('') + '</div></div>').join('') + '</section>' +
@@ -347,6 +354,12 @@
     ({ unit: () => unitView(arg), mock, wrong, progress, play }[page] || home)();
     window.scrollTo(0, 0);
   }
+  /* 그림을 누르면 화면 가득 크게 보기 */
+  document.addEventListener('click', e => {
+    const big = document.querySelector('.zoom'); if (big) { big.remove(); return; }
+    const pic = e.target.closest('svg.pic:not(.trophy)'); if (!pic || pic.closest('button,summary')) return;
+    const box = document.createElement('div'); box.className = 'zoom'; box.innerHTML = pic.outerHTML + '<p>' + T('아무 곳이나 누르면 닫혀요', 'Tap anywhere to close') + '</p>'; document.body.appendChild(box);
+  });
   document.getElementById('lang').onclick = () => { db.lang = db.lang === 'ko' ? 'en' : 'ko'; save(); header(); if (location.hash === '#/play') play(); else route(); };
   gradeTab = db.users[db.cur].grade || 2;
   document.getElementById('user').onchange = e => { db.cur = +e.target.value; gradeTab = db.users[db.cur].grade || 2; save(); stop(); session = null; go('#/'); };

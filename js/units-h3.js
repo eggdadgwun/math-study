@@ -77,7 +77,7 @@
     levels: [
       () => { const k = int(3, 12); return withPic(mc(L('∫[0, ln ' + k + '] e^x dx 의 값은?', 'Evaluate ∫[0, ln ' + k + '] e^x dx.'), String(k - 1), [String(k), String(k + 1), String(k - 2)], L('e^(ln ' + k + ') − e^0 = ' + (k - 1), 'e^(ln ' + k + ') − e^0 = ' + (k - 1))), graph([Math.exp], { x: [-1, 3], y: [-1, 14], shade: [Math.exp, 0, Math.log(k)] })); },
       () => { const a = int(1, 5), v = frac((1 + a) ** 3 - a ** 3, 3); return withPic(mc(L('∫[0, 1] 2x(x^2 + ' + a + ')^2 dx 의 값은?', 'Evaluate ∫[0, 1] 2x(x^2 + ' + a + ')^2 dx.'), v, [frac((1 + a) ** 3, 3), String((1 + a) ** 3 - a ** 3), frac((1 + a) ** 2 - a * a, 2), frac((1 + a) ** 3 + a, 3)], L('t = x^2 + ' + a + ': ∫[' + a + ', ' + (a + 1) + '] t^2 dt', 't = x^2 + ' + a + ': ∫[' + a + ', ' + (a + 1) + '] t^2 dt')), flow('t = x² + ' + a, 'dt = 2x dx')); },
-      () => { const k = int(2, 9); return withPic(mc(L('∫[1, e] ' + k + ' ln x dx 의 값은?', 'Evaluate ∫[1, e] ' + k + ' ln x dx.'), String(k), [k + 'e', k + '(e − 1)', String(k + 1), String(k - 1)], L(k + '[x ln x − x] = ' + k, k + '[x ln x − x] = ' + k)), graph([x => k * Math.log(x)], { x: [-1, 4], y: [-4, 14], shade: [x => k * Math.log(x), 1, Math.E] })); }
+      () => { const k = int(2, 9); return withPic(mc(L('∫[1, e] ' + k + ' ln x dx 의 값은?', 'Evaluate ∫[1, e] ' + k + ' ln x dx.'), String(k), [k + 'e', k + '(e − 1)', String(k + 1), String(k - 1)], L(k + '[x ln x − x]⟨1, e⟩ = ' + k, k + '[x ln x − x]⟨1, e⟩ = ' + k)), graph([x => k * Math.log(x)], { x: [-1, 4], y: [-4, 14], shade: [x => k * Math.log(x), 1, Math.E] })); }
     ] });
 
   add({ id: 'h3u7', grade: 6, course: GE, title: L('이차곡선', 'Conic Sections'), sign: ['#c9f2e1', '⬭', 'conics'],

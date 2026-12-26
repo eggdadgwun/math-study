@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 const ctx = vm.createContext({});
-for (const f of ['js/core.js', 'js/units-g2.js', 'js/units-g3.js', 'js/art.js', 'js/figures.js', 'js/book.js', 'js/easy.js', 'js/high.js', 'js/units-g1.js', 'js/units-h1.js', 'js/units-h2.js', 'js/units-h3.js', 'js/extra.js', 'js/comic.js', 'js/canada.js']) vm.runInContext(readFileSync(new URL('../' + f, import.meta.url), 'utf8'), ctx);
+for (const f of ['js/core.js', 'js/units-g2.js', 'js/units-g3.js', 'js/art.js', 'js/figures.js', 'js/book.js', 'js/easy.js', 'js/high.js', 'js/units-g1.js', 'js/units-h1.js', 'js/units-h2.js', 'js/units-h3.js', 'js/extra.js', 'js/geo.js', 'js/comic.js', 'js/canada.js']) vm.runInContext(readFileSync(new URL('../' + f, import.meta.url), 'utf8'), ctx);
 let n = 0, bad = [];
 for (const u of ctx.MS.units) u.levels.forEach((gen, lv) => {
   for (let i = 0; i < 2000; i++) {
@@ -31,6 +31,21 @@ for (const u of M.units) {
     }
   });
 }
+// 도형 그림: 표에 있는 유형마다 실제로 그려지고 글자가 그림 밖으로 나가지 않는지
+const drawn = new Set();
+for (const u of M.units) u.levels.forEach((gen, level) => {
+  for (let i = 0; i < 600; i++) {
+    const q = Object.assign(gen(), { unit: u.id, level }), key = `${u.id}.${level}.${q.v}`;
+    if (!M.geoKeys.includes(key)) continue;
+    try {
+      const s = M.geoFig(q); if (s === null) continue;
+      drawn.add(key);
+      const out = [...s.matchAll(/<text x="([^"]+)" y="([^"]+)"/g)].some(m => !(m[1] >= 4 && m[1] <= 356 && m[2] >= 8 && m[2] <= 228));
+      if (out || /undefined|NaN|Infinity|null/.test(s)) throw new Error('bad drawing');
+    } catch (e) { pics.push(`${key}: ${e.message}: ${q.q.ko}`); break; }
+  }
+});
+for (const k of M.geoKeys) if (!drawn.has(k)) pics.push(k + ' never drawn');
 console.log(`pictures checked, ${pics.length} failures`);
 if (pics.length) { console.log(pics.join('\n')); process.exit(1); }
 

@@ -37,7 +37,7 @@ button:active{transform:translateY(3px);box-shadow:none}button:disabled{cursor:d
 .bar{display:block;width:100%;height:9px;background:#eef0f6;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:#35c28f}.bar.l1 i{background:#4f7cff}.bar.l2 i{background:#8b6cf6}
 .back{font-weight:700;text-decoration:none}
 .unithead{display:flex;gap:14px;align-items:center;margin-top:8px}
-.pic{display:block;width:100%;max-width:460px;margin:8px auto;background:#fbfcff;border:2px dashed #dfe5f5;border-radius:18px;font-family:inherit}
+.pic{display:block;width:100%;max-width:600px;margin:8px auto;cursor:zoom-in;background:#fbfcff;border:2px dashed #dfe5f5;border-radius:18px;font-family:inherit}
 .trophy{max-width:260px;background:none;border:0}
 .num{display:inline-block;background:var(--accent);color:#fff;border-radius:20px;padding:0 10px;margin-right:8px;font-size:.85em;font-weight:800}
 .concept{font-size:1.02em}
@@ -63,7 +63,7 @@ details.good{background:var(--good)}details.bad{background:var(--bad)}summary{cu
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
 @media(prefers-reduced-motion:reduce){.owl{animation:none}.confetti{display:none}}
 .row{display:flex;gap:12px;align-items:flex-start;margin:10px 0}.row p{margin:0}
-.avatars{display:flex;justify-content:center;gap:8px}.avatars button{padding:4px}.avatars .on{border-color:var(--accent);background:#e8ebff}.avatars .ava{width:56px;height:56px;display:block}
+.avatars{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.avatars button{padding:4px}.avatars .on{border-color:var(--accent);background:#e8ebff}.avatars .ava{width:56px;height:56px;display:block}
 .week{display:flex;gap:6px;align-items:flex-end;height:140px}.week div{flex:1;text-align:center}.week i{display:block;background:linear-gradient(#8b6cf6,#4f9dff);border-radius:8px 8px 0 0;min-height:3px}
 .badges{display:grid;gap:8px;grid-template-columns:repeat(4,1fr)}.badges div{text-align:center;font-size:.8em;border-radius:16px;padding:8px 2px;background:#f1f2f6;filter:grayscale(1);opacity:.55}.badges div.on{background:#fff1c2;filter:none;opacity:1;font-weight:700}.badges span{display:block;font-size:2em}
 .meter{display:grid;grid-template-columns:90px 1fr 44px;gap:6px;align-items:center}
@@ -89,3 +89,9 @@ details.good{background:var(--good)}details.bad{background:var(--bad)}summary{cu
 .steps{padding-left:18px}.steps li{margin:14px 0}.steps svg{max-width:100%;height:auto}.vs{display:flex;flex-wrap:wrap;gap:8px}.vs span{padding:6px 10px;border-radius:12px;background:#ffe3e3}.vs .o{background:#dcf7e6}
 
 .ca{display:block;font-size:.72em;font-weight:700;color:#b3261e;background:#fff0ef;border-radius:10px;padding:2px 8px;margin:4px auto;width:fit-content;max-width:100%}.ca i{display:block;font-style:normal;font-weight:400;color:#555}
+
+.pics{display:flex;flex-wrap:wrap;gap:8px}.pics>.pic{flex:1 1 260px;min-width:0}
+.zoom{position:fixed;inset:0;z-index:50;background:#fffdf6;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;cursor:zoom-out}.zoom .pic{max-width:none;width:min(96vw,140vh);max-height:86vh;cursor:zoom-out}.zoom p{margin:10px 0 0;font-weight:700}
+.intg{display:inline-flex;align-items:stretch;vertical-align:middle;height:2.9em;margin:0 .22em 0 .1em}.isign{height:100%;width:1.16em;display:block;flex:none}
+.lims{display:inline-flex;flex-direction:column;justify-content:space-between;font-size:.68em;line-height:1.15;font-weight:700;white-space:nowrap}.intg .lims{margin-left:.05em}.intg .lims>span:last-child{margin-left:-.75em}
+.evl{display:inline-flex;align-items:stretch;vertical-align:middle;margin:0 .2em}.evb{border:solid currentColor;border-width:0 2px;padding:.45em .35em;position:relative}.evb::before,.evb::after{content:"";position:absolute;left:0;right:0;height:100%;top:0;pointer-events:none;background:linear-gradient(currentColor,currentColor) 0 0/5px 2px no-repeat,linear-gradient(currentColor,currentColor) 0 100%/5px 2px no-repeat,linear-gradient(currentColor,currentColor) 100% 0/5px 2px no-repeat,linear-gradient(currentColor,currentColor) 100% 100%/5px 2px no-repeat}.evl .lims{margin-left:.25em}

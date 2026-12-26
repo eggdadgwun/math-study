@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.5.0 - 2026-12-25
+- 도형 그림을 크고 정확하게: 각의 호와 크기, 직각, 같은 변, 꼭짓점 이름 표시. 그림을 누르면 화면 가득 확대 / larger, to-scale figures with angle marks, tap to zoom
+- 정적분 기호를 교과서처럼 표시하고 넓이 그래프 추가 / textbook-style integral signs with area graphs
+- 학생 아이콘 12개 (거북이 등 8개 추가) / 12 avatars including a turtle
+
 ## v1.4.0 - 2026-12-25
 - 실전 시험 4~6회 추가: 범위마다 모두 6회 / three more fixed exams per scope
 
