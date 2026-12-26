@@ -193,7 +193,7 @@
     'g1u7.2.0': n => open3(n[0], n[1], 'x'),
     'g1u7.2.1': (n, s) => square(n[0], s.includes('∠BFC의')),
     'g1u7.2.2': n => { const a = n[0], r = sin(a) / sin(60 - a), P = { A: [0, 0], B: [1, 0], C: [1 + r, 0], D: [0.5, sin(60)], E: [1 + r / 2, r * sin(60)] }; return fig(P, [poly(['A', 'B', 'D']), poly(['B', 'C', 'E'], '#ffd3e0'), seg('A', 'E', { col: RED }), seg('C', 'D', { col: RED }), ang('A', 'B', 'E', deg(a), { r: 30 }), ang('C', 'B', 'D', '?', { r: 30, col: '#4f7cff' })], { at: { A: [-8, 18], B: [0, 19], C: [8, 18], D: [-8, -14], E: [8, -14] }, pad: 34 }); },
-    'g1u8.0.0': (n, s) => { const k = n[0]; if (k > 14) return null; const P = {}; for (let i = 0; i < k; i++) P['p' + i] = on(90 + 360 * i / k); const ks = Object.keys(P); return fig(P, [poly(ks, C.mint)].concat(s.includes('대각선') ? ks.slice(2, -1).map(q => seg('p0', q, { col: RED, w: 2.5 })) : ks.map((q, i) => ang(q, ks[(i + 1) % k], ks[(i + k - 1) % k], '', { r: 16 }))).concat(ks.map(q => dot(q, INK)), [at([0, -0.15], k + '각형', { size: 20 })]), { groups: [ks], pad: 16 }); },
+    'g1u8.0.0': (n, s) => { const k = n[0]; const many = k > 14, P = {}; for (let i = 0; i < k; i++) P['p' + i] = on(90 + 360 * i / k); const ks = Object.keys(P); return fig(P, [poly(ks, C.mint)].concat(many ? [] : s.includes('대각선') ? ks.slice(2, -1).map(q => seg('p0', q, { col: RED, w: 2.5 })) : ks.map((q, i) => ang(q, ks[(i + 1) % k], ks[(i + k - 1) % k], '', { r: 16 }))).concat(many ? [] : ks.map(q => dot(q, INK)), [at([0, -0.15], k + '각형', { size: 20 })]), { groups: [ks], pad: 16 }); },
     'g1u8.0.1': n => { const P = triAng(n[0], n[1]); P.x = [1.45, 0]; return tri(P, [seg('C', 'x', { col: BLUE, dash: true }), ang('A', 'B', 'C', deg(n[0])), ang('B', 'A', 'C', deg(n[1])), ang('C', 'A', 'x', '?', { col: '#4f7cff' })], { at: { C: [0, 20] } }); },
     'g1u8.1.0': (n, s) => /^정/.test(s) ? (n[0] > 12 ? corner(360 / n[0], '?', '').replace('>n = ?<', '>정' + n[0] + '각형<').replace('width="64"', 'width="64" opacity="0"') : (() => { const k = n[0], P = {}; for (let i = 0; i < k; i++) P['p' + i] = on(90 + 360 * i / k); const ks = Object.keys(P); return fig(P, [poly(ks, C.mint)].concat(ks.map(q => dot(q, INK)), [ang('p0', 'p1', 'p' + (k - 1), '?'), at([0, -0.2], '정' + k + '각형', { size: 19 })]), { groups: [ks], pad: 16 }); })()) : s.includes('외각') ? corner(n[0], '', deg(n[0])) : corner(180 - n[0], deg(n[0]), ''),
     'g1u8.1.1': (n, s) => sector(n[1], deg(n[1]), n[0] + ' cm', s.includes('호의') ? '?' : ''),
@@ -252,6 +252,7 @@
     'h3u9.1.0': n => grid([11, 7], { vec: [[n[0], n[1], 'a', BLUE], [n[2], n[3], 'b', RED]] })
   };
   MS.geoKeys = Object.keys(Q);
+  MS.geoKit = { Q, W, H, word, mark, M, f1, dash, terms, nice, INK, BLUE, RED, ORG, SKY };
   MS.geoFig = q => {
     const s = q.q.ko, f = Q[q.unit + '.' + q.level + '.' + (q.v || 0)];
     return f ? f((s.match(/-?\d+/g) || []).map(Number), s) : null;

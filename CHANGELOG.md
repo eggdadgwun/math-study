@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.6.0 - 2026-12-25
+- 아이콘만 나오던 계산·함수·확률·이차곡선 문제에 그림 추가 / pictures for number, function, probability and conic questions
+
 ## v1.5.0 - 2026-12-25
 - 도형 그림을 크고 정확하게: 각의 호와 크기, 직각, 같은 변, 꼭짓점 이름 표시. 그림을 누르면 화면 가득 확대 / larger, to-scale figures with angle marks, tap to zoom
 - 정적분 기호를 교과서처럼 표시하고 넓이 그래프 추가 / textbook-style integral signs with area graphs
