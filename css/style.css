@@ -98,8 +98,10 @@ details.good{background:var(--good)}details.bad{background:var(--bad)}summary{cu
 .order{display:flex;gap:6px;margin:14px 0 -4px}.order button{flex:1;padding:8px 6px;font-weight:700}.order .on{background:#b3261e;border-color:#b3261e;color:#fff}
 .small{font-size:.84em;margin:0 4px}.grades{flex-wrap:wrap}.grades button{flex:1 1 auto;white-space:nowrap}
 .parts button{font-size:.9em}.topic{border-top:2px dashed var(--line);padding:10px 0}.topic h5{font-size:1.1em;margin:4px 0}.topic p{margin:6px 0;line-height:1.8}
-.topic .ex{overflow-x:auto}.ask{font-weight:700}.sol{background:#eef1ff;border-radius:14px;padding:8px 14px}.sol li,.traps li{margin:8px 0;line-height:2}.traps{padding-left:20px}
+.topic .ex{overflow-x:auto}.ask{font-weight:700}.sol{background:#eef1ff;border-radius:14px;padding:8px 14px}.sol li{margin:8px 0;line-height:2}
 .ox{border:2px solid var(--line);border-radius:16px;padding:8px 14px;margin:10px 0}.ox p{margin:4px 0 8px;line-height:1.8}.ox button{min-width:64px;margin-right:8px}.ox.good{background:var(--good);border-color:#35c28f}.ox.bad{background:var(--bad);border-color:#ef5466}.ox .sel{border-color:var(--ink)}.ox .why{margin-top:8px;font-weight:700}
 @media(max-width:480px){.grades button{flex:1 1 30%}.parts{flex-wrap:wrap}.parts button{flex:1 1 40%}}
 /* 핵심 정리 그림 */
 .topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}.topics .topic{border:0;background:#f8faff;border-radius:18px;padding:10px 12px;min-width:0}.topic .key{margin:6px auto;border-style:solid;background:#fff}.topic details{margin-top:4px}.topic summary{cursor:pointer;color:#4a5578;font-weight:700;padding:6px 2px}
+/* 예제·실수·OX 그림. 풀이를 열면 빈칸 그림은 숨김 */
+.sol>.key{margin:10px auto}.blank:has(+.sol[open]){display:none}.ox .key{margin:8px auto;border-style:solid;background:#fff}.ox .why p{font-weight:700}

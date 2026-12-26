@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 const ctx = vm.createContext({});
-for (const f of ['js/core.js', 'js/units-g2.js', 'js/units-g3.js', 'js/art.js', 'js/figures.js', 'js/book.js', 'js/easy.js', 'js/high.js', 'js/units-g1.js', 'js/units-h1.js', 'js/units-h2.js', 'js/units-h3.js', 'js/extra.js', 'js/geo.js', 'js/pics.js', 'js/comic.js', 'js/canada.js', 'js/english.js', 'js/notes-1.js', 'js/notes-2.js', 'js/notes-3.js', 'js/keylib.js', 'js/key-1.js', 'js/key-2.js', 'js/key-3.js', 'js/notes.js']) vm.runInContext(readFileSync(new URL('../' + f, import.meta.url), 'utf8'), ctx);
+for (const f of ['js/core.js', 'js/units-g2.js', 'js/units-g3.js', 'js/art.js', 'js/figures.js', 'js/book.js', 'js/easy.js', 'js/high.js', 'js/units-g1.js', 'js/units-h1.js', 'js/units-h2.js', 'js/units-h3.js', 'js/extra.js', 'js/geo.js', 'js/pics.js', 'js/comic.js', 'js/canada.js', 'js/english.js', 'js/notes-1.js', 'js/notes-2.js', 'js/notes-3.js', 'js/keylib.js', 'js/key-1.js', 'js/key-2.js', 'js/key-3.js', 'js/exlib.js', 'js/ex-1.js', 'js/ex-2.js', 'js/ex-3.js', 'js/notes.js']) vm.runInContext(readFileSync(new URL('../' + f, import.meta.url), 'utf8'), ctx);
 let n = 0, bad = [];
 for (const u of ctx.MS.units) u.levels.forEach((gen, lv) => {
   for (let i = 0; i < 2000; i++) {
@@ -145,6 +145,25 @@ for (const u of M.units) M.notes[u.id].topics.forEach((topic, i) => ['ko', 'en']
 for (const u of M.units) if (M.keyArt[u.id].length !== M.notes[u.id].topics.length) keyBad.push(u.id + ' key count');
 console.log(`key pictures: ${keys}, ${keyBad.length} failures`);
 if (keyBad.length) { console.log(keyBad.slice(0, 40).join('\n')); process.exit(1); }
+
+// 예제·실수·OX 그림: 빠진 것, NaN, 영어에 남은 한글, 밖으로 나감, 글자 겹침, 풀기 전 그림에 ? 가 있는지
+let more = 0; const moreBad = [];
+const look = (name, draw) => { for (const lang of ['ko', 'en']) {
+  more++; let s = ''; try { s = draw(lang); } catch (e) { moreBad.push(name + ' ' + lang + ' ' + e.message); continue; }
+  const box = M.keyBoxes, H = +(/viewBox="0 0 360 (\d+)/.exec(s) || [])[1], say = w => moreBad.push(name + ' ' + lang + ' ' + w);
+  if (!H) { say('missing'); continue; }
+  if (/NaN|undefined/.test(s)) say('NaN'); if (lang === 'en' && /[가-힣]/.test(s)) say('Korean');
+  box.forEach((p, i) => { if (p.moved || p.y0 < -1 || p.y1 > H + 1) say('outside: ' + p.s); box.slice(i + 1).forEach(q => { if (Math.min(p.x1, q.x1) - Math.max(p.x0, q.x0) > 2 && Math.min(p.y1, q.y1) - Math.max(p.y0, q.y0) > 4) say('overlap: ' + p.s + ' / ' + q.s); }); });
+} };
+for (const u of M.units) {
+  const N = M.notes[u.id], A = M.moreArt;
+  if (A.E[u.id].length !== N.examples.length || A.T[u.id].length !== N.traps.length || A.O[u.id].length !== N.ox.length) moreBad.push(u.id + ' count');
+  N.examples.forEach((_, i) => { for (const on of [false, true]) look(u.id + ' example ' + i + (on ? ' solved' : ''), g => M.exFig(u.id, i, g, on)); if (!M.exFig(u.id, i, 'ko', false).includes('?')) moreBad.push(u.id + ' example ' + i + ' no blank'); });
+  N.traps.forEach((_, i) => look(u.id + ' trap ' + i, g => M.trapFig(u.id, i, g)));
+  N.ox.forEach((_, i) => look(u.id + ' ox ' + i, g => M.oxFig(u.id, i, g)));
+}
+console.log(`example/mistake/OX pictures: ${more}, ${moreBad.length} failures`);
+if (moreBad.length) { console.log(moreBad.slice(0, 40).join('\n')); process.exit(1); }
 
 // 버전: js/version.js 와 CHANGELOG 맨 위 버전이 같은지 (업데이트 버튼이 이 숫자를 사용)
 const read = f => readFileSync(new URL('../' + f, import.meta.url), 'utf8');

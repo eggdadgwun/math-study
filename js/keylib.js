@@ -96,7 +96,9 @@
   const sph = (x, y, r, fill = C.mint) => o(x, y, r, fill, INK) + st('M' + (x - r) + ' ' + y + 'A' + r + ' ' + r * 0.28 + ' 0 0 0 ' + (x + r) + ' ' + y, INK, 'none', 2) + st('M' + (x - r) + ' ' + y + 'A' + r + ' ' + r * 0.28 + ' 0 0 1 ' + (x + r) + ' ' + y, '#7a86a3', 'none', 1.8, 1);
   /* 저울 */
   const scale = (x, y, L, R) => st('M' + (x - 62) + ' ' + y + 'H' + (x + 62) + 'M' + x + ' ' + y + 'V' + (y + 26) + 'M' + (x - 20) + ' ' + (y + 26) + 'h40', INK, 'none', 3.5) + st('M' + (x - 88) + ' ' + (y - 4) + 'h52M' + (x + 36) + ' ' + (y - 4) + 'h52', INK, 'none', 4) + b(x - 62, y - 22, L, C.sky, 16) + b(x + 62, y - 22, R, C.rose, 16);
-  const X = { S, t, b, k, a, l, o, el, st, flow, rows, tb, nl, V, cyl, cone, sph, scale, say, F: FILL, I: INK, B: '#1f5fe0', R: '#e03a4e', O: '#b34700', GR: '#13845a', PU: '#7a4be0', GY: '#5b6785', sk: C.sky, pk: C.rose, yl: C.cream, ye: C.yellow, mn: C.mint, lv: C.lav, pc: C.peach, C };
+  const X = { wide: (s, z) => lay(say(s), z).w, S, t, b, k, a, l, o, el, st, flow, rows, tb, nl, V, cyl, cone, sph, scale, say, F: FILL, I: INK, B: '#1f5fe0', R: '#e03a4e', O: '#b34700', GR: '#13845a', PU: '#7a4be0', GY: '#5b6785', sk: C.sky, pk: C.rose, yl: C.cream, ye: C.yellow, mn: C.mint, lv: C.lav, pc: C.peach, C };
   MS.keyLib = X; MS.keyArt = {};
-  MS.keyFig = (id, i, lang) => { en = lang === 'en'; boxes = []; const f = MS.keyArt[id] && MS.keyArt[id][i]; const s = f ? f() : ''; MS.keyBoxes = boxes; en = false; return s; };
+  /* f 를 lang 말로 그림. 글자 자리는 MS.keyBoxes 에 남겨 테스트가 겹침을 검사 */
+  MS.keyRun = (f, lang) => { en = lang === 'en'; boxes = []; const s = f ? f() : ''; MS.keyBoxes = boxes; en = false; return s; };
+  MS.keyFig = (id, i, lang) => MS.keyRun(MS.keyArt[id] && MS.keyArt[id][i], lang);
 })(typeof window !== 'undefined' ? window : globalThis);

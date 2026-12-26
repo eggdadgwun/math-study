@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.9.0 - 2026-12-25
+- 예제 풀이, 자주 하는 실수, OX도 그림으로: 예제 109개는 빈칸 그림과 채워진 그림, 실수 96개는 ❌/⭕ 비교 그림, OX 144개는 답을 고른 뒤 까닭 그림 / worked examples, common mistakes and true-or-false are now pictures too
+
 ## v1.8.0 - 2026-12-25
 - 핵심 정리를 그림 중심으로: 48개 단원의 모든 주제에 그림을 새로 그리고, 말 설명은 접어 둠 / key ideas are now pictures, one per topic, with the wording folded away
 
