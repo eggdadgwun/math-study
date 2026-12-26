@@ -105,6 +105,31 @@
     MS.setSeed(null);
     return (cache[key] = out);
   };
+  /* 실전 시험 1~3회: 항상 같은 20문항(초급 7, 중급 8, 상급 5). 세 회 사이에 겹치는 문제가 없음.
+     course 는 과목/학기의 한국어 이름, 비우면 전 범위 */
+  const exams = {};
+  MS.EXAMS = 3;
+  MS.EXAM_PLAN = [0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2];
+  MS.examOf = (grade, course, n) => {
+    const key = grade + '|' + (course || '');
+    if (!exams[key]) {
+      const pool = MS.units.filter(u => u.grade === grade && (!course || (u.course ? u.course.ko : u.term + '학기') === course)), seen = new Set();
+      MS.setSeed([...key].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 2147483000, 11) + 1);
+      exams[key] = Array.from({ length: MS.EXAMS }, () => {
+        const us = MS.shuffle(pool), kinds = new Set();
+        return MS.EXAM_PLAN.map((level, i) => {
+          const u = us[i % us.length];
+          let q, kind, t = 0;
+          /* 같은 유형이 한 시험에 되풀이되지 않게 먼저 시도 */
+          do { q = u.levels[level](); kind = u.id + level + q.v; } while (seen.has(q.q.ko) || (++t < 40 && kinds.has(kind)));
+          seen.add(q.q.ko); kinds.add(kind);
+          return Object.assign(q, { unit: u.id, level });
+        });
+      });
+      MS.setSeed(null);
+    }
+    return exams[key][n].map(q => Object.assign({}, q));
+  };
   /* 틀린 문제와 같은 유형의 새 문제 */
   MS.similar = (item, avoid) => {
     const gen = MS.units.find(x => x.id === item.unit).levels[item.level];

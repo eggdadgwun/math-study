@@ -48,6 +48,23 @@ for (const u of M.units) {
 console.log(`bank: ${M.units.length * 3 * 100} questions, ${short.length} failures`);
 if (short.length) { console.log(short.join('\n')); process.exit(1); }
 
+// 실전 시험: 학년·범위마다 3회, 회당 20문항, 세 회 사이에 같은 문제 없음, 다시 불러도 같은 내용
+const wrongExam = []; let examCount = 0;
+for (const g of [1, 2, 3, 4, 5, 6]) {
+  const us = M.units.filter(u => u.grade === g);
+  for (const c of [null, ...new Set(us.map(u => (u.course ? u.course.ko : u.term + '학기')))]) {
+    const sets = [0, 1, 2].map(n => M.examOf(g, c, n)), all = sets.flat();
+    examCount += sets.length;
+    if (all.length !== 60 || new Set(all.map(q => q.q.ko)).size !== 60) wrongExam.push(`${g} ${c}: duplicate or short`);
+    if (all.some(q => q.choices.length !== 4 || !(q.answer >= 0 && q.answer < 4))) wrongExam.push(`${g} ${c}: format`);
+    if (JSON.stringify(sets[1]) !== JSON.stringify(M.examOf(g, c, 1))) wrongExam.push(`${g} ${c}: not fixed`);
+    const covered = new Set(all.map(q => q.unit)).size, want = us.filter(u => !c || (u.course ? u.course.ko : u.term + '학기') === c).length;
+    if (covered !== want) wrongExam.push(`${g} ${c}: ${covered}/${want} units`);
+  }
+}
+console.log(`exams: ${examCount} sets, ${wrongExam.length} failures`);
+if (wrongExam.length) { console.log(wrongExam.join('\n')); process.exit(1); }
+
 // 버전: js/version.js 와 CHANGELOG 맨 위 버전이 같은지 (업데이트 버튼이 이 숫자를 사용)
 const read = f => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
 const app = /APP_VERSION = '(\d+\.\d+\.\d+)'/.exec(read('js/version.js'))?.[1], log = /^## v(\d+\.\d+\.\d+)/m.exec(read('CHANGELOG.md'))?.[1];

@@ -9,7 +9,7 @@
   let db = { lang: 'ko', cur: 0, users: [{ name: '학생 1', data: fresh() }, { name: '학생 2', data: fresh() }] };
   try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.users) db = s; } catch (e) { /* 저장소를 못 쓰면 메모리만 사용 */ }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { /* ignore */ } };
-  const me = () => { const d = db.users[db.cur].data; d.unit = d.unit || {}; d.solved = d.solved || {}; return d; };
+  const me = () => { const d = db.users[db.cur].data; d.unit = d.unit || {}; d.solved = d.solved || {}; d.exams = d.exams || {}; return d; };
   const ava = i => db.users[i].avatar === undefined ? i : db.users[i].avatar;
   const mark = (id, key, v) => { const u = me().unit[id] || (me().unit[id] = {}); u[key] = v; save(); };
   const T = (ko, en) => (db.lang === 'ko' ? ko : en);
@@ -259,7 +259,8 @@
     if (s.minutes) {
       s.items.forEach((q, i) => record(q, s.picks[i] === q.answer));
       if (s.unitId) mark(s.unitId, 'best', Math.max(points(s), (me().unit[s.unitId] || {}).best || 0));
-      else me().tests.unshift({ date: today(), grade: s.grade, right: score(s), total: s.items.length });
+      else me().tests.unshift({ date: today(), grade: s.grade, right: score(s), total: s.items.length, name: s.name });
+      if (s.exam) me().exams[s.exam] = Math.max(points(s), me().exams[s.exam] || 0);
       save();
     }
     if (s.essay) mark(s.items[0].unit, 'e', 1);
@@ -271,33 +272,37 @@
     const s = session, r = score(s), pct = points(s);
     app.innerHTML = '<section class="card center">' + A.trophy(pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 40 ? 1 : 0) + '<p class="score">' + pct + T('점', ' pts') + '</p><p>' + r + ' / ' + s.items.length + '</p>' + A.owl(pct >= 80 ? 'cheer' : pct >= 50 ? 'happy' : 'think') + '<p>' +
       (pct >= 80 ? T('아주 잘했어요. 다음 단계에 도전!', 'Great work. Try the next step!') : pct >= 50 ? T('좋아요. 틀린 문제를 복습해 봅시다.', 'Good. Review the ones you missed.') : T('개념 그림을 다시 보고 도전해 봐요.', 'Look at the concept pictures and try again.')) +
-      '</p><div class="actions mid">' + (r < s.items.length ? '<button class="warn" id="sim">👯 ' + T('틀린 ' + (s.items.length - r) + '문제와 비슷한 문제 풀기', 'Practise ' + (s.items.length - r) + ' similar questions') + '</button>' : '') + (s.again ? '<button class="primary" id="again">' + T('새 문제로 다시', 'New questions') + '</button>' : '') + '<a class="btn" href="' + s.back + '">' + T('돌아가기', 'Back') + '</a></div></section>' +
+      '</p><div class="actions mid">' + (r < s.items.length ? '<button class="warn" id="sim">👯 ' + T('틀린 ' + (s.items.length - r) + '문제와 비슷한 문제 풀기', 'Practise ' + (s.items.length - r) + ' similar questions') + '</button>' : '') + (s.again ? '<button class="primary" id="again">' + (s.exam ? T('같은 시험 다시 풀기', 'Retake this exam') : T('새 문제로 다시', 'New questions')) + '</button>' : '') + '<a class="btn" href="' + s.back + '">' + T('돌아가기', 'Back') + '</a></div></section>' +
       s.items.map((q, i) => '<details class="card ' + (s.picks[i] === q.answer ? 'good' : 'bad') + '"' + (s.picks[i] === q.answer ? '' : ' open') + '><summary>' + (s.picks[i] === q.answer ? '⭕' : '❌') + ' ' + (i + 1) + '. ' + fmt(q.q) + '</summary>' + MS.qfig(q) + (s.essay ? '' : '<p>' + T('내 답', 'Your answer') + ': ' + (s.picks[i] === null ? '—' : fmt(q.choices[s.picks[i]])) + '</p>') + '<p>' + T('정답', 'Answer') + ': <mark>' + fmt(q.choices[q.answer]) + '</mark></p><p class="muted">' + fmt(q.explain) + '</p>' + (s.picks[i] === q.answer ? '' : detail(q, s.essay ? null : s.picks[i])) + '</details>').join('');
     const sim = document.getElementById('sim');
     if (sim) sim.onclick = () => { const miss = s.items.filter((q, i) => s.picks[i] !== q.answer); start(similarSet(miss), { title: MS.L('비슷한 문제 복습', 'Similar questions'), back: s.back }); };
     const a = document.getElementById('again');
-    if (a) a.onclick = () => start(s.again(), { title: s.title, back: s.back, again: s.again, minutes: s.minutes, grade: s.grade, unitId: s.unitId, essay: s.essay });
+    if (a) a.onclick = () => start(s.again(), { title: s.title, back: s.back, again: s.again, minutes: s.minutes, grade: s.grade, unitId: s.unitId, essay: s.essay, exam: s.exam, name: s.name });
   }
 
   /* 모의고사: 초급 7, 중급 8, 상급 5 = 20문항 30분 */
   function mockSet(grade, course) {
     const us = MS.shuffle(MS.units.filter(u => u.grade === grade && (!course || u.course.ko === course)));
-    const plan = [0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2];
     const seen = new Set();
-    return plan.map((lv, i) => {
+    return MS.EXAM_PLAN.map((lv, i) => {
       let q, n = 0;
       do q = makeSet(us[i % us.length].id, lv, 1)[0]; while (seen.has(q.q.ko) && ++n < 50);
       seen.add(q.q.ko); return q;
     });
   }
+  const examKey = (g, c, n) => g + '|' + (c ? c.ko : '') + '|' + n;
   function mock() {
     const list = [null].concat(courses(gradeTab));
     app.innerHTML = '<section class="hero">' + A.owl('think') + '<div><div class="bubble">' + T('실전처럼! 20문항 · 30분 · 제출 후 채점', 'Real exam: 20 questions · 30 minutes · graded on submit') + '</div></div></section>' + gradeTabs() +
-      '<div class="units">' + list.map((c, i) => '<button class="unit" data-c="' + i + '"><span class="big">' + ['💯', '🌸', '🍁', '❄️'][i % 4] + '</span><strong>' + (c ? esc(P(c)) : T('전 범위', 'Everything')) + '</strong></button>').join('') + '</div>';
+      list.map((c, i) => '<section class="card center"><h4>' + ['💯', '🌸', '🍁', '❄️'][i % 4] + ' ' + (c ? esc(P(c)) : T('전 범위', 'Everything')) + '</h4><div class="sets">' +
+        Array.from({ length: MS.EXAMS }, (_, n) => { const best = me().exams[examKey(gradeTab, c, n)]; return '<button data-c="' + i + '" data-n="' + n + '" class="' + (best >= 90 ? 'full' : '') + '"><b>' + T((n + 1) + '회', 'Exam ' + (n + 1)) + '</b><small>' + (best === undefined ? T('도전!', 'Try it!') : (best >= 90 ? '⭐ ' : '') + T('최고 ' + best + '점', 'Best ' + best)) + '</small></button>'; }).join('') +
+        '<button data-c="' + i + '"><b>🎲</b><small>' + T('랜덤 시험', 'Random') + '</small></button></div></section>').join('');
     onGrade(mock);
     app.querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
       const g = gradeTab, c = list[+b.dataset.c], k = c ? c.ko : null;
-      start(mockSet(g, k), { title: MS.L((g <= 3 ? '중' + g : '고' + (g - 3)) + ' 실전 시험', 'Grade ' + (g + 6) + ' Exam'), back: '#/mock', again: () => mockSet(g, k), minutes: 30, grade: g });
+      const fixed = b.dataset.n !== undefined, n = +b.dataset.n, get = () => (fixed ? MS.examOf(g, k, n) : mockSet(g, k));
+      const name = MS.L((c ? c.ko : '전 범위') + ' ' + (fixed ? (n + 1) + '회' : '랜덤'), (c ? c.en : 'Everything') + (fixed ? ' ' + (n + 1) : ' random'));
+      start(get(), { title: MS.L((g <= 3 ? '중' + g : '고' + (g - 3)) + ' 실전 시험 · ' + name.ko, 'Grade ' + (g + 6) + ' Exam · ' + name.en), back: '#/mock', again: get, minutes: 30, grade: g, name, exam: fixed ? examKey(g, c, n) : undefined });
     });
   }
 
@@ -328,7 +333,7 @@
       '<section class="card"><h4>📊 ' + T('최근 7일', 'Last 7 days') + '</h4><div class="week">' + week.map(w => '<div><b>' + w.n + '</b><i style="height:' + Math.round(90 * w.n / max) + 'px"></i><small>' + w.l + '</small></div>').join('') + '</div></section>' +
       '<section class="card"><h4>🏅 ' + T('배지', 'Badges') + '</h4><div class="badges">' + badges().map(([i, n, ok]) => '<div class="' + (ok ? 'on' : '') + '"><span>' + i + '</span>' + n + '</div>').join('') + '</div></section>' +
       '<section class="card"><h4>🗺️ ' + T('단원별 기록', 'By unit') + '</h4>' + gradeTabs() + MS.units.filter(u => u.grade === gradeTab).map(u => '<div class="row">' + A.icon(u.id, 'icon small') + '<div class="grow">' + esc(P(u.title)) + [0, 1, 2].map(l => { const s = d.stats[u.id + ':' + l], v = s ? Math.round(100 * s.right / s.total) : 0; return '<div class="meter"><small>' + T(...LEVELS[l]) + '</small><span class="bar l' + l + '"><i style="width:' + v + '%"></i></span><small>' + (s ? v + '%' : '—') + '</small></div>'; }).join('') + '</div></div>').join('') + '</section>' +
-      '<section class="card"><h4>📝 ' + T('실전 시험 기록', 'Exam history') + '</h4>' + (d.tests.length ? '<ul>' + d.tests.slice(0, 20).map(t => '<li>' + t.date + ' · ' + gname(t.grade) + ' · ' + t.right + '/' + t.total + '</li>').join('') + '</ul>' : '<p>' + T('기록이 없습니다.', 'No exams yet.') + '</p>') + '</section><p><button id="reset">' + T('이 학생의 기록 지우기', 'Reset this student’s data') + '</button></p>';
+      '<section class="card"><h4>📝 ' + T('실전 시험 기록', 'Exam history') + '</h4>' + (d.tests.length ? '<ul>' + d.tests.slice(0, 20).map(t => '<li>' + t.date + ' · ' + gname(t.grade) + (t.name ? ' ' + esc(P(t.name)) : '') + ' · ' + t.right + '/' + t.total + '</li>').join('') + '</ul>' : '<p>' + T('기록이 없습니다.', 'No exams yet.') + '</p>') + '</section><p><button id="reset">' + T('이 학생의 기록 지우기', 'Reset this student’s data') + '</button></p>';
     onGrade(progress);
     app.querySelectorAll('[data-ava]').forEach(b => b.onclick = () => { db.users[db.cur].avatar = +b.dataset.ava; save(); route(); });
     document.getElementById('rename').onclick = () => { const v = document.getElementById('name').value.trim(); if (v) { db.users[db.cur].name = v; save(); route(); } };
