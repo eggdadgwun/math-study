@@ -5,7 +5,7 @@
   let en = false, boxes = [];
   const n1 = v => (+v).toFixed(1), say = s => { const p = String(s).split('//'); return (en && p[1] !== undefined ? p[1] : p[0]).trim(); };
   const xml = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-  const cw = ch => (ch > '\u2fff' ? 0.92 : /[\u{1F000}-\u{1FFFF}⭕❌]/u.test(ch) ? 1.25 : /[→←↔⇒∞Σ∫]/.test(ch) ? 0.95 : /[ ]/.test(ch) ? 0.27 : /[ijl.,:;|!'()[\]·∣′]/.test(ch) ? 0.33 : /[ftr1]/.test(ch) ? 0.45 : /[mwMW]/.test(ch) ? 0.88 : /[A-Z+−=×÷<>≤≥≠±△∠⊂∪∩∈%]/.test(ch) ? 0.68 : 0.58);
+  const cw = ch => (ch >= '\u0300' && ch < '\u0370' ? 0 : ch > '\u2fff' ? 0.92 : /[\u{1F000}-\u{1FFFF}⭕❌]/u.test(ch) ? 1.25 : /[→←↔⇒∞Σ∫]/.test(ch) ? 0.95 : /[ ]/.test(ch) ? 0.27 : /[ijl.,:;|!'()[\]·∣′]/.test(ch) ? 0.33 : /[ftr1]/.test(ch) ? 0.45 : /[mwMW]/.test(ch) ? 0.88 : /[A-Z+−=×÷<>≤≥≠±△∠⊂∪∩∈%]/.test(ch) ? 0.68 : 0.58);
   /* 수식 배치: 글자 폭을 어림한 뒤 textLength 로 맞추므로 글꼴이 달라도 겹치지 않음 */
   const lay = (s, z) => {
     const out = []; let w = 0, up = z * 0.8, dn = z * 0.25;
@@ -20,9 +20,9 @@
         out.push([w, (x, y, col) => '<path d="M' + n1(x) + ' ' + n1(y - z * 0.32) + 'h' + n1(W) + '" stroke="' + col + '" stroke-width="2"/>']);
         w += W + 2; up = Math.max(up, z * 0.36 + a.dn + a.up + 2); dn = Math.max(dn, -z * 0.28 + b.up + b.dn + 2);
       } else if (m[7]) {
-        const a = lay(m[7], z); put(a, z * 0.62, 0); const W = a.w;
-        out.push([w, (x, y, col) => '<path d="M' + n1(x + z * 0.05) + ' ' + n1(y - z * 0.3) + 'l' + n1(z * 0.13) + ' ' + n1(-z * 0.06) + 'l' + n1(z * 0.17) + ' ' + n1(z * 0.42) + 'l' + n1(z * 0.2) + ' ' + n1(-z * 1.02) + 'h' + n1(W + z * 0.1) + '" fill="none" stroke="' + col + '" stroke-width="1.8"/>']);
-        w += W + z * 0.72; up = Math.max(up, z);
+        const a = lay(m[7], z); put(a, z * 0.62, 0); const W = a.w, hi = Math.max(z * 0.96, a.up + 3), lo = Math.max(z * 0.06, a.dn - 3); /* 분수가 들어가면 지붕을 높임 */
+        out.push([w, (x, y, col) => '<path d="M' + n1(x + z * 0.05) + ' ' + n1(y - z * 0.3) + 'l' + n1(z * 0.13) + ' ' + n1(-z * 0.06) + 'l' + n1(z * 0.17) + ' ' + n1(z * 0.36 + lo) + 'l' + n1(z * 0.2) + ' ' + n1(-lo - hi) + 'h' + n1(W + z * 0.1) + '" fill="none" stroke="' + col + '" stroke-width="1.8"/>']);
+        w += W + z * 0.72; up = Math.max(up, hi + z * 0.04); dn = Math.max(dn, a.dn);
       } else run(m[0], 0, 1);
     }
     return { w, up, dn, draw: (x, y, col) => out.map(([dx, f]) => f(x + dx, y, col)).join('') };
@@ -64,7 +64,7 @@
   /* 수직선 */
   const nl = (y, lo, hi, q = {}) => {
     const x0 = q.x0 || 24, x1 = q.x1 || 336, X = v => x0 + (v - lo) / (hi - lo) * (x1 - x0), step = q.step || 1; let s = a(x0 - 14, y, x1 + 16, y, INK, 2.5);
-    for (let v = lo; v <= hi + 1e-9; v += step) s += l(X(v), y - 5, X(v), y + 5, INK, 2) + (q.lab === false ? '' : t(X(v), y + 21, String(v), 13, '#5b6785'));
+    for (let v = lo; v <= hi + 1e-9; v += step) s += l(X(v), y - 5, X(v), y + 5, INK, 2) + (q.lab === false ? '' : t(X(v), y + 21, String(+v.toFixed(6)), 13, '#5b6785'));
     return { s, X, dot: (v, c = C.red, open) => o(X(v), y, 6, open ? '#fff' : c, c, 3), bar: (p, r, c = C.blue, dy = 0) => l(X(p), y + dy, X(r), y + dy, c, 6), hop: (p, r, lab, c = C.blue, h = 30) => { const m = (X(p) + X(r)) / 2, g = X(r) > X(p) ? 1 : -1; return st('M' + n1(X(p)) + ' ' + (y - 7) + 'Q' + n1(m) + ' ' + (y - 7 - 2 * h) + ' ' + n1(X(r)) + ' ' + (y - 7), c, 'none', 3) + st('M' + n1(X(r) - g * 10) + ' ' + (y - 15) + 'L' + n1(X(r)) + ' ' + (y - 7) + 'L' + n1(X(r) + g * 1) + ' ' + (y - 19), c, 'none', 3) + t(m, y - 12 - h, lab, 14, c); } };
   };
   /* 좌표 화면: 그래프와 도형을 모두 그림. r = [x0, x1, y0, y1], eq 이면 가로세로 같은 비율 */

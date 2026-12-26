@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.14.0 - 2026-12-26
+- 핵심 정리를 더 자세히: 67개 단원의 정리 361개마다 자세한 설명 2개와 예제 3개(모두 1,083개)를 더함. 그림과 한 단계씩 보는 풀이 포함 / every one of the 361 key ideas in 67 units now has two extra explanations and three examples (1,083 in all) with pictures and step-by-step solutions
+- AP Statistics 새 단원 6개 (OCDSB 순서의 AP 탭): 표본 뽑기와 실험 설계, 비율의 추정, 비율의 가설검정, 카이제곱 검정, 평균의 추정과 검정, 상관과 회귀직선 / six new AP Statistics units: sampling and experiments, estimating proportions, testing proportions, chi-square tests, inference for means, correlation and regression
+- 상관과 회귀직선은 IB AA와 AI, 카이제곱 검정과 평균의 검정은 IB AI 탭에도 추가. AP Statistics와 IB AA·AI 실전 시험의 문제 구성이 바뀜 / also added to the IB tabs, so AP Statistics and IB AA and AI exams now contain different questions
+
 ## v1.13.0 - 2026-12-26
 - AP Precalculus 새 단원 5개 (OCDSB 순서의 AP 탭): 변화율과 다항·유리함수, 함수 모형과 세미로그 그래프, 역삼각함수와 삼각방정식, 극좌표와 극함수, 매개변수함수. 문제·개념·핵심 정리·유도와 기원·만화·실전 시험까지 / five new AP Precalculus units: rates of change with polynomials and rationals, function models and semi-log plots, inverse trig and trig equations, polar functions, parametric functions
 - 역삼각함수 단원은 IB AA HL, 함수 모형 단원은 IB AI HL 탭에도 추가 / inverse trig also in IB AA HL, function models also in IB AI HL

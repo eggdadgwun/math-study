@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 const ctx = vm.createContext({});
-for (const f of ['js/core.js', 'js/units-g2.js', 'js/units-g3.js', 'js/art.js', 'js/figures.js', 'js/book.js', 'js/easy.js', 'js/high.js', 'js/units-g1.js', 'js/units-h1.js', 'js/units-h2.js', 'js/units-h3.js', 'js/keylib.js', 'js/units-ap.js', 'js/units-pc.js', 'js/extra.js', 'js/geo.js', 'js/pics.js', 'js/comic.js', 'js/canada.js', 'js/apib.js', 'js/english.js', 'js/notes-1.js', 'js/notes-2.js', 'js/notes-3.js', 'js/notes-ap.js', 'js/notes-pc.js', 'js/concepts.js', 'js/key-1.js', 'js/key-2.js', 'js/key-3.js', 'js/exlib.js', 'js/ex-1.js', 'js/ex-2.js', 'js/ex-3.js', 'js/art-ap.js', 'js/art-pc.js', 'js/why-1.js', 'js/why-2.js', 'js/why-art.js', 'js/notes.js']) vm.runInContext(readFileSync(new URL('../' + f, import.meta.url), 'utf8'), ctx);
+for (const f of ['js/core.js', 'js/units-g2.js', 'js/units-g3.js', 'js/art.js', 'js/figures.js', 'js/book.js', 'js/easy.js', 'js/high.js', 'js/units-g1.js', 'js/units-h1.js', 'js/units-h2.js', 'js/units-h3.js', 'js/keylib.js', 'js/units-ap.js', 'js/units-pc.js', 'js/units-st.js', 'js/extra.js', 'js/geo.js', 'js/pics.js', 'js/comic.js', 'js/canada.js', 'js/apib.js', 'js/english.js', 'js/notes-1.js', 'js/notes-2.js', 'js/notes-3.js', 'js/notes-ap.js', 'js/notes-pc.js', 'js/notes-st.js', 'js/concepts.js', 'js/key-1.js', 'js/key-2.js', 'js/key-3.js', 'js/exlib.js', 'js/ex-1.js', 'js/ex-2.js', 'js/ex-3.js', 'js/art-ap.js', 'js/art-pc.js', 'js/art-st.js', 'js/why-1.js', 'js/why-2.js', 'js/why-art.js', 'js/notes.js', 'js/more-lib.js', 'js/more-1.js', 'js/more-2.js', 'js/more-3.js', 'js/more-4.js', 'js/more-5.js', 'js/more-6.js', 'js/more-7.js', 'js/more-8.js']) vm.runInContext(readFileSync(new URL('../' + f, import.meta.url), 'utf8'), ctx);
 let n = 0, bad = [];
 for (const u of ctx.MS.units) u.levels.forEach((gen, lv) => {
   for (let i = 0; i < 2000; i++) {
@@ -203,3 +203,34 @@ const child = read('index.html'), parentJs = read('tools/parent.js');
 const leaks = [/googleapis/.test(child + read('js/app.js')) && '아이 화면이 AI 주소를 씀', !read('js/app.js').includes('href="tools/parent.html"') && '부모용 화면 링크 없음', /setItem\((?!KEY, JSON\.stringify\(d\)\))/.test(parentJs) && '부모용 화면이 기록 말고 다른 것을 저장함'].filter(Boolean);
 console.log(`parent page checked, ${leaks.length} failures`);
 if (leaks.length) { console.log(leaks.join('\n')); process.exit(1); }
+
+// 핵심 정리마다 자세한 설명 2개 이상, 예제 3개 이상, 두 언어, 그림
+M.moreLoad();
+const mo = []; let mex = 0, mfig = 0;
+for (const u of M.units) {
+  const A = M.more[u.id] || [], B = M.notes[u.id].topics, seen = new Set();
+  if (A.length !== B.length) { mo.push(`${u.id}: ${A.length} of ${B.length} topics`); continue; }
+  A.forEach((t, i) => {
+    const w = `${u.id} ${i + 1}`, all = [...t.pts];
+    if (t.name.split(' // ')[0] !== B[i].h.ko) mo.push(`${w} name: ${t.name} / ${B[i].h.ko}`);
+    if (t.pts.length < 2 || t.ex.length < 3) mo.push(`${w} too few`);
+    for (const e of t.ex) {
+      mex++; all.push(e.q, ...e.steps);
+      if (!e.steps.length || seen.has(e.q.ko)) mo.push(`${w} no steps or repeated: ${e.q.ko}`);
+      seen.add(e.q.ko);
+      if (e.fig) for (const g of ['ko', 'en']) {
+        mfig += g === 'ko';
+        try { const s = M.moreFig(e.fig, g), H = +/viewBox="0 0 360 (\d+)/.exec(s)[1], K = M.keyBoxes;
+          if (/undefined|NaN|Infinity/.test(s) || /[가-힣]/.test(s)) mo.push(`${w} picture: ${e.fig}`);
+          K.forEach((p, x) => { if (p.moved || p.y0 < -3 || p.y1 > H + 3) mo.push(`${w} label outside: ${p.s} | ${e.fig}`); K.slice(x + 1).forEach(r => { if (Math.min(p.x1, r.x1) - Math.max(p.x0, r.x0) > 3 && Math.min(p.y1, r.y1) - Math.max(p.y0, r.y0) > 4) mo.push(`${w} overlap: ${p.s} / ${r.s} | ${e.fig}`); }); });
+        } catch (x) { mo.push(`${w} picture: ${e.fig}: ${x.message}`); }
+      }
+    }
+    for (const v of all) {
+      if (!v.ko || !v.en || /[가-힣]/.test(v.en)) mo.push(`${w} language: ${v.ko} / ${v.en}`);
+      for (const s of [v.ko, v.en]) if (/[{}]/.test(s.replace(/\{[^{}|]+\|[^{}|]+\}/g, '')) || s.split('(').length !== s.split(')').length) mo.push(`${w} brackets: ${s}`);
+    }
+  });
+}
+console.log(`${mex} key idea examples, ${mfig} pictures checked, ${mo.length} failures`);
+if (mo.length) { console.log(mo.join('\n')); process.exit(1); }

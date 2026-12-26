@@ -32,6 +32,7 @@
     let s = esc(plain(v));
     s = s.replace(/√\(((?:[^()]|\([^()]*\))*)\)/g, '√<span class="ov">$1</span>');
     s = s.replace(/\^\(([^()]*)\)/g, '<sup>$1</sup>').replace(/\^(-?\d+|[a-z])/g, '<sup>$1</sup>').replace(/log_(\d+|[a-z])/g, 'log<sub>$1</sub>');
+    s = s.replace(/\bs_([xy])/g, 's<sub>$1</sub>');
     s = s.replace(/⟦([^⟧]*)⟧/g, (_, m) => '<span class="mat">' + m.split(';').map(r => '<span>' + r.split(',').map(x => '<i>' + x + '</i>').join('') + '</span>').join('') + '</span>');
     s = s.replace(/\{([^{}|]+)\|([^{}|]+)\}/g, '<span class="fr"><span>$1</span><span>$2</span></span>');
     return integrals(s.replace(/(^|[\s(=,|>±])-(?=[\d\w√(<])/g, '$1−').replace(/ - /g, ' − ').replace(/\n/g, '<br>'));
@@ -153,7 +154,10 @@
 
   /* 개념 노트: 핵심 정리, 예제 풀이, 실수·OX / full concept notes */
   /* 핵심 정리: 주제마다 그림 한 장. 말로 된 설명은 접어 둠 */
-  const noteCore = (n, id) => '<section class="card concept"><h4>📚 ' + T('핵심 정리', 'Key ideas') + '</h4><p class="muted">' + T('그림을 누르면 크게 볼 수 있어요.', 'Tap a picture to enlarge it.') + '</p><div class="topics">' + n.topics.map((t, i) => '<div class="topic"><h5><span class="num">' + (i + 1) + '</span>' + fmt(t.h) + '</h5>' + MS.keyFig(id, i, db.lang) + '<details><summary>' + T('말로 읽기', 'Read it in words') + '</summary>' + t.body.map(b => (b.f ? '<div class="ex">' : '<p>') + fmt(b.t) + (b.f ? '</div>' : '</p>')).join('') + '</details></div>').join('') + '</div></section>';
+  const noteCore = (n, id) => '<section class="card concept"><h4>📚 ' + T('핵심 정리', 'Key ideas') + '</h4><p class="muted">' + T('그림을 누르면 크게 볼 수 있어요.', 'Tap a picture to enlarge it.') + '</p><div class="topics">' + n.topics.map((t, i) => '<div class="topic"><h5><span class="num">' + (i + 1) + '</span>' + fmt(t.h) + '</h5>' + MS.keyFig(id, i, db.lang) + '<details><summary>' + T('말로 읽기', 'Read it in words') + '</summary>' + t.body.map(b => (b.f ? '<div class="ex">' : '<p>') + fmt(b.t) + (b.f ? '</div>' : '</p>')).join('') + '</details>' + more(id, i) + '</div>').join('') + '</div></section>';
+  /* 정리마다 자세한 설명과 예제 3개 (more-*.js) */
+  const more = (id, i) => { if (!MS.more) MS.moreLoad(); const t = MS.more[id][i]; return ('<ul class="pts">' + t.pts.map(p => '<li>' + fmt(p) + '</li>').join('') + '</ul><details class="exs"><summary>✏️ ' + T('예제 ' + t.ex.length + '개 풀어 보기', 'Try ' + t.ex.length + ' examples') + '</summary>' +
+    t.ex.map((e, k) => '<div class="mini"><p class="ask"><span class="num">' + (k + 1) + '</span>' + fmt(e.q) + '</p>' + (e.fig ? MS.moreFig(e.fig, db.lang) : '') + '<details class="sol"><summary>👀 ' + T('풀이 보기', 'Show solution') + '</summary><ol class="steps-why">' + e.steps.map(s => '<li><div>' + fmt(s) + '</div></li>').join('') + '</ol></details></div>').join('') + '</details>').replace(/∣/g, '|'); };
   const words = s => '<details><summary>' + T('말로 읽기', 'Read it in words') + '</summary>' + s + '</details>';
   /* 예제: 빈칸 그림 → 풀이를 열면 채워진 그림. 실수: ❌/⭕ 두 칸 그림. OX: 답을 고르면 까닭 그림 */
   const noteEx = (n, id) => '<section class="card concept"><h4>✏️ ' + T('예제 풀이', 'Worked examples') + '</h4><p class="muted">' + T('그림의 ? 를 먼저 채워 보고, 풀이를 눌러 비교해요.', 'Fill in each ? first, then open the solution and compare.') + '</p>' + n.examples.map((e, i) => '<div class="topic"><h5><span class="num">' + T('예제 ', 'Ex. ') + (i + 1) + '</span></h5><p class="ask">' + fmt(e.q) + '</p><div class="blank">' + MS.exFig(id, i, db.lang, false) + '</div><details class="sol"><summary>👀 ' + T('풀이 보기', 'Show solution') + '</summary>' + MS.exFig(id, i, db.lang, true) + words('<ol>' + e.steps.map(s => '<li>' + fmt(s) + '</li>').join('') + '</ol>') + '</details></div>').join('') + '</section>';

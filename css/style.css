@@ -103,6 +103,9 @@ details.good{background:var(--good)}details.bad{background:var(--bad)}summary{cu
 @media(max-width:480px){.grades button{flex:1 1 30%}.parts{flex-wrap:wrap}.parts button{flex:1 1 40%}}
 /* 핵심 정리 그림 */
 .topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}.topics .topic{border:0;background:#f8faff;border-radius:18px;padding:10px 12px;min-width:0}.topic .key{margin:6px auto;border-style:solid;background:#fff}.topic details{margin-top:4px}.topic summary{cursor:pointer;color:#4a5578;font-weight:700;padding:6px 2px}
+/* 정리마다 붙는 자세한 설명과 예제 */
+.pts{margin:8px 0;padding:8px 12px 8px 30px;background:#fff;border-radius:14px;line-height:1.8}.pts li{margin:4px 0;overflow-wrap:anywhere}.topic .exs{background:#fff6dc;border-radius:14px;padding:4px 12px;margin-top:8px}.topic .exs>summary{color:#8a4b00;padding:8px 2px}
+.mini{background:#fff;border-radius:14px;padding:8px 12px;margin:8px 0}.mini .ask{overflow-x:auto}.mini .ask .num{margin-right:6px}.mini .key{max-width:420px}.mini .steps-why{margin:6px 0}
 /* 예제·실수·OX 그림. 풀이를 열면 빈칸 그림은 숨김 */
 .sol>.key{margin:10px auto}.blank:has(+.sol[open]){display:none}.ox .key{margin:8px auto;border-style:solid;background:#fff}.ox .why p{font-weight:700}
 /* 유도 과정: 까닭 → 식 → 다음 식 */
