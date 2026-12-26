@@ -1,0 +1,45 @@
+/* 캐나다(온타리오) 과정 대응표. 주제 기준의 참고용이며 공식 대응표가 아닙니다.
+   [과목 코드(빈 값 = 정규과정에 없음), 한국어 설명, English note] */
+(function (G) {
+  const none = (ko, en) => ['', ko, en];
+  G.MS.canada = {
+    g2u1: ['Grade 9 · MTH1W', '수와 연산(Number)', 'Number'],
+    g2u2: ['Grade 9 · MTH1W', '지수법칙·식 계산(Algebra)', 'Exponent laws, algebra'],
+    g2u3: ['Grade 9 · MTH1W', '부등식(Algebra)', 'Inequalities'],
+    g2u4: ['Grade 10 · MPM2D', '연립방정식(Linear Systems)', 'Linear systems'],
+    g2u5: ['Grade 9 · MTH1W', '일차관계(Linear Relations)', 'Linear relations'],
+    g2u6: ['Grade 10 · MPM2D', '해석기하에서 도형 성질 일부', 'Partly: geometric properties (analytic geometry)'],
+    g2u7: ['Grade 10 · MPM2D', '닮은 삼각형(Similar Triangles)', 'Similar triangles'],
+    g2u8: ['Grade 8', '피타고라스 정리', 'Pythagorean relationship'],
+    g2u9: ['Grade 8 → MDM4U', '확률 기초, 12학년에서 심화', 'Basics in Gr 8, deeper in MDM4U'],
+    g3u1: ['Grade 9 MTH1W · Grade 11 MCR3U', '제곱근, 근호 계산은 11학년', 'Roots; radicals in Gr 11'],
+    g3u2: ['Grade 10 · MPM2D', '전개와 인수분해(Factoring)', 'Expanding and factoring'],
+    g3u3: ['Grade 10 · MPM2D', '이차방정식', 'Quadratic equations'],
+    g3u4: ['Grade 10 · MPM2D', '이차함수(Quadratic Relations)', 'Quadratic relations'],
+    g3u5: ['Grade 10 · MPM2D', '삼각비(Trigonometry)', 'Trigonometry'],
+    g3u6: none('원의 성질은 별도 단원이 거의 없어요', 'Circle theorems are not a core unit'),
+    g3u7: ['Grade 9 MTH1W · Grade 12 MDM4U', '산점도는 9학년, 분산은 12학년', 'Scatter plots Gr 9, variance Gr 12'],
+    h1u1: ['Grade 12 · MHF4U', '다항함수·나머지정리', 'Polynomials, remainder theorem'],
+    h1u2: ['MPM2D → MHF4U', '이차식은 10학년, 부등식은 12학년 (복소수는 없음)', 'Quadratics Gr 10, inequalities Gr 12 (no complex numbers)'],
+    h1u3: ['Grade 12 · MDM4U', '경우의 수(Counting)', 'Counting'],
+    h1u4: none('행렬은 고교 정규과정에 없어요', 'Matrices are not in the courses'),
+    h1u5: ['Grade 10 · MPM2D', '해석기하(Analytic Geometry)', 'Analytic geometry'],
+    h1u6: ['Grade 12 · MDM4U', '집합은 일부, 명제는 거의 없음', 'Some set work; little formal logic'],
+    h1u7: ['Grade 11 MCR3U · Grade 12 MHF4U', '함수, 합성함수', 'Functions and composition'],
+    h2u1: ['MCR3U → MHF4U', '지수는 11학년, 로그는 12학년', 'Exponentials Gr 11, logs Gr 12'],
+    h2u2: ['MCR3U → MHF4U', '삼각함수', 'Trigonometric functions'],
+    h2u3: ['Grade 11 · MCR3U', '수열과 급수', 'Sequences and series'],
+    h2u4: ['Grade 12 · MCV4U', '극한(Rates of Change)', 'Limits'],
+    h2u5: ['Grade 12 · MCV4U', '미분(Derivatives)', 'Derivatives'],
+    h2u6: none('적분은 대학/AP 과정에서 배워요', 'Integration comes in university/AP'),
+    h3u1: ['Grade 12 · MDM4U', '순열·조합', 'Permutations and combinations'],
+    h3u2: ['Grade 12 · MDM4U', '확률', 'Probability'],
+    h3u3: ['Grade 12 · MDM4U', '확률분포·통계', 'Distributions and statistics'],
+    h3u4: none('수열의 극한·급수는 대학/AP 과정', 'Infinite series come in university/AP'),
+    h3u5: ['Grade 12 · MCV4U', '일부만 (e^x, 삼각함수 미분 등)', 'Partly (e^x, trig derivatives)'],
+    h3u6: none('적분법은 대학/AP 과정', 'Integration comes in university/AP'),
+    h3u7: ['Grade 10 · MPM2D (일부)', '포물선만 배우고 타원·쌍곡선은 없어요', 'Parabolas only'],
+    h3u8: ['Grade 12 · MCV4U', '3차원 좌표', '3-D coordinates'],
+    h3u9: ['Grade 12 · MCV4U', '벡터(Vectors)', 'Vectors']
+  };
+})(typeof window !== 'undefined' ? window : globalThis);

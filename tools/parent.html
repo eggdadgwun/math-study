@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src https://generativelanguage.googleapis.com">
+<meta name="referrer" content="no-referrer">
+<title>부모용 AI 문제 만들기</title>
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:0 auto;padding:16px;line-height:1.6}input,button{font:inherit;padding:8px;margin:4px 0}input[type=password]{width:100%;box-sizing:border-box}article{border:1px solid #ccc;border-radius:12px;padding:10px;margin:10px 0;white-space:pre-wrap}.warn{background:#fff4d6;border-radius:12px;padding:10px}</style>
+</head>
+<body>
+<h1>👨‍👩‍👧 부모용 AI 문제 만들기</h1>
+<p class="warn"><b>보호자(18세 이상) 전용입니다.</b> Gemini API 약관상 미성년자는 사용할 수 없습니다. 아이 화면이나 공개 웹사이트에 올리지 마세요.<br>
+API 키는 이 탭의 메모리에만 두고 저장하지 않으며, Google API 서버로만 보냅니다. 탭을 닫으면 사라집니다.</p>
+<p><label>① 내 Gemini API 키<br><input type="password" id="key" autocomplete="off" spellcheck="false"></label></p>
+<p><label>② 아이가 저장한 오답 파일 (wrong.json)<br><input type="file" id="file" accept=".json,application/json"></label></p>
+<p><label>문제당 비슷한 문제 수 <input type="number" id="count" min="1" max="5" value="2"></label></p>
+<p><button id="go">③ 만들기</button> <button id="save" hidden>④ 확인한 문제 저장 (ai-questions.json)</button></p>
+<p id="status"></p>
+<div id="out"></div>
+<script src="../js/core.js"></script>
+<script src="parent.js"></script>
+</body>
+</html>

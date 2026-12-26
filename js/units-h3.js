@@ -1,0 +1,119 @@
+/* 고3 / Grade 12 — 확률과 통계, 미적분Ⅱ, 기하 */
+(function (G) {
+  const MS = G.MS, { int, nz, pick, frac, poly, L, mc, root } = MS, { C, circ, path, text, badge, rect, arrow } = MS.art;
+  const { F, graph, flow, chips, add, card, withPic } = MS.hi;
+  const PS = L('확률과 통계', 'Probability & Statistics'), CB = L('미적분Ⅱ', 'Calculus II'), GE = L('기하', 'Geometry');
+  const fact = n => (n <= 1 ? 1 : n * fact(n - 1)), Cb = (n, r) => fact(n) / fact(r) / fact(n - r);
+  const bars = (vals, hi) => F(vals.map((v, i) => { const h = 130 * v / Math.max(...vals), w = 300 / vals.length; return rect(30 + i * w, 155 - h, w - 6, h, i === hi ? C.pink : C.blue, 4) + text(30 + i * w + (w - 6) / 2, 173, i, 13); }).join(''));
+  const vec = (list) => F(path('M40 160H330M40 160V15', C.grey, 'none', 2) + list.map(([x1, y1, x2, y2, col, l]) => arrow(x1, y1, x2, y2, col, 5) + badge((x1 + x2) / 2 - 14, (y1 + y2) / 2 - 8, l, C.cream)).join(''));
+
+  add({ id: 'h3u1', grade: 6, course: PS, title: L('경우의 수', 'Advanced Counting'), sign: ['#ffd3e0', 'nHr', 'count'],
+    concept: [
+      card('중복순열', 'Permutations with repetition', '비밀번호는 같은 숫자를 또 써도 돼요. 칸마다 선택지가 그대로!', 'A passcode can reuse digits: every slot keeps all the choices.', 'n개에서 중복을 허용해 r개를 나열: n^r', 'Arrange r from n with repetition: n^r', chips(['3', '×', '3', '×', '3', '×', '3'], C.sky)),
+      card('중복조합과 이항정리', 'Stars-and-bars and binomials', '아이스크림 3맛에서 같은 맛을 여러 번 골라도 돼요. 순서는 상관없고!', 'Pick scoops from 3 flavours, repeats allowed, order ignored.', 'nHr = (n+r−1)Cr.  (a+b)^n 전개의 일반항: nCr a^(n−r) b^r', 'nHr = (n+r−1)Cr.  General term of (a+b)^n: nCr a^(n−r) b^r', F([[1], [1, 1], [1, 2, 1], [1, 3, 3, 1]].map((r, i) => r.map((v, j) => circ(180 - i * 26 + j * 52, 28 + i * 42, 18, C.yellow, { stroke: C.ink, 'stroke-width': 2 }) + text(180 - i * 26 + j * 52, 34 + i * 42, v, 16)).join('')).join(''), 185))
+    ],
+    types: [['중복순열', 'Repeated permutation', '(선택지)^(칸 수)', 'choices^slots'], ['중복조합', 'Repeated combination', 'n+r−1 C r', 'C(n+r−1, r)'], ['이항계수', 'Binomial coefficient', '일반항에서 지수를 맞춰요.', 'Match the exponent in the general term.']],
+    levels: [
+      () => { const n = int(3, 6), r = int(2, 4); return withPic(mc(L('1부터 ' + n + '까지의 숫자를 중복 사용하여 만드는 ' + r + '자리 자연수의 개수는?', 'How many ' + r + '-digit numbers use digits 1 to ' + n + ', repeats allowed?'), String(n ** r), [String(r ** n === n ** r ? n ** r + 2 : r ** n), String(n * r), String(n ** r + 1), String(n ** r - n)], L(n + '^' + r, n + '^' + r)), chips(Array(r).fill('?'), C.sky)); },
+      () => { const n = int(3, 5), r = int(2, 5), v = Cb(n + r - 1, r); return withPic(mc(L(n + '종류의 과일에서 중복을 허용해 ' + r + '개를 고르는 경우의 수는?', 'Choose ' + r + ' fruits from ' + n + ' kinds, repeats allowed. How many ways?'), String(v), [String(n ** r), String(Cb(n + r, r)), String(v + 1), String(v - 1)], L((n + r - 1) + 'C' + r, (n + r - 1) + 'C' + r)), chips(['🍎', '🍌', '🍇', '🍓', '🍊'].slice(0, n), C.white)); },
+      () => { const n = int(4, 6), k = int(2, 3), a = int(2, 3), v = Cb(n, k) * a ** (n - k); return withPic(mc(L('(x + ' + a + ')^' + n + ' 의 전개식에서 x^' + k + '의 계수는?', 'Coefficient of x^' + k + ' in (x + ' + a + ')^' + n + '?'), String(v), [String(Cb(n, k)), String(Cb(n, k) * a ** k), String(v + Cb(n, k)), String(a ** (n - k))], L(n + 'C' + k + ' × ' + a + '^' + (n - k), n + 'C' + k + ' × ' + a + '^' + (n - k))), bars(Array.from({ length: n + 1 }, (_, i) => Cb(n, i)), k)); }
+    ] });
+
+  add({ id: 'h3u2', grade: 6, course: PS, title: L('확률', 'Conditional Probability'), sign: ['#c9f2e1', 'P(B|A)', 'chance'],
+    concept: [
+      card('조건부확률', 'Conditional probability', '"안경 쓴 친구들 중에서"처럼 전체를 새로 정하고 세요.', '“Among those with glasses…” — shrink the whole, then count.', 'P(B|A) = {P(A∩B)|P(A)}', 'P(B|A) = {P(A∩B)|P(A)}', F(rect(20, 20, 320, 140, C.cream, 16) + circ(140, 90, 60, C.blue, { opacity: 0.5 }) + circ(215, 90, 60, C.pink, { opacity: 0.5 }) + text(115, 95, 'A', 22) + text(245, 95, 'B', 22) + text(178, 95, 'A∩B', 15))),
+      card('독립', 'Independence', '동전 결과는 주사위에게 아무 영향도 없어요. 그럼 곱하면 끝!', 'A coin doesn’t affect a die: just multiply.', 'A, B가 독립이면 P(A∩B) = P(A)P(B). 독립시행: nCr p^r (1−p)^(n−r)', 'If independent, P(A∩B) = P(A)P(B). Binomial trials: nCr p^r (1−p)^(n−r)', flow('🪙 1/2', '🎲 1/6', '둘 다 = 1/12'))
+    ],
+    types: [['조건부확률', 'Conditional', '분모는 "조건" 쪽!', 'Divide by the condition.'], ['독립사건', 'Independent events', '곱하기', 'Multiply.'], ['독립시행', 'Repeated trials', 'nCr × (1/2)^n', 'nCr × (1/2)^n']],
+    levels: [
+      () => { const a = int(2, 9), b = int(2, 9), c = int(2, 9), d = int(2, 9); return withPic(mc(L('안경 쓴 남학생 ' + a + '명, 안 쓴 남학생 ' + b + '명, 안경 쓴 여학생 ' + c + '명, 안 쓴 여학생 ' + d + '명. 뽑은 학생이 안경을 썼을 때 남학생일 확률은?', 'Glasses: ' + a + ' boys, ' + c + ' girls. No glasses: ' + b + ' boys, ' + d + ' girls. Given the chosen student wears glasses, probability it is a boy?'), frac(a, a + c), [frac(a, a + b), frac(a, a + b + c + d), frac(c, a + c), frac(a + 1, a + c + 2), frac(a, a + c + 1), frac(b, b + d), frac(1, a + c), frac(c + 1, a + c + 1), '1'], L('{' + a + '|' + a + ' + ' + c + '}', '{' + a + '|' + a + ' + ' + c + '}')), F([['', '👓', '✕'], ['👦', a, b], ['👧', c, d]].map((r, i) => r.map((v, j) => rect(75 + j * 75, 25 + i * 45, 68, 38, i && j === 1 ? C.yellow : C.white, 8, { stroke: C.ink, 'stroke-width': 2 }) + text(109 + j * 75, 50 + i * 45, v, 18)).join('')).join(''))); },
+      () => { const p = int(2, 5), q = int(3, 7); return withPic(mc(L('독립인 두 사건 A, B에서 P(A) = {1|' + p + '}, P(B) = {1|' + q + '} 일 때 P(A∩B)는?', 'A, B independent with P(A) = {1|' + p + '}, P(B) = {1|' + q + '}. Find P(A∩B).'), frac(1, p * q), [frac(p + q, p * q), frac(1, p + q), frac(2, p * q), frac(1, p * q + 1)], L('곱합니다.', 'Multiply.')), flow('P(A)', '× P(B)')); },
+      () => { const n = int(4, 6), k = int(2, 3), v = frac(Cb(n, k), 2 ** n); return withPic(mc(L('동전을 ' + n + '번 던질 때 앞면이 정확히 ' + k + '번 나올 확률은?', 'Toss a coin ' + n + ' times. Probability of exactly ' + k + ' heads?'), v, [frac(1, 2 ** n), frac(k, n), frac(Cb(n, k) + 1, 2 ** n), frac(Cb(n, k), 2 ** (n + 1)), frac(1, 2 ** k)], L(n + 'C' + k + ' × ({1|2})^' + n, n + 'C' + k + ' × (1/2)^' + n)), bars(Array.from({ length: n + 1 }, (_, i) => Cb(n, i)), k)); }
+    ] });
+
+  const bell = (o = {}) => graph([x => 3 * Math.exp(-x * x / 2)], Object.assign({ x: [-4, 4], y: [-0.4, 3.4] }, o));
+  add({ id: 'h3u3', grade: 6, course: PS, title: L('통계', 'Statistics'), sign: ['#bfe3ff', 'N(m,σ²)', 'data'],
+    concept: [
+      card('이항분포', 'Binomial distribution', '슛 100번 중 몇 번 들어갈까? 평균은 (횟수 × 성공률)!', 'Out of 100 shots, how many go in? On average: shots × success rate.', 'B(n, p): E(X) = np, V(X) = np(1−p)', 'B(n, p): E(X) = np, V(X) = np(1−p)', bars([1, 6, 15, 20, 15, 6, 1], 3)),
+      card('정규분포', 'Normal distribution', '키처럼 평균 근처가 가장 많고 양 끝은 드문 종 모양이에요.', 'Like heights: most near the average, few at the ends — a bell.', 'Z = {X − m|σ}로 표준화합니다. P(0≤Z≤1) = 0.3413, P(0≤Z≤2) = 0.4772', 'Standardize with Z = {X − m|σ}. P(0≤Z≤1) = 0.3413, P(0≤Z≤2) = 0.4772', bell({ shade: [x => 3 * Math.exp(-x * x / 2), -1, 1] }))
+    ],
+    types: [['평균', 'Mean', 'np', 'np'], ['분산', 'Variance', 'np(1−p)', 'np(1−p)'], ['표준화', 'Standardizing', '(X − m) ÷ σ', '(X − m) ÷ σ']],
+    levels: [
+      () => { const q = pick([2, 3, 4, 5]), n = q * int(6, 30); return withPic(mc(L('X가 B(' + n + ', {1|' + q + '})을 따를 때 E(X)는?', 'X ~ B(' + n + ', {1|' + q + '}). Find E(X).'), String(n / q), [String(n * q), String(n - q), String(n / q + 1), String(n / q - 1)], L(n + ' × {1|' + q + '}', n + ' × {1|' + q + '}')), bars([1, 5, 10, 10, 5, 1], 2)); },
+      () => { const q = pick([2, 3, 4, 5]), n = q * q * int(2, 8), v = n * (q - 1) / (q * q); return withPic(mc(L('X가 B(' + n + ', {1|' + q + '})을 따를 때 V(X)는?', 'X ~ B(' + n + ', {1|' + q + '}). Find V(X).'), String(v), [String(n / q), String(v + 1), String(v * 2), String(v - 1)], L('np(1−p) = ' + v, 'np(1−p) = ' + v)), bars([1, 4, 6, 4, 1], 2)); },
+      () => { const m = int(5, 9) * 10, s = pick([4, 5, 10]), [k, p] = pick([[1, '0.8413'], [2, '0.9772'], [-1, '0.1587'], [-2, '0.0228']]); return withPic(mc(L('X가 N(' + m + ', ' + s + '^2)을 따를 때 P(X ≤ ' + (m + k * s) + ')는? (P(0≤Z≤1)=0.3413, P(0≤Z≤2)=0.4772)', 'X ~ N(' + m + ', ' + s + '^2). Find P(X ≤ ' + (m + k * s) + '). (P(0≤Z≤1)=0.3413, P(0≤Z≤2)=0.4772)'), p, ['0.8413', '0.9772', '0.1587', '0.0228'], L('Z ≤ ' + k, 'Z ≤ ' + k)), bell({ shade: [x => 3 * Math.exp(-x * x / 2), -4, k], v: [k] })); }
+    ] });
+
+  add({ id: 'h3u4', grade: 6, course: CB, title: L('수열의 극한', 'Limits of Sequences'), sign: ['#e3dbff', '∞', 'n→∞'],
+    concept: [
+      card('수열의 극한', 'Limit of a sequence', 'n이 엄청 커지면 작은 항들은 먼지처럼 무시돼요. 제일 큰 것끼리!', 'When n is huge, small terms are dust. Only the biggest matter.', '분자·분모를 분모의 최고차항으로 나눕니다. |r| < 1이면 r^n → 0', 'Divide by the highest power. If |r| < 1 then r^n → 0.', graph([x => (x > 0.4 ? 2 - 2 / x : NaN)], { x: [-1, 12], y: [-1, 3], h: [2] })),
+      card('등비급수', 'Geometric series', '케이크의 절반, 또 그 절반… 끝없이 더해도 한 판을 넘지 않아요!', 'Half a cake, then half of the rest… endless pieces never exceed one cake!', '|r| < 1일 때 합 = {a|1 − r}', 'For |r| < 1 the sum is {a|1 − r}.', F(rect(100, 10, 160, 160, C.white, 4, { stroke: C.ink, 'stroke-width': 3 }) + rect(100, 10, 80, 160, C.blue, 2) + rect(180, 10, 80, 80, C.pink, 2) + rect(180, 90, 40, 80, C.yellow, 2) + rect(220, 90, 40, 40, C.green, 2) + text(140, 95, '1/2', 20, C.white) + text(220, 55, '1/4', 17, C.white) + text(200, 135, '1/8', 14)))
+    ],
+    types: [['분수꼴 극한', 'Rational limit', '최고차항의 계수비', 'Ratio of leading coefficients.'], ['등비급수의 합', 'Series sum', 'a ÷ (1 − r)', 'a ÷ (1 − r)'], ['∞ − ∞ 꼴', '∞ − ∞ form', '유리화!', 'Rationalize.']],
+    levels: [
+      () => { const a = int(2, 9), b = nz(-7, 7), c = int(2, 6), d = nz(-7, 7); return withPic(mc(L('lim (n→∞) {' + poly([a, 'n'], [b, '']) + '|' + poly([c, 'n'], [d, '']) + '} 의 값은?', 'lim (n→∞) of {' + poly([a, 'n'], [b, '']) + '|' + poly([c, 'n'], [d, '']) + '}?'), frac(a, c), [frac(b, d), frac(c, a), frac(a + 1, c), '0', frac(a, c + 1)], L('n으로 나누면 {' + a + '|' + c + '}', 'Divide by n: {' + a + '|' + c + '}')), graph([x => (x > 0.3 && Math.abs(c * x + d) > 0.2 ? (a * x + b) / (c * x + d) : NaN)], { x: [-1, 30], y: [-2, 8], h: [a / c] })); },
+      () => { const a = int(1, 8), q = int(2, 5); return withPic(mc(L('첫째항 ' + a + ', 공비 {1|' + q + '}인 등비급수의 합은?', 'Sum of the infinite geometric series with first term ' + a + ', ratio {1|' + q + '}?'), frac(a * q, q - 1), [frac(a * q, q + 1), frac(a, q - 1), frac(a * q + 1, q - 1), String(a * q)], L(a + ' ÷ (1 − {1|' + q + '})', a + ' ÷ (1 − {1|' + q + '})')), bars([8, 4, 2, 1, 0.5], 0)); },
+      () => { const a = int(1, 7) * 2 + int(0, 1); return withPic(mc(L('lim (n→∞) (√(n^2 + ' + a + 'n) − n) 의 값은?', 'lim (n→∞) of (√(n^2 + ' + a + 'n) − n)?'), frac(a, 2), [String(a), '0', frac(a, 4), frac(a + 2, 2)], L('유리화: {' + a + 'n|√(…) + n} → {' + a + '|2}', 'Rationalize to get {' + a + '|2}')), flow('∞ − ∞ ⚠', '유리화 / rationalize')); }
+    ] });
+
+  add({ id: 'h3u5', grade: 6, course: CB, title: L('미분법', 'Differentiation Techniques'), sign: ['#ffd3e0', 'eˣ', "d/dx"],
+    concept: [
+      card('지수·로그·삼각함수의 미분', 'Derivatives of special functions', 'eˣ는 미분해도 자기 자신! 거울 같은 함수예요.', 'eˣ is its own derivative — a mirror function!', '(e^x)′ = e^x, (ln x)′ = {1|x}, (sin x)′ = cos x, lim(x→0) {sin x|x} = 1', '(e^x)′ = e^x, (ln x)′ = {1|x}, (sin x)′ = cos x, lim(x→0) {sin x|x} = 1', graph([Math.exp, Math.log], { x: [-4, 5], y: [-3, 6] })),
+      card('곱의 미분과 합성함수', 'Product and chain rules', '곱은 "번갈아 한 번씩", 합성은 "겉 벗기고 속 벗기기"!', 'Product: take turns. Chain: peel the outside, then the inside.', '(fg)′ = f′g + fg′,  {f(g(x))}′ = f′(g(x)) g′(x)', '(fg)′ = f′g + fg′,  (f(g(x)))′ = f′(g(x)) g′(x)', flow('겉함수 미분 / outer', '× 속함수 미분 / inner'))
+    ],
+    types: [['곱의 미분', 'Product rule', "f′g + fg′", "f′g + fg′"], ['합성함수 미분', 'Chain rule', '속 미분을 꼭 곱해요!', 'Don’t forget the inner derivative.'], ['삼각함수 극한', 'Trig limit', 'sin x / x → 1', 'sin x / x → 1']],
+    levels: [
+      () => { const a = nz(-6, 8); return withPic(mc(L('f(x) = (' + poly([1, 'x'], [a, '']) + ')e^x 일 때 f′(0)의 값은?', 'f(x) = (' + poly([1, 'x'], [a, '']) + ')e^x. Find f′(0).'), String(a + 1), [String(a), String(a - 1), String(a + 2), '1'], L('f′(x) = e^x + (' + poly([1, 'x'], [a, '']) + ')e^x', 'f′(x) = e^x + (' + poly([1, 'x'], [a, '']) + ')e^x')), graph([x => (x + a) * Math.exp(x)], { x: [-6, 2], y: [-6, 12], v: [0] })); },
+      () => { const a = nz(-3, 4), v = 6 * (1 + a) ** 2; return withPic(mc(L('f(x) = (' + poly([1, 'x^2'], [a, '']) + ')^3 일 때 f′(1)의 값은?', 'f(x) = (' + poly([1, 'x^2'], [a, '']) + ')^3. Find f′(1).'), String(v), [String(3 * (1 + a) ** 2), String((1 + a) ** 3), String(v + 6), String(v + 1)], L('3(1 + ' + a + ')^2 × 2', '3(1 + ' + a + ')^2 × 2')), flow('( )³ → 3( )²', '× 2x')); },
+      () => { const a = int(2, 9), b = int(2, 7); return withPic(mc(L('lim (x→0) {sin ' + a + 'x|' + b + 'x} 의 값은?', 'lim (x→0) of {sin ' + a + 'x|' + b + 'x}?'), frac(a, b), [frac(b, a) === frac(a, b) ? '0' : frac(b, a), '1', frac(a, b + 1), frac(a + 1, b)], L('{sin ' + a + 'x|' + a + 'x} × {' + a + '|' + b + '}', '{sin ' + a + 'x|' + a + 'x} × {' + a + '|' + b + '}')), graph([x => (x === 0 ? NaN : Math.sin(a * x) / (b * x))], { x: [-3, 3], y: [-2, 5] })); }
+    ] });
+
+  add({ id: 'h3u6', grade: 6, course: CB, title: L('적분법', 'Integration Techniques'), sign: ['#ffe0cb', '∫eˣ', 'area'],
+    concept: [
+      card('치환적분', 'Substitution', '복잡한 덩어리에 새 이름 t를 붙이면 쉬워져요.', 'Give the messy chunk a new name, t, and it gets easy.', 't = g(x)로 놓으면 ∫ f(g(x)) g′(x) dx = ∫ f(t) dt', 'With t = g(x): ∫ f(g(x)) g′(x) dx = ∫ f(t) dt', flow('∫ 2x (x² + 1)² dx', 't = x² + 1', '∫ t² dt')),
+      card('부분적분', 'Integration by parts', '곱셈 적분은 하나는 적분, 하나는 미분하며 자리를 바꿔요.', 'For products, integrate one, differentiate the other, and swap.', '∫ u v′ dx = uv − ∫ u′ v dx', '∫ u v′ dx = uv − ∫ u′ v dx', graph([Math.log], { x: [-1, 5], y: [-2, 2], shade: [Math.log, 1, Math.E], v: [Math.E] }))
+    ],
+    types: [['지수함수의 적분', 'Exponential integral', 'eˣ는 그대로', 'eˣ stays eˣ.'], ['치환적분', 'Substitution', '적분 구간도 바꿔요.', 'Change the limits too.'], ['부분적분', 'By parts', '∫ln x = x ln x − x', '∫ln x = x ln x − x']],
+    levels: [
+      () => { const k = int(3, 12); return withPic(mc(L('∫[0, ln ' + k + '] e^x dx 의 값은?', 'Evaluate ∫[0, ln ' + k + '] e^x dx.'), String(k - 1), [String(k), String(k + 1), String(k - 2)], L('e^(ln ' + k + ') − e^0 = ' + (k - 1), 'e^(ln ' + k + ') − e^0 = ' + (k - 1))), graph([Math.exp], { x: [-1, 3], y: [-1, 14], shade: [Math.exp, 0, Math.log(k)] })); },
+      () => { const a = int(1, 5), v = frac((1 + a) ** 3 - a ** 3, 3); return withPic(mc(L('∫[0, 1] 2x(x^2 + ' + a + ')^2 dx 의 값은?', 'Evaluate ∫[0, 1] 2x(x^2 + ' + a + ')^2 dx.'), v, [frac((1 + a) ** 3, 3), String((1 + a) ** 3 - a ** 3), frac((1 + a) ** 2 - a * a, 2), frac((1 + a) ** 3 + a, 3)], L('t = x^2 + ' + a + ': ∫[' + a + ', ' + (a + 1) + '] t^2 dt', 't = x^2 + ' + a + ': ∫[' + a + ', ' + (a + 1) + '] t^2 dt')), flow('t = x² + ' + a, 'dt = 2x dx')); },
+      () => { const k = int(2, 9); return withPic(mc(L('∫[1, e] ' + k + ' ln x dx 의 값은?', 'Evaluate ∫[1, e] ' + k + ' ln x dx.'), String(k), [k + 'e', k + '(e − 1)', String(k + 1), String(k - 1)], L(k + '[x ln x − x] = ' + k, k + '[x ln x − x] = ' + k)), graph([x => k * Math.log(x)], { x: [-1, 4], y: [-4, 14], shade: [x => k * Math.log(x), 1, Math.E] })); }
+    ] });
+
+  add({ id: 'h3u7', grade: 6, course: GE, title: L('이차곡선', 'Conic Sections'), sign: ['#c9f2e1', '⬭', 'conics'],
+    concept: [
+      card('포물선', 'Parabola', '접시 안테나! 들어온 신호가 초점 한 곳에 모여요.', 'A satellite dish: signals gather at the focus.', 'y² = 4px: 초점 (p, 0), 준선 x = −p', 'y² = 4px: focus (p, 0), directrix x = −p', graph([x => 2 * Math.sqrt(x), x => -2 * Math.sqrt(x)], { x: [-4, 6], y: [-5, 5], v: [-1], pts: [[1, 0, '초점']] })),
+      card('타원과 쌍곡선', 'Ellipse and hyperbola', '못 두 개에 실을 걸고 팽팽하게 그리면 타원! (거리의 합이 일정)', 'Loop string around two pins and draw: an ellipse (constant sum of distances).', '타원 {x²|a²} + {y²|b²} = 1 (a>b): 초점 (±√(a²−b²), 0). 쌍곡선 {x²|a²} − {y²|b²} = 1: 점근선 y = ±{b|a}x', 'Ellipse {x²|a²} + {y²|b²} = 1: foci (±√(a²−b²), 0). Hyperbola {x²|a²} − {y²|b²} = 1: asymptotes y = ±{b|a}x', F('<ellipse cx="180" cy="90" rx="140" ry="70" fill="' + C.sky + '" stroke="' + C.ink + '" stroke-width="3"/>' + path('M60 90L150 23L300 90', C.red, 'none', 3) + circ(60, 90, 7, C.ink) + circ(300, 90, 7, C.ink) + circ(150, 23, 7, C.yellow)))
+    ],
+    types: [['포물선의 초점', 'Focus', '4p 를 먼저 찾아요.', 'Find 4p first.'], ['타원의 초점', 'Ellipse foci', 'c² = a² − b²', 'c² = a² − b²'], ['쌍곡선의 점근선', 'Asymptotes', 'y = ±(b/a)x', 'y = ±(b/a)x']],
+    levels: [
+      () => { const p = nz(-6, 7), pt = x => '(' + x + ', 0)'; return withPic(mc(L('포물선 y^2 = ' + 4 * p + 'x 의 초점의 좌표는?', 'Focus of y^2 = ' + 4 * p + 'x?'), pt(p), [pt(-p), pt(4 * p), pt(2 * p), '(0, ' + p + ')'], L('4p = ' + 4 * p, '4p = ' + 4 * p)), F(path(p > 0 ? 'M260 10Q60 90 260 170' : 'M100 10Q300 90 100 170', C.purple, 'none', 5) + path('M20 90H340', C.grey, 'none', 2) + badge(180, 60, '초점 ?', C.yellow))); },
+      () => { const [a, b, c] = pick([[5, 4, 3], [5, 3, 4], [13, 12, 5], [10, 8, 6], [13, 5, 12], [17, 15, 8]]), s = v => '(±' + v + ', 0)'; return withPic(mc(L('타원 {x^2|' + a * a + '} + {y^2|' + b * b + '} = 1 의 초점은?', 'Foci of {x^2|' + a * a + '} + {y^2|' + b * b + '} = 1?'), s(c), [s(a), s(b), s(a * a - b * b), s(c + 1)], L('c^2 = ' + a * a + ' − ' + b * b, 'c^2 = ' + a * a + ' − ' + b * b)), F('<ellipse cx="180" cy="90" rx="140" ry="' + (140 * b / a * 0.6 + 20).toFixed(0) + '" fill="' + C.sky + '" stroke="' + C.ink + '" stroke-width="3"/>' + circ(110, 90, 7, C.red) + circ(250, 90, 7, C.red) + text(180, 96, '?', 24))); },
+      () => { const a = int(2, 7), b = int(2, 9), s = v => 'y = ±' + (v === '1' ? '' : v) + 'x'; return withPic(mc(L('쌍곡선 {x^2|' + a * a + '} − {y^2|' + b * b + '} = 1 의 점근선은?', 'Asymptotes of {x^2|' + a * a + '} − {y^2|' + b * b + '} = 1?'), s(frac(b, a)), [s(frac(a, b)), s(frac(b * b, a * a)), s(frac(b + 1, a)), s(frac(b, a + 1)), s(frac(b + 2, a)), s(frac(b, a + 2))], L('y = ±{b|a}x', 'y = ±{b|a}x')), graph([x => (Math.abs(x) >= a ? b * Math.sqrt(x * x / a / a - 1) : NaN), x => (Math.abs(x) >= a ? -b * Math.sqrt(x * x / a / a - 1) : NaN)], { x: [-16, 16], y: [-16, 16] })); }
+    ] });
+
+  const box3 = F(path('M110 60H250V160H110Z M150 20H290V120', C.ink, 'none', 3) + path('M110 60L150 20M250 60L290 20M250 160L290 120', C.ink) + path('M110 160L150 120H290M150 120V20', C.grey, 'none', 2, { 'stroke-dasharray': '6 5' }) + path('M110 160L290 20', C.red, 'none', 4) + badge(200, 80, 'd', C.yellow));
+  add({ id: 'h3u8', grade: 6, course: GE, title: L('공간도형과 공간좌표', 'Solid Geometry & 3D Coordinates'), sign: ['#fff1c2', 'xyz', '3D'],
+    concept: [
+      card('삼수선의 정리와 정사영', 'Projections', '햇빛이 똑바로 내리쬘 때 바닥에 생기는 그림자가 정사영이에요.', 'The shadow cast by a noon sun straight down is the orthogonal projection.', '정사영의 넓이 S′ = S cos θ', 'Projected area S′ = S cos θ', F(path('M40 140H300L340 170H80Z', C.ink, C.mint) + path('M100 40L260 80L220 110Z', C.ink, C.sky) + path('M100 155L260 155L220 165Z', C.ink, C.grey) + path('M100 40V155M260 80V155M220 110V165', C.orange, 'none', 2, { 'stroke-dasharray': '5 5' }))),
+      card('공간좌표', '3D coordinates', '방 안의 모기 위치는 가로·세로·높이 3개의 수로 말해요.', 'A fly in your room needs three numbers: across, deep, up.', '거리 √(Δx² + Δy² + Δz²). 구: (x−a)² + (y−b)² + (z−c)² = r²', 'Distance √(Δx² + Δy² + Δz²). Sphere: (x−a)² + (y−b)² + (z−c)² = r²', box3)
+    ],
+    types: [['공간에서의 거리', '3D distance', '세 차이를 제곱해 더해요.', 'Square three differences.'], ['중점', 'Midpoint', '평균을 내요.', 'Average each coordinate.'], ['구의 반지름', 'Sphere radius', '완전제곱식 세 개', 'Complete three squares.']],
+    levels: [
+      () => { const [a, b, c, d] = pick([[1, 2, 2, 3], [2, 3, 6, 7], [1, 4, 8, 9], [4, 4, 7, 9], [2, 6, 9, 11]]); return withPic(mc(L('원점과 점 (' + a + ', ' + b + ', ' + c + ') 사이의 거리는?', 'Distance from the origin to (' + a + ', ' + b + ', ' + c + ')?'), String(d), [String(a + b + c), String(d + 1), String(d - 1), String(d + 2)], L('√(' + (a * a + b * b + c * c) + ') = ' + d, '√(' + (a * a + b * b + c * c) + ') = ' + d)), box3); },
+      () => { const m = [nz(-5, 5), nz(-5, 5), nz(-5, 5)], h = [int(1, 4), int(1, 4), int(1, 4)], A1 = m.map((v, i) => v - h[i]), B1 = m.map((v, i) => v + h[i]), s = v => '(' + v.join(', ') + ')'; return withPic(mc(L('두 점 ' + s(A1) + ', ' + s(B1) + '의 중점은?', 'Midpoint of ' + s(A1) + ' and ' + s(B1) + '?'), s(m), [s(h), s([m[0] + 1, m[1], m[2]]), s([m[0], m[1] - 1, m[2]]), s([m[0], m[1], m[2] + 1])], L('좌표의 평균', 'Average the coordinates')), box3); },
+      () => { const a = nz(-3, 3), b = nz(-3, 3), c = nz(-3, 3), r = int(2, 6), e = poly([1, 'x^2'], [1, 'y^2'], [1, 'z^2'], [-2 * a, 'x'], [-2 * b, 'y'], [-2 * c, 'z'], [a * a + b * b + c * c - r * r, '']) + ' = 0'; return withPic(mc(L('구 ' + e + ' 의 반지름은?', 'Radius of the sphere ' + e + '?'), String(r), [String(r * r), String(r + 1), String(r - 1), String(r + 2)], L('r^2 = ' + r * r, 'r^2 = ' + r * r)), F(circ(180, 90, 75, C.sky, { stroke: C.ink, 'stroke-width': 3 }) + '<ellipse cx="180" cy="90" rx="75" ry="22" fill="none" stroke="' + C.ink + '" stroke-width="2" stroke-dasharray="6 5"/>' + path('M180 90H255', C.red, 'none', 4) + badge(218, 82, '?', C.yellow))); }
+    ] });
+
+  add({ id: 'h3u9', grade: 6, course: GE, title: L('벡터', 'Vectors'), sign: ['#bfe3ff', '→', 'vector'],
+    concept: [
+      card('벡터의 덧셈', 'Adding vectors', '"동쪽으로 갔다가 북쪽으로" — 화살표를 이어 붙이면 합!', 'Walk east then north: join the arrows head to tail.', '성분끼리 더합니다: (a₁, a₂) + (b₁, b₂) = (a₁+b₁, a₂+b₂)', 'Add components: (a₁, a₂) + (b₁, b₂) = (a₁+b₁, a₂+b₂)', vec([[40, 160, 180, 130, C.blue, 'a'], [180, 130, 260, 40, C.pink, 'b'], [40, 160, 260, 40, C.green, 'a+b']])),
+      card('내적', 'Dot product', '두 화살표가 얼마나 "같은 쪽"을 보는지 재는 수. 직각이면 0!', 'It measures how much two arrows point the same way. At 90° it is 0.', 'a·b = |a||b|cos θ = a₁b₁ + a₂b₂', 'a·b = |a||b|cos θ = a₁b₁ + a₂b₂', vec([[40, 160, 260, 130, C.blue, 'a'], [40, 160, 160, 40, C.pink, 'b']]))
+    ],
+    types: [['벡터의 합', 'Vector sum', '성분끼리', 'Component-wise.'], ['내적', 'Dot product', '곱해서 더하기', 'Multiply and add.'], ['수직 조건', 'Perpendicular', '내적 = 0', 'Dot product = 0.']],
+    levels: [
+      () => { const a = [nz(-6, 6), nz(-6, 6)], b = [nz(-6, 6), nz(-6, 6)], s = (x, y) => '(' + x + ', ' + y + ')', x = a[0] + b[0], y = a[1] + b[1]; return withPic(mc(L('a = ' + s(...a) + ', b = ' + s(...b) + ' 일 때 a + b는?', 'a = ' + s(...a) + ', b = ' + s(...b) + '. Find a + b.'), s(x, y), [s(a[0] - b[0], a[1] - b[1]), s(x + 1, y), s(x, y - 1), s(y, x)], L('성분끼리 더합니다.', 'Add components.')), vec([[60, 140, 180, 110, C.blue, 'a'], [180, 110, 250, 40, C.pink, 'b']])); },
+      () => { const a = [nz(-6, 6), nz(-6, 6)], b = [nz(-6, 6), nz(-6, 6)], v = a[0] * b[0] + a[1] * b[1]; return withPic(mc(L('a = (' + a.join(', ') + '), b = (' + b.join(', ') + ') 의 내적 a·b는?', 'Dot product of (' + a.join(', ') + ') and (' + b.join(', ') + ')?'), String(v), [String(a[0] * b[0] - a[1] * b[1]), String(v + 2), String(v - 1), String(-v)], L(a[0] * b[0] + ' + (' + a[1] * b[1] + ')', a[0] * b[0] + ' + (' + a[1] * b[1] + ')')), vec([[40, 160, 260, 130, C.blue, 'a'], [40, 160, 160, 40, C.pink, 'b']])); },
+      () => { const m = nz(-5, 5), p = int(1, 5), k = nz(-6, 6); /* (p, m) ⊥ (k', q) */ const bx = m * k, by = -p * k; return withPic(mc(L('a = (' + p + ', ' + m + '), b = (' + bx + ', t) 가 수직일 때 t는?', 'a = (' + p + ', ' + m + ') and b = (' + bx + ', t) are perpendicular. Find t.'), String(by), [String(-by), String(by + 1), String(by - 1), String(bx)], L(p + '×' + bx + ' + (' + m + ')t = 0', p + '×' + bx + ' + (' + m + ')t = 0')), vec([[60, 150, 250, 100, C.blue, 'a'], [60, 150, 100, 20, C.pink, 'b']])); }
+    ] });
+})(typeof window !== 'undefined' ? window : globalThis);

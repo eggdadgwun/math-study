@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 const ctx = vm.createContext({});
-for (const f of ['js/core.js', 'js/units-g2.js', 'js/units-g3.js']) vm.runInContext(readFileSync(new URL('../' + f, import.meta.url), 'utf8'), ctx);
+for (const f of ['js/core.js', 'js/units-g2.js', 'js/units-g3.js', 'js/art.js', 'js/figures.js', 'js/book.js', 'js/easy.js', 'js/high.js', 'js/units-h1.js', 'js/units-h2.js', 'js/units-h3.js', 'js/extra.js', 'js/comic.js', 'js/canada.js']) vm.runInContext(readFileSync(new URL('../' + f, import.meta.url), 'utf8'), ctx);
 let n = 0, bad = [];
 for (const u of ctx.MS.units) u.levels.forEach((gen, lv) => {
   for (let i = 0; i < 2000; i++) {
@@ -16,3 +16,34 @@ for (const u of ctx.MS.units) u.levels.forEach((gen, lv) => {
 });
 console.log(`${ctx.MS.units.length} units, ${n} questions checked, ${bad.length} failures`);
 if (bad.length) { console.log(bad.join('\n')); process.exit(1); }
+
+// 그림 검사: 모든 개념과 문제에 그림이 오류 없이 만들어지는지
+const M = ctx.MS, pics = [];
+for (const u of M.units) {
+  M.art.icon(u.id);
+  if (M.conceptArt[u.id].length !== u.concept.length || M.conceptArt[u.id].some(s => /undefined|NaN/.test(s))) pics.push(u.id + ' concept');
+  if (M.easy[u.id].length !== u.concept.length) pics.push(u.id + ' easy');
+  if (M.types[u.id].length !== 3) pics.push(u.id + ' types');
+  u.levels.forEach((gen, level) => {
+    for (let i = 0; i < 300; i++) {
+      const q = Object.assign(gen(), { unit: u.id, level }), s = M.qfig(q);
+      if (/undefined|NaN|Infinity|null/.test(s)) { pics.push(`${u.id} L${level + 1}: ${q.q.ko}`); break; }
+    }
+  });
+}
+console.log(`pictures checked, ${pics.length} failures`);
+if (pics.length) { console.log(pics.join('\n')); process.exit(1); }
+
+// 문제은행: 모든 단원·수준에 서로 다른 100문항, 매번 같은 내용, 비슷한 문제 생성
+const short = [];
+for (const u of M.units) if (!M.canada[u.id]) short.push(u.id + ' canada');
+for (const u of M.units) {
+  if (!M.comic[u.id] || M.comic[u.id].length !== 4) short.push(u.id + ' comic');
+  for (let l = 0; l < 3; l++) {
+    const b = M.bankOf(u.id, l);
+    if (b.length !== 100 || new Set(b.map(q => q.q.ko)).size !== 100) short.push(`${u.id} L${l + 1}: ${b.length}`);
+    for (const q of [b[0], b[50], b[99]].filter(Boolean)) if (M.similar(q).q.ko === q.q.ko) short.push(`${u.id} L${l + 1}: no similar`);
+  }
+}
+console.log(`bank: ${M.units.length * 3 * 100} questions, ${short.length} failures`);
+if (short.length) { console.log(short.join('\n')); process.exit(1); }

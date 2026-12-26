@@ -1,0 +1,67 @@
+/* 직접 그린 SVG 그림 / original SVG art */
+(function (G) {
+  const MS = G.MS;
+  const C = { ink: '#27304a', blue: '#4f7cff', sky: '#bfe3ff', pink: '#ff7aa2', rose: '#ffd3e0', yellow: '#ffc83d', cream: '#fff1c2', green: '#35c28f', mint: '#c9f2e1', purple: '#8b6cf6', lav: '#e3dbff', orange: '#ff914d', peach: '#ffe0cb', red: '#ef5466', white: '#ffffff', grey: '#aab3c5' };
+
+  const svg = (w, h, body, cls) => '<svg viewBox="0 0 ' + w + ' ' + h + '" class="' + (cls || 'pic') + '" aria-hidden="true">' + body + '</svg>';
+  const attr = o => Object.keys(o).map(k => k + '="' + o[k] + '"').join(' ');
+  const rect = (x, y, w, h, fill, r = 8, more = {}) => '<rect ' + attr(Object.assign({ x, y, width: w, height: h, rx: r, fill }, more)) + '/>';
+  const circ = (cx, cy, r, fill, more = {}) => '<circle ' + attr(Object.assign({ cx, cy, r, fill }, more)) + '/>';
+  const path = (d, stroke = C.ink, fill = 'none', w = 3, more = {}) => '<path ' + attr(Object.assign({ d, stroke, fill, 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, more)) + '/>';
+  const text = (x, y, s, size = 16, fill = C.ink, anchor = 'middle', weight = 700) => '<text x="' + x + '" y="' + y + '" font-size="' + size + '" fill="' + fill + '" text-anchor="' + anchor + '" font-weight="' + weight + '">' + String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</text>';
+  const badge = (x, y, s, fill = C.yellow, size = 15) => { if (s === '') return ''; const w = Math.max(28, String(s).length * size * 0.62 + 14); return rect(x - w / 2, y - size, w, size * 1.7, fill, size * 0.8) + text(x, y + size * 0.22, s, size); };
+  const star = (cx, cy, r, fill = C.yellow, more = {}) => { let d = ''; for (let i = 0; i < 10; i++) { const a = Math.PI / 5 * i - Math.PI / 2, q = i % 2 ? r * 0.45 : r; d += (i ? 'L' : 'M') + (cx + q * Math.cos(a)).toFixed(1) + ' ' + (cy + q * Math.sin(a)).toFixed(1); } return '<path ' + attr(Object.assign({ d: d + 'Z', fill }, more)) + '/>'; };
+  const arrow = (x1, y1, x2, y2, col = C.ink, w = 3) => { const a = Math.atan2(y2 - y1, x2 - x1), p = s => (x2 - 10 * Math.cos(a + s)).toFixed(1) + ' ' + (y2 - 10 * Math.sin(a + s)).toFixed(1); return path('M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + 'M' + p(0.5) + 'L' + x2 + ' ' + y2 + 'L' + p(-0.5), col, 'none', w); };
+  const ball = (x, y, fill, r = 14) => circ(x, y, r, fill) + circ(x - r * 0.35, y - r * 0.35, r * 0.25, '#fff', { opacity: 0.7 });
+  const die = (x, y, n, s = 48) => { const P = { 1: [[1, 1]], 2: [[0, 0], [2, 2]], 3: [[0, 0], [1, 1], [2, 2]], 4: [[0, 0], [2, 0], [0, 2], [2, 2]], 5: [[0, 0], [2, 0], [1, 1], [0, 2], [2, 2]], 6: [[0, 0], [2, 0], [0, 1], [2, 1], [0, 2], [2, 2]] }; return rect(x, y, s, s, C.white, s / 5, { stroke: C.ink, 'stroke-width': 3 }) + P[n].map(([i, j]) => circ(x + s * (0.25 + i * 0.25), y + s * (0.25 + j * 0.25), s * 0.085, C.ink)).join(''); };
+  const chicken = (x, y) => circ(x, y, 22, C.white, { stroke: C.ink, 'stroke-width': 2 }) + circ(x + 16, y - 20, 13, C.white, { stroke: C.ink, 'stroke-width': 2 }) + path('M' + (x + 28) + ' ' + (y - 21) + 'l10 3l-10 4z', C.orange, C.orange, 2) + circ(x + 19, y - 23, 2.4, C.ink) + path('M' + (x + 12) + ' ' + (y - 33) + 'q4 -8 8 0', C.red, C.red, 3) + path('M' + (x - 6) + ' ' + (y + 22) + 'v12m12 -12v12', C.orange, 'none', 3);
+  const rabbit = (x, y) => '<ellipse cx="' + (x - 8) + '" cy="' + (y - 40) + '" rx="6" ry="20" fill="' + C.rose + '" stroke="' + C.ink + '" stroke-width="2"/><ellipse cx="' + (x + 8) + '" cy="' + (y - 40) + '" rx="6" ry="20" fill="' + C.rose + '" stroke="' + C.ink + '" stroke-width="2"/>' + circ(x, y - 12, 18, C.white, { stroke: C.ink, 'stroke-width': 2 }) + circ(x - 6, y - 15, 2.5, C.ink) + circ(x + 6, y - 15, 2.5, C.ink) + path('M' + (x - 3) + ' ' + (y - 7) + 'q3 3 6 0', C.pink) + '<ellipse cx="' + x + '" cy="' + (y + 16) + '" rx="22" ry="16" fill="' + C.white + '" stroke="' + C.ink + '" stroke-width="2"/>' + path('M' + (x - 16) + ' ' + (y + 32) + 'h8m16 0h8M' + (x - 10) + ' ' + (y + 26) + 'h4m12 0h4', C.ink, 'none', 4);
+
+  /* 부엉이 마스코트 '수리' / owl mascot */
+  const owl = (mood = 'happy', cls = 'owl') => {
+    const eye = x => mood === 'cheer' ? path('M' + (x - 9) + ' 52q9 -12 18 0') : circ(x, 50, 15, C.white, { stroke: C.ink, 'stroke-width': 2.5 }) + circ(x + (mood === 'think' ? 4 : 0), mood === 'sad' ? 54 : mood === 'think' ? 45 : 51, 6.5, C.ink) + circ(x + 2, 47, 2, C.white);
+    return svg(120, 130,
+      path('M26 34L22 8L48 24Z', C.purple, C.purple) + path('M94 34L98 8L72 24Z', C.purple, C.purple) +
+      '<ellipse cx="60" cy="72" rx="45" ry="50" fill="' + C.purple + '"/><ellipse cx="60" cy="90" rx="29" ry="28" fill="' + C.lav + '"/>' +
+      path('M46 84q5 6 10 0m8 0q5 6 10 0M52 98q5 6 10 0m2 0q5 6 8 0', C.purple, 'none', 2.5) +
+      eye(43) + eye(77) + path('M53 63L67 63L60 75Z', C.orange, C.orange) +
+      (mood === 'cheer' ? path('M17 74L2 46M103 74L118 46', C.purple, 'none', 12) + star(8, 24, 8) + star(112, 24, 8) : path('M18 70q-10 18 4 34M102 70q10 18 -4 34', C.purple, 'none', 11)) +
+      (mood === 'sad' ? path('M32 34l18 5M88 34l-18 5') : '') + (mood === 'think' ? text(108, 30, '?', 28, C.orange) : '') +
+      path('M44 122h12m8 0h12', C.orange, 'none', 6), cls);
+  };
+
+  /* 학생 아바타 / avatars */
+  const avatar = (i, cls = 'ava') => {
+    const k = [{ f: C.peach, e: 'cat' }, { f: C.rose, e: 'rabbit' }, { f: C.orange, e: 'fox' }, { f: C.white, e: 'panda' }][i % 4];
+    const ears = { cat: path('M14 30L16 6L32 20ZM66 30L64 6L48 20Z', C.ink, k.f), rabbit: '<ellipse cx="28" cy="16" rx="8" ry="17" fill="' + k.f + '" stroke="' + C.ink + '" stroke-width="3"/><ellipse cx="52" cy="16" rx="8" ry="17" fill="' + k.f + '" stroke="' + C.ink + '" stroke-width="3"/>', fox: path('M12 34L10 6L34 22ZM68 34L70 6L46 22Z', C.ink, k.f), panda: circ(18, 22, 11, C.ink) + circ(62, 22, 11, C.ink) };
+    return svg(80, 80, ears[k.e] + circ(40, 46, 29, k.f, { stroke: C.ink, 'stroke-width': 3 }) + (k.e === 'panda' ? circ(29, 42, 9, C.ink) + circ(51, 42, 9, C.ink) + circ(29, 42, 3, C.white) + circ(51, 42, 3, C.white) : circ(29, 43, 4, C.ink) + circ(51, 43, 4, C.ink)) + (k.e === 'fox' ? '<ellipse cx="40" cy="60" rx="17" ry="11" fill="#fff"/>' : '') + circ(40, 54, 4, C.pink) + path('M33 61q7 7 14 0') + circ(20, 55, 5, C.pink, { opacity: 0.45 }) + circ(60, 55, 5, C.pink, { opacity: 0.45 }), cls);
+  };
+
+  /* 단원 그림 (100×100) / unit artwork */
+  const axes = path('M15 82H88M22 90V12', C.ink, 'none', 3);
+  const tri = (pts, fill) => path(pts, C.ink, fill, 3.5);
+  const ICON = {
+    g2u1: [C.sky, circ(50, 50, 34, C.white, { stroke: C.ink, 'stroke-width': 3 }) + path('M50 50V16A34 34 0 0 1 79 67Z', C.ink, C.yellow) + badge(50, 90, '0.333…', C.white, 13)],
+    g2u2: [C.lav, rect(14, 44, 26, 26, C.blue) + rect(44, 44, 26, 26, C.blue) + rect(29, 16, 26, 26, C.pink) + text(80, 38, 'aⁿ', 26) + text(50, 92, 'a×a×a', 15)],
+    g2u3: [C.peach, path('M50 30V82M32 84h36', C.ink, 'none', 5) + path('M16 46L84 24', C.ink, 'none', 5) + path('M6 66L16 46L26 66M74 44L84 24L94 44') + path('M4 66a12 9 0 0 0 24 0zM72 44a12 9 0 0 0 24 0z', C.ink, C.yellow) + circ(50, 35, 6, C.red)],
+    g2u4: [C.mint, axes + path('M24 78L80 22', C.blue, 'none', 5) + path('M26 24L84 70', C.pink, 'none', 5) + circ(53, 49, 7, C.yellow, { stroke: C.ink, 'stroke-width': 2.5 })],
+    g2u5: [C.sky, axes + path('M16 84L84 18', C.red, 'none', 5) + path('M40 60h20v-20', C.ink, 'none', 2.5, { 'stroke-dasharray': '4 4' }) + circ(40, 60, 5, C.ink) + circ(60, 40, 5, C.ink)],
+    g2u6: [C.cream, tri('M50 12L12 82H88Z', C.mint) + circ(50, 58, 23, 'none', { stroke: C.purple, 'stroke-width': 3 }) + circ(50, 58, 4, C.purple)],
+    g2u7: [C.rose, tri('M8 78H42L18 44Z', C.yellow) + tri('M40 84H94L54 16Z', C.sky)],
+    g2u8: [C.mint, rect(36, 8, 26, 26, C.pink, 2) + rect(6, 46, 34, 34, C.yellow, 2) + tri('M40 80H88V44Z', C.white) + path('M78 80V70H88') + text(23, 68, 'a²', 16) + text(49, 27, 'b²', 14)],
+    g2u9: [C.lav, die(8, 36, 5, 40) + die(54, 16, 3, 36) + ball(68, 76, C.red, 13) + ball(46, 86, C.blue, 9)],
+    g3u1: [C.peach, rect(18, 18, 62, 62, C.white, 4, { stroke: C.ink, 'stroke-width': 3 }) + text(49, 58, '2', 30) + text(49, 96, '√2', 18, C.purple)],
+    g3u2: [C.cream, rect(12, 14, 52, 52, C.blue, 2) + rect(64, 14, 24, 52, C.mint, 2) + rect(12, 66, 52, 22, C.rose, 2) + rect(64, 66, 24, 22, C.yellow, 2) + text(38, 48, 'x²', 22, C.white)],
+    g3u3: [C.rose, text(36, 64, 'x²', 42) + text(72, 70, '=0', 28, C.purple) + text(76, 30, '?', 30, C.orange) + star(20, 20, 10)],
+    g3u4: [C.sky, axes + path('M28 16Q52 122 78 16', C.purple, 'none', 5) + circ(53, 69, 5.5, C.yellow, { stroke: C.ink, 'stroke-width': 2 })],
+    g3u5: [C.mint, path('M14 78L84 78V30Z', C.ink, C.yellow) + path('M34 78A20 20 0 0 0 31 67', C.red) + text(45, 71, 'θ', 17) + circ(26, 26, 12, C.orange)],
+    g3u6: [C.lav, circ(50, 50, 36, C.white, { stroke: C.ink, 'stroke-width': 3.5 }) + path('M19 68L50 14L81 68', C.blue, 'none', 4) + path('M19 68L50 50L81 68', C.red, 'none', 4) + circ(50, 50, 4, C.ink)],
+    g3u7: [C.peach, path('M14 84H90', C.ink) + rect(20, 50, 14, 34, C.blue, 3) + rect(42, 28, 14, 56, C.pink, 3) + rect(64, 40, 14, 44, C.green, 3) + path('M20 34L48 14L82 22', C.purple) + circ(20, 34, 5, C.yellow) + circ(48, 14, 5, C.yellow) + circ(82, 22, 5, C.yellow)]
+  };
+  const signs = {};
+  const icon = (id, cls = 'icon') => { if (signs[id]) return signs[id].replace('class="icon"', 'class="' + cls + '"'); const [bg, b] = ICON[id]; return svg(100, 100, rect(0, 0, 100, 100, bg, 22) + b, cls); };
+
+  const trophy = stars => svg(220, 130, path('M80 24h60v22a30 30 0 0 1 -60 0z', C.ink, C.yellow) + path('M80 30H62q0 24 24 28M140 30h18q0 24 -24 28') + path('M110 76v20M86 108h48l-6 -12h-36z', C.ink, C.orange) + [0, 1, 2].map(i => star(44 + i * 66, i === 1 ? 14 : 92, 14, i < stars ? C.yellow : '#e3e7f0', { stroke: C.ink, 'stroke-width': 2 })).join(''), 'pic trophy');
+
+  Object.assign(MS, { art: { C, svg, rect, circ, path, text, badge, star, arrow, ball, die, chicken, rabbit, owl, avatar, icon, signs, trophy, axes } });
+})(typeof window !== 'undefined' ? window : globalThis);

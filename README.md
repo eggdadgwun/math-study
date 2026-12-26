@@ -1,12 +1,14 @@
 # 수학 스터디 · Math Study
 
-중2·중3 수학 학습 웹앱 (2022 개정 교육과정, 한국어/English)
+중2~고3 수학 학습 웹앱 (2022 개정 교육과정, 한국어/English)
 
 ## 기능
-- 16개 단원 개념설명 + 초급/중급/상급 연습 (10문제, 즉시 해설)
-- 문제는 코드가 매번 새로 생성
-- 모의고사 (20문항, 30분), 오답노트, 학습현황
-- 학생 2명 프로필. 이름과 기록은 **그 브라우저에만** 저장 (GitHub에 올라가지 않음)
+- 38개 단원: 그림 개념카드 + 4칸 그림 풀이, 유형·서술형·단원 마무리
+- 단원 × 초/중/상급마다 100문항 문제은행
+- 틀리면 자세한 해설과 비슷한 문제 자동 생성 (API 키 필요 없음)
+- 실전 시험, 오답노트, 학습 기록
+- 단원별 캐나다(온타리오) 과목 표시 (주제 기준 참고용)
+- 학생 기록은 **그 브라우저에만** 저장
 
 ## 실행
 `index.html` 을 브라우저로 열면 됩니다. 설치나 빌드가 없습니다.
@@ -30,15 +32,23 @@ Gemini API 약관은 18세 이상만 API를 쓸 수 있고, 18세 미만이 접�
 (https://ai.google.dev/gemini-api/terms). 그래서 웹앱은 API를 호출하지 않고, 어른이 도구로 문제를 만들어 검토한 뒤 추가합니다.
 무료 등급은 입력 내용이 Google 제품 개선에 쓰일 수 있으니 아이 이름 등 개인정보를 넣지 마세요.
 
-**방법 A: GitHub에서 (설치 불필요)**
+**방법 A: 부모용 페이지 (가장 쉬움)**
+1. 아이: 오답노트 → *오답 파일 저장* (wrong.json)
+2. 부모: `tools/parent.html` 을 열고 본인 API 키와 파일을 넣은 뒤 *만들기* → 확인 → 저장
+3. 아이: 오답노트 → *AI 문제 파일 불러오기*
+
+키는 저장하지 않으며(탭을 닫으면 사라짐) Google API로만 보냅니다. 공개 웹주소(GitHub Pages)가 아니라 내 컴퓨터의 파일로 여세요.
+
+**방법 B: GitHub에서 (설치 불필요)**
 1. Google AI Studio에서 API 키 발급
 2. 저장소 Settings → Secrets and variables → Actions → `GEMINI_API_KEY` 추가
 3. Actions → *Generate AI questions* → Run workflow
 4. 생긴 `ai-questions/...` 브랜치의 문제를 검토하고 Pull request로 merge
 
-**방법 B: 내 컴퓨터에서** (Node 18+)
+**방법 C: 명령줄** (Node 18+, 키를 안 주면 입력창이 뜹니다)
 ```bash
 GEMINI_API_KEY=발급받은키 node tools/generate.mjs --unit g2u4 --level 2 --count 5
+node tools/generate.mjs --wrong wrong.json
 ```
 API 키는 코드나 저장소 파일에 절대 넣지 마세요. 모델은 `GEMINI_MODEL` 로 바꿀 수 있습니다.
 
@@ -51,4 +61,4 @@ node tests/test.mjs
 ```
 
 ---
-**English:** Static bilingual study app for Korean middle-school grades 8–9 math. Open `index.html`. The app never calls an AI API; an adult can use `tools/generate.mjs` to add reviewed Gemini questions.
+**English:** Static bilingual math study app (Korean grades 8–12). Open `index.html`. The student app never calls an AI API; a parent can use `tools/parent.html` or `tools/generate.mjs` with their own key to make reviewed Gemini questions.

@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.1.0 - 2026-12-25
+- 그림 중심 새 화면, 문제집 방식 구성 / picture-first redesign
+- 고1~고3 22개 단원 추가 / high school units
+- 단원·수준별 100문항 문제은행, 비슷한 문제 복습 / 100-question banks, similar-question review
+- 자세한 오답 해설, 캐나다(온타리오) 과목 표시
+- 부모용 AI 문제 페이지 (`tools/parent.html`)
+
 ## v1.0.0 - 2026-12-25
 - 중2 9단원, 중3 7단원: 개념설명 + 초/중/상급 / Grade 8 and 9 units
 - 한국어/English 전환, 모의고사, 오답노트, 학습현황
