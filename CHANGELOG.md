@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.7.1 - 2026-12-25
+- 영어 화면의 그림, 예시, 풀이에 남아 있던 한글을 영어로 표시 / no leftover Korean in English mode
+
 ## v1.7.0 - 2026-12-25
 - 개념을 풍성하게: 48개 단원에 핵심 정리, 예제 풀이, 자주 하는 실수, OX 문제 추가 / full concept notes with worked examples, common mistakes and true-or-false
 - 한국 교과 순서와 오타와 OCDSB(온타리오) Grade 7~12 순서를 바꾸는 버튼, 온타리오 과목별 실전 시험 / Korean or Ontario course order, with exams per Ontario course

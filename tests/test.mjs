@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 const ctx = vm.createContext({});
-for (const f of ['js/core.js', 'js/units-g2.js', 'js/units-g3.js', 'js/art.js', 'js/figures.js', 'js/book.js', 'js/easy.js', 'js/high.js', 'js/units-g1.js', 'js/units-h1.js', 'js/units-h2.js', 'js/units-h3.js', 'js/extra.js', 'js/geo.js', 'js/pics.js', 'js/comic.js', 'js/canada.js', 'js/notes-1.js', 'js/notes-2.js', 'js/notes-3.js', 'js/notes.js']) vm.runInContext(readFileSync(new URL('../' + f, import.meta.url), 'utf8'), ctx);
+for (const f of ['js/core.js', 'js/units-g2.js', 'js/units-g3.js', 'js/art.js', 'js/figures.js', 'js/book.js', 'js/easy.js', 'js/high.js', 'js/units-g1.js', 'js/units-h1.js', 'js/units-h2.js', 'js/units-h3.js', 'js/extra.js', 'js/geo.js', 'js/pics.js', 'js/comic.js', 'js/canada.js', 'js/english.js', 'js/notes-1.js', 'js/notes-2.js', 'js/notes-3.js', 'js/notes.js']) vm.runInContext(readFileSync(new URL('../' + f, import.meta.url), 'utf8'), ctx);
 let n = 0, bad = [];
 for (const u of ctx.MS.units) u.levels.forEach((gen, lv) => {
   for (let i = 0; i < 2000; i++) {
@@ -108,6 +108,27 @@ for (const c of M.ontario) {
 }
 console.log(`notes and Ontario order: ${notes.length} failures`);
 if (notes.length) { console.log(notes.join('\n')); process.exit(1); }
+
+// 영어 화면: 그림과 글에 한글이 남지 않는지
+const korean = new Set(), left = (where, s) => { if (/[가-힣]/.test(s || '')) korean.add(`${where}: ${s.length > 200 ? s.match(/>([^<>]*[가-힣][^<>]*)</)?.[1] : s}`); };
+const eng = v => (v ? M.enText(typeof v === 'string' ? v : v.en) : '');
+for (const u of M.units) {
+  left(u.id + ' title', eng(u.title));
+  M.conceptArt[u.id].forEach(s => left(u.id + ' concept art', M.enArt(s)));
+  u.concept.forEach(c => [c.h, c.p, c.ex].forEach(v => left(u.id + ' concept', eng(v))));
+  M.easy[u.id].forEach(e => left(u.id + ' easy', e[1]));
+  M.types[u.id].forEach(t => [t.name, t.tip].forEach(v => left(u.id + ' type', eng(v))));
+  M.comic[u.id].forEach(p => { left(u.id + ' comic', p[0] + p[3]); left(u.id + ' comic', eng(p[1])); });
+  u.levels.forEach((gen, level) => {
+    for (let i = 0; i < 300; i++) {
+      const q = Object.assign(gen(), { unit: u.id, level });
+      left(`${u.id} L${level + 1} picture`, M.enArt(M.qfig(q)));
+      [q.q, q.explain, ...q.choices].forEach(v => left(`${u.id} L${level + 1}`, eng(v)));
+    }
+  });
+}
+console.log(`English mode: ${korean.size} leftovers`);
+if (korean.size) { console.log([...korean].slice(0, 40).join('\n')); process.exit(1); }
 
 // 버전: js/version.js 와 CHANGELOG 맨 위 버전이 같은지 (업데이트 버튼이 이 숫자를 사용)
 const read = f => readFileSync(new URL('../' + f, import.meta.url), 'utf8');

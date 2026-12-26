@@ -25,8 +25,11 @@
     .replace(/∫\[([^,\]]*),([^\]]*)\]\s*/g, (_, lo, hi) => '<span class="intg" role="img" aria-label="' + T(lo.trim() + '부터 ' + hi.trim() + '까지 적분', 'integral from ' + lo.trim() + ' to ' + hi.trim()) + '">' + INT + limits(lo, hi) + '</span>')
     .replace(/∫\s*/g, '<span class="intg" role="img" aria-label="' + T('적분', 'integral') + '">' + INT + '</span>')
     .replace(/\[([^\[\]]*)\]⟨([^,⟩]*),([^⟩]*)⟩/g, (_, f, lo, hi) => '<span class="evl"><span class="evb">' + f + '</span>' + limits(lo, hi) + '</span>');
+  /* 두 언어가 함께 쓰는 글(문자열이거나 영어판이 있는 글)만 영어로 정리 */
+  const plain = v => { const s = P(v); return db.lang === 'en' && (typeof v === 'string' || (v && v.en)) ? MS.enText(s) : s; };
+  const pic = svg => (db.lang === 'en' ? MS.enArt(svg) : svg);
   const fmt = v => {
-    let s = esc(P(v));
+    let s = esc(plain(v));
     s = s.replace(/√\(([^()]*)\)/g, '√<span class="ov">$1</span>');
     s = s.replace(/\^\(([^()]*)\)/g, '<sup>$1</sup>').replace(/\^(-?\d+|[a-z])/g, '<sup>$1</sup>').replace(/log_(\d+|[a-z])/g, 'log<sub>$1</sub>');
     s = s.replace(/⟦([^⟧]*)⟧/g, (_, m) => '<span class="mat">' + m.split(';').map(r => '<span>' + r.split(',').map(x => '<i>' + x + '</i>').join('') + '</span>').join('') + '</span>');
@@ -49,7 +52,7 @@
     const u = unit(it.unit), i = Math.min(it.level, u.concept.length - 1), c = u.concept[i], comic = MS.comic[it.unit] || [];
     return '<details class="detail"><summary>🔎 ' + T('자세한 설명 보기', 'Explain it in detail') + '</summary>' +
       (picked === null || picked === undefined ? '' : '<p class="vs"><span class="x">❌ ' + T('내가 고른 답', 'You picked') + ': ' + fmt(it.choices[picked]) + '</span><span class="o">⭕ ' + T('정답', 'Answer') + ': ' + fmt(it.choices[it.answer]) + '</span></p>') +
-      '<ol class="steps"><li><b>💡 ' + T('먼저 그림으로 이해하기', 'Picture the idea') + ' · ' + fmt(c.h) + '</b>' + MS.conceptArt[it.unit][i] + '<p>' + fmt(MS.L(...MS.easy[it.unit][i])) + '</p></li>' +
+      '<ol class="steps"><li><b>💡 ' + T('먼저 그림으로 이해하기', 'Picture the idea') + ' · ' + fmt(c.h) + '</b>' + pic(MS.conceptArt[it.unit][i]) + '<p>' + fmt(MS.L(...MS.easy[it.unit][i])) + '</p></li>' +
       '<li><b>📌 ' + T('꼭 쓰는 규칙', 'The rule to use') + '</b><p>' + fmt(c.p) + '</p>' + (c.ex ? '<div class="ex">' + fmt(c.ex) + '</div>' : '') + '</li>' +
       '<li><b>✏️ ' + T('이 문제에 적용하면', 'Apply it here') + '</b><p>' + fmt(it.explain) + '</p><p>' + T('따라서 정답은', 'So the answer is') + ' <mark>' + fmt(it.choices[it.answer]) + '</mark></p></li>' +
       (comic.length ? '<li><b>🎬 ' + T('비슷한 예를 한 칸씩', 'A similar example, step by step') + '</b><div class="comic">' + comic.map((p, n) => '<figure><b>' + (n + 1) + '</b><span>' + p[0] + '</span><div>' + fmt(p[1]) + '</div><figcaption>' + esc(T(p[2], p[3])) + '</figcaption></figure>').join('') + '</div></li>' : '') +
@@ -169,7 +172,7 @@
       body = '<div class="tabs parts">' + parts.map(([s, i, t], k) => '<button data-slide="' + s + '" class="' + (k === at ? 'on' : '') + '">' + i + ' ' + t + '</button>').join('') + '</div><div class="dots">' + Array.from({ length: total }, (_, i) => '<i class="' + (i <= slide ? 'sel' : '') + '"></i>').join('') + '</div>' +
         (comic ? '<section class="card concept"><h4>🎬 ' + T('그림으로 따라 풀기', 'Follow the pictures') + '</h4><div class="comic">' + MS.comic[id].map((p, i) => '<figure style="animation-delay:' + i * 0.5 + 's"><b>' + (i + 1) + '</b><span>' + p[0] + '</span><div>' + fmt(p[1]) + '</div><figcaption>' + esc(T(p[2], p[3])) + '</figcaption></figure>').join('') + '</div></section>' :
         slide === n ? noteCore(note) : slide === n + 1 ? noteEx(note) : slide === n + 3 ? noteCheck(note) :
-        '<section class="card concept"><h4><span class="num">' + (slide + 1) + '</span>' + fmt(c.h) + '</h4>' + MS.conceptArt[id][slide] +
+        '<section class="card concept"><h4><span class="num">' + (slide + 1) + '</span>' + fmt(c.h) + '</h4>' + pic(MS.conceptArt[id][slide]) +
         '<div class="say">' + A.owl('happy') + '<div class="bubble">' + fmt(MS.L(...MS.easy[id][slide])) + '</div></div>' +
         '<div class="rule"><b>📌 ' + T('시험에 쓰는 정리', 'What to write on a test') + '</b><p>' + fmt(c.p) + '</p>' + (c.ex ? '<div class="ex">' + fmt(c.ex) + '</div>' : '') + '</div></section>') +
         '<div class="actions">' + (slide ? '<button id="cprev">← ' + T('이전', 'Back') + '</button>' : '') + (last ? '<button class="primary grow" id="check">✅ ' + T('알겠어요! 확인 문제 3개', 'Got it! 3 quick questions') + '</button>' : '<button class="primary grow" id="cnext">' + T('다음', 'Next') + ' →</button>') + '</div>';
@@ -256,7 +259,7 @@
     }
     const ready = test || (s.essay ? pickd !== null : shown);
     app.innerHTML = '<div class="top"><a href="' + s.back + '">✕</a><span>' + esc(P(s.title)) + ' · ' + (s.i + 1) + '/' + s.items.length + '</span>' + (test ? '<b id="clock"></b>' : '<span></span>') + '</div>' + dots +
-      '<section class="card q"><span class="tag">' + T(...LEVELS[it.level]) + '</span>' + (it.ai ? ' <span class="tag">AI</span>' : '') + '<p>' + fmt(it.q) + '</p>' + MS.qfig(it) + '</section>' + mid +
+      '<section class="card q"><span class="tag">' + T(...LEVELS[it.level]) + '</span>' + (it.ai ? ' <span class="tag">AI</span>' : '') + '<p>' + fmt(it.q) + '</p>' + pic(MS.qfig(it)) + '</section>' + mid +
       '<div class="actions">' + (test && s.i ? '<button id="prev">' + T('이전', 'Back') + '</button>' : '') +
       (shown && !s.essay ? '<button id="twin"' + (good ? '' : ' class="warn"') + '>👯 ' + (good ? T('쌍둥이 문제', 'Twin question') : T('비슷한 문제로 다시!', 'Try a similar one!')) + '</button>' : '') +
       (!last ? '<button id="next" class="primary grow"' + (ready ? '' : ' disabled') + '>' + T('다음', 'Next') + ' →</button>' : '') +
@@ -309,7 +312,7 @@
     app.innerHTML = '<section class="card center">' + A.trophy(pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 40 ? 1 : 0) + '<p class="score">' + pct + T('점', ' pts') + '</p><p>' + r + ' / ' + s.items.length + '</p>' + A.owl(pct >= 80 ? 'cheer' : pct >= 50 ? 'happy' : 'think') + '<p>' +
       (pct >= 80 ? T('아주 잘했어요. 다음 단계에 도전!', 'Great work. Try the next step!') : pct >= 50 ? T('좋아요. 틀린 문제를 복습해 봅시다.', 'Good. Review the ones you missed.') : T('개념 그림을 다시 보고 도전해 봐요.', 'Look at the concept pictures and try again.')) +
       '</p><div class="actions mid">' + (r < s.items.length ? '<button class="warn" id="sim">👯 ' + T('틀린 ' + (s.items.length - r) + '문제와 비슷한 문제 풀기', 'Practise ' + (s.items.length - r) + ' similar questions') + '</button>' : '') + (s.again ? '<button class="primary" id="again">' + (s.exam ? T('같은 시험 다시 풀기', 'Retake this exam') : T('새 문제로 다시', 'New questions')) + '</button>' : '') + '<a class="btn" href="' + s.back + '">' + T('돌아가기', 'Back') + '</a></div></section>' +
-      s.items.map((q, i) => '<details class="card ' + (s.picks[i] === q.answer ? 'good' : 'bad') + '"' + (s.picks[i] === q.answer ? '' : ' open') + '><summary>' + (s.picks[i] === q.answer ? '⭕' : '❌') + ' ' + (i + 1) + '. ' + fmt(q.q) + '</summary>' + MS.qfig(q) + (s.essay ? '' : '<p>' + T('내 답', 'Your answer') + ': ' + (s.picks[i] === null ? '—' : fmt(q.choices[s.picks[i]])) + '</p>') + '<p>' + T('정답', 'Answer') + ': <mark>' + fmt(q.choices[q.answer]) + '</mark></p><p class="muted">' + fmt(q.explain) + '</p>' + (s.picks[i] === q.answer ? '' : detail(q, s.essay ? null : s.picks[i])) + '</details>').join('');
+      s.items.map((q, i) => '<details class="card ' + (s.picks[i] === q.answer ? 'good' : 'bad') + '"' + (s.picks[i] === q.answer ? '' : ' open') + '><summary>' + (s.picks[i] === q.answer ? '⭕' : '❌') + ' ' + (i + 1) + '. ' + fmt(q.q) + '</summary>' + pic(MS.qfig(q)) + (s.essay ? '' : '<p>' + T('내 답', 'Your answer') + ': ' + (s.picks[i] === null ? '—' : fmt(q.choices[s.picks[i]])) + '</p>') + '<p>' + T('정답', 'Answer') + ': <mark>' + fmt(q.choices[q.answer]) + '</mark></p><p class="muted">' + fmt(q.explain) + '</p>' + (s.picks[i] === q.answer ? '' : detail(q, s.essay ? null : s.picks[i])) + '</details>').join('');
     const sim = document.getElementById('sim');
     if (sim) sim.onclick = () => { const miss = s.items.filter((q, i) => s.picks[i] !== q.answer); start(similarSet(miss), { title: MS.L('비슷한 문제 복습', 'Similar questions'), back: s.back }); };
     const a = document.getElementById('again');
