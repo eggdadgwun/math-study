@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.4.0 - 2026-12-25
+- 실전 시험 4~6회 추가: 범위마다 모두 6회 / three more fixed exams per scope
+
 ## v1.3.0 - 2026-12-25
 - 실전 시험 1~3회: 학년·범위마다 고정 20문항, 회차별 최고 점수 / three fixed exams per scope
 

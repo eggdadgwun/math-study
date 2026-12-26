@@ -105,10 +105,10 @@
     MS.setSeed(null);
     return (cache[key] = out);
   };
-  /* 실전 시험 1~3회: 항상 같은 20문항(초급 7, 중급 8, 상급 5). 세 회 사이에 겹치는 문제가 없음.
+  /* 실전 시험 1~6회: 항상 같은 20문항(초급 7, 중급 8, 상급 5). 회차 사이에 겹치는 문제가 없음.
      course 는 과목/학기의 한국어 이름, 비우면 전 범위 */
   const exams = {};
-  MS.EXAMS = 3;
+  MS.EXAMS = 6; // 늘려도 앞 회차의 문제는 바뀌지 않음
   MS.EXAM_PLAN = [0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2];
   MS.examOf = (grade, course, n) => {
     const key = grade + '|' + (course || '');
