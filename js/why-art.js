@@ -87,10 +87,11 @@
     const out = MS.why[id] = [];
     MS.whyText[id].trim().split('\n').forEach(line => {
       const c = line[0], s = line.slice(2), it = out[out.length - 1];
-      if (c === '#') out.push({ h: two(s), pic: '', steps: [], from: null });
+      if (c === '#') out.push({ h: two(s), pic: '', steps: [], from: null, tale: null });
       else if (c === '@') it.pic = s.trim();
       else if (c === '>') { const [f, r] = s.split(' :: '), e = f.split(' || '); it.steps.push({ f: L(e[0].trim(), (e[1] || e[0]).trim()), t: r ? two(r) : null }); }
-      else if (c === '*') it.from = two(s);
+      else if (c === '&') it.tale = two(s);
+      else if (c === '*') { const v = two(s); it.from = it.from ? L(it.from.ko + '\n' + v.ko, it.from.en + '\n' + v.en) : v; }
       else throw new Error('why ' + id + ': ' + line);
     });
   });

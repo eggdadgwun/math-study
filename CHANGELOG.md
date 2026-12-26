@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.15.0 - 2026-12-26
+- 핵심 정리를 카드 목록으로 바꾸고, 카드를 누르면 한 페이지로 펼쳐짐: 생각 열기, 원리와 그림, 표, 푸는 순서, 까닭을 붙인 예제(기본·응용·도전), 흔한 실수, 스스로 확인. 중1 10개 단원 49장을 새로 씀 (다른 학년은 지금까지의 글을 같은 틀로 보여 줌) / key ideas are now cards that open into a full page. All 49 pages of the 10 Grade 7 units are newly written; other grades show their existing text in the new layout
+- 중1 유도 과정 35개를 생략 없이 한 줄에 한 단계씩 다시 쓰고, 기원을 이야기로 바꿈 / the 35 Grade 7 derivations are rewritten with no skipped steps, and their origins are told as stories
+
 ## v1.14.0 - 2026-12-26
 - 핵심 정리를 더 자세히: 67개 단원의 정리 361개마다 자세한 설명 2개와 예제 3개(모두 1,083개)를 더함. 그림과 한 단계씩 보는 풀이 포함 / every one of the 361 key ideas in 67 units now has two extra explanations and three examples (1,083 in all) with pictures and step-by-step solutions
 - AP Statistics 새 단원 6개 (OCDSB 순서의 AP 탭): 표본 뽑기와 실험 설계, 비율의 추정, 비율의 가설검정, 카이제곱 검정, 평균의 추정과 검정, 상관과 회귀직선 / six new AP Statistics units: sampling and experiments, estimating proportions, testing proportions, chi-square tests, inference for means, correlation and regression

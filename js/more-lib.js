@@ -52,7 +52,7 @@
   /* 막대 비율 bar; 값:이름; … */
   F.bar = (...p) => { p = p.map(s => { const i = s.indexOf(':'); return [num(s), i < 0 ? s : s.slice(i + 1)]; }); const sum = p.reduce((m, q) => m + q[0], 0); let x = 20; return S(68, p.map(([v, s], i) => { const w = 320 * v / sum, r = k(x, 12, w, 44, pal[i % 6], I, 0) + fit(x + w / 2, 41, s, 17, w - 6); x += w; return r; })); };
   /* 표 tb; 가,나,다/라,마,바   첫 줄 노랑, 첫 칸이 비면 첫 열도 노랑 */
-  F.tb = s => { const r = s.split('/').map(x => x.split(',').map(y => y.trim())), n = r[0].length, u = Math.min(n > 5 ? 46 : 78, 336 / n), f = { r0: yl, z: 15 }; if (r.length > 1) f.c0 = yl; r.forEach((q, i) => q.forEach((c, j) => { if (c === '?') f[i + ',' + j] = ye; })); return S(r.length * 34 + 16, tb(180 - n * u / 2, 8, r[0].map(() => u), 34, r, f)); };
+  F.tb = s => { const r = s.replace(/\/\//g, '\u0001').split('/').map(x => x.replace(/\u0001/g, '//').split(',').map(y => y.trim())), n = r[0].length, u = Math.min(n > 5 ? 46 : 78, 336 / n), f = { r0: yl, z: 15 }; if (r.length > 1) f.c0 = yl; r.forEach((q, i) => q.forEach((c, j) => { if (c === '?') f[i + ',' + j] = ye; })); return S(r.length * 34 + 16, tb(180 - n * u / 2, 8, r[0].map(() => u), 34, r, f)); };
   /* 칸 한 줄 ce; 1,2,?,4 ; 아래 화살표 글 */
   F.ce = (s, s2) => { const r = s.split(',').map(x => x.trim()), u = Math.min(56, 336 / r.length), X = i => 180 - r.length * u / 2 + (i + 0.5) * u; return S(s2 ? 96 : 60, r.map((v, i) => k(X(i) - u / 2 + 3, 9, u - 6, 40, v === '?' ? ye : sk, I, 8) + fit(X(i), 35, v, 18, u - 10)), s2 ? r.slice(1).map((_, i) => st('M' + X(i) + ' 54Q' + (X(i) + u / 2) + ' 76 ' + X(i + 1) + ' 54', R, 'none', 2.5) + fit(X(i) + u / 2, 86, s2, 15, u, R)) : ''); };
   /* 종 모양 be; 칠할 왼끝; 오른끝 (표준편차 단위, 끝없으면 -4 4); x표시:이름… */

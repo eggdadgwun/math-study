@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 const ctx = vm.createContext({});
-for (const f of ['js/core.js', 'js/units-g2.js', 'js/units-g3.js', 'js/art.js', 'js/figures.js', 'js/book.js', 'js/easy.js', 'js/high.js', 'js/units-g1.js', 'js/units-h1.js', 'js/units-h2.js', 'js/units-h3.js', 'js/keylib.js', 'js/units-ap.js', 'js/units-pc.js', 'js/units-st.js', 'js/extra.js', 'js/geo.js', 'js/pics.js', 'js/comic.js', 'js/canada.js', 'js/apib.js', 'js/english.js', 'js/notes-1.js', 'js/notes-2.js', 'js/notes-3.js', 'js/notes-ap.js', 'js/notes-pc.js', 'js/notes-st.js', 'js/concepts.js', 'js/key-1.js', 'js/key-2.js', 'js/key-3.js', 'js/exlib.js', 'js/ex-1.js', 'js/ex-2.js', 'js/ex-3.js', 'js/art-ap.js', 'js/art-pc.js', 'js/art-st.js', 'js/why-1.js', 'js/why-2.js', 'js/why-art.js', 'js/notes.js', 'js/more-lib.js', 'js/more-1.js', 'js/more-2.js', 'js/more-3.js', 'js/more-4.js', 'js/more-5.js', 'js/more-6.js', 'js/more-7.js', 'js/more-8.js']) vm.runInContext(readFileSync(new URL('../' + f, import.meta.url), 'utf8'), ctx);
+for (const f of ['js/core.js', 'js/units-g2.js', 'js/units-g3.js', 'js/art.js', 'js/figures.js', 'js/book.js', 'js/easy.js', 'js/high.js', 'js/units-g1.js', 'js/units-h1.js', 'js/units-h2.js', 'js/units-h3.js', 'js/keylib.js', 'js/units-ap.js', 'js/units-pc.js', 'js/units-st.js', 'js/extra.js', 'js/geo.js', 'js/pics.js', 'js/comic.js', 'js/canada.js', 'js/apib.js', 'js/english.js', 'js/notes-1.js', 'js/notes-2.js', 'js/notes-3.js', 'js/notes-ap.js', 'js/notes-pc.js', 'js/notes-st.js', 'js/concepts.js', 'js/key-1.js', 'js/key-2.js', 'js/key-3.js', 'js/exlib.js', 'js/ex-1.js', 'js/ex-2.js', 'js/ex-3.js', 'js/art-ap.js', 'js/art-pc.js', 'js/art-st.js', 'js/story-1.js', 'js/why-1.js', 'js/why-2.js', 'js/why-art.js', 'js/notes.js', 'js/more-lib.js', 'js/more-1.js', 'js/more-2.js', 'js/more-3.js', 'js/more-4.js', 'js/more-5.js', 'js/more-6.js', 'js/more-7.js', 'js/more-8.js', 'js/page-lib.js', 'js/page-1.js', 'js/page-1b.js']) vm.runInContext(readFileSync(new URL('../' + f, import.meta.url), 'utf8'), ctx);
 let n = 0, bad = [];
 for (const u of ctx.MS.units) u.levels.forEach((gen, lv) => {
   for (let i = 0; i < 2000; i++) {
@@ -234,3 +234,31 @@ for (const u of M.units) {
 }
 console.log(`${mex} key idea examples, ${mfig} pictures checked, ${mo.length} failures`);
 if (mo.length) { console.log(mo.join('\n')); process.exit(1); }
+
+// 핵심 정리 페이지와 기원 이야기: 빠진 부분, 두 언어, 괄호, 그림, 표의 칸 수
+M.pageLoad();
+const pg = []; let pages = 0, pfig = 0, tales = 0;
+const both = (v, w) => {
+  if (!v || !v.ko || !v.en || /[가-힣]/.test(v.en)) return pg.push(`${w} language: ${v && v.ko} / ${v && v.en}`);
+  for (const s of [v.ko, v.en]) if (/[{}]/.test(s.replace(/\{[^{}|]+\|[^{}|]+\}/g, '')) || s.split('(').length !== s.split(')').length || /\/\/|::|\|\|/.test(s)) pg.push(`${w} marks: ${s}`);
+};
+const drawn2 = (f, w) => { pfig++; for (const g of ['ko', 'en']) try {
+  const s = M.moreFig(f, g), H = +/viewBox="0 0 360 (\d+)/.exec(s)[1], K = M.keyBoxes;
+  if (/undefined|NaN|Infinity/.test(s) || (g === 'en' && /[가-힣]/.test(s))) pg.push(`${w} picture: ${f}`);
+  K.forEach((p, x) => { if (p.moved || p.y0 < -3 || p.y1 > H + 3) pg.push(`${w} label outside: ${p.s} | ${f}`); K.slice(x + 1).forEach(r => { if (Math.min(p.x1, r.x1) - Math.max(p.x0, r.x0) > 3 && Math.min(p.y1, r.y1) - Math.max(p.y0, r.y0) > 4) pg.push(`${w} overlap: ${p.s} / ${r.s} | ${f}`); }); });
+} catch (x) { pg.push(`${w} picture: ${f}: ${x.message}`); } };
+for (const id in M.pages) {
+  const N = M.notes[id].topics; if (M.pages[id].length !== N.length) pg.push(id + ' page count');
+  M.pages[id].forEach((p, i) => {
+    pages++; const w = `${id} page ${i + 1}`;
+    if (!N[i] || p.name !== N[i].h.ko) pg.push(`${w} name: ${p.name}`);
+    if (!p.hook.length || p.body.length < 5 || p.ex.length < 3 || p.bad.length < 2 || p.quiz.length < 3) pg.push(w + ' too short');
+    p.hook.forEach(x => both(x, w)); both(p.sum, w);
+    p.body.forEach(b => { if (b.t) both(b.t, w); if (b.cap) both(b.cap, w); (b.li || []).forEach(x => both(x, w)); if (b.fig) drawn2(b.fig, w); (b.rows || []).forEach(r => { if (r.length !== b.rows[0].length) pg.push(w + ' table'); r.forEach(x => both(x, w)); }); });
+    p.ex.forEach(e => { both(e.q, w); if (e.fig) drawn2(e.fig, w); if (e.steps.length < 2) pg.push(`${w} steps: ${e.q.ko}`); e.steps.forEach(s => { both(s.f, w); if (s.t) both(s.t, w); }); if (e.chk) both(e.chk, w); });
+    [...p.bad, ...p.quiz].forEach(q => q.forEach(x => both(x, w)));
+  });
+}
+for (const id in M.why) M.why[id].forEach((x, i) => { if (!x.tale) return; tales++; const w = `${id} story ${i + 1}`; both(x.tale, w); if (x.from.ko.split('\n').length !== x.from.en.split('\n').length) pg.push(w + ' paragraphs'); });
+console.log(`${pages} key idea pages, ${pfig} pictures, ${tales} stories, ${pg.length} failures`);
+if (pg.length) { console.log(pg.join('\n')); process.exit(1); }
