@@ -41,7 +41,7 @@
   /* ---------- 문제 / questions ---------- */
   const unit = id => MS.units.find(u => u.id === id);
   const GRADES = [1, 2, 3, 4, 5, 6];
-  const gname = g => (g > 7 ? 'AP' : g <= 3 ? T('중' + g, 'Grade ' + (g + 6)) : T('고' + (g - 3), 'Grade ' + (g + 6)));
+  const gname = g => (g > 7 ? 'AP·IB' : g <= 3 ? T('중' + g, 'Grade ' + (g + 6)) : T('고' + (g - 3), 'Grade ' + (g + 6)));
   /* 단원 순서: 한국 교과 순서 또는 온타리오(OCDSB) 과목 순서. 학생마다 따로 기억 */
   const isOn = () => db.users[db.cur].order === 'on';
   const tabName = g => (!isOn() ? gname(g) : g === 7 ? T('한국 과정만', 'Korea only') : g === 8 ? 'AP' : g === 9 ? 'IB' : 'Grade ' + (g + 6));
@@ -189,6 +189,35 @@
 
   /* 문제집 흐름: 개념 → 유형 → 서술형 → 단원 마무리 */
   const cardNav = n => '<div class="actions"><button data-card="">☰ ' + T('카드 목록', 'All cards') + '</button>' + (card ? '<button data-card="' + (card - 1) + '">← ' + T('앞 카드', 'Previous') + '</button>' : '') + (card < n - 1 ? '<button class="primary grow" data-card="' + (card + 1) + '">' + T('다음 카드', 'Next card') + ' →</button>' : '') + '</div>';
+  /* 페이지 목차: 넓은 화면은 오른쪽에 늘 보이고, 좁은 화면은 📑 단추로 엶. 지금 보는 부분만 펼치고, 그 안의 소제목은 그려진 화면에서 읽음 */
+  const tocOf = (id, parts, at, n) => {
+    const u = unit(id), note = MS.notes[id];
+    const subs = [u.concept.map((c, i) => [c.h, 'data-slide="' + i + '"', slide === i]), note.topics.map((t, i) => [t.h, 'data-card="' + i + '"', card === i]), MS.why[id].map((w, i) => [w.h, 'data-card="' + i + '"', card === i])][at] || [];
+    return '<aside class="toc"><button class="tocbtn" aria-expanded="false">📑 ' + T('목차', 'Index') + '</button><nav class="tocbox" aria-label="' + T('페이지 목차', 'Page index') + '"><b class="tt">📑 ' + T('목차', 'Index') + '</b>' +
+      parts.map(([s, i, t], k) => '<button class="t1' + (k === at ? ' now' : '') + '" data-slide="' + s + '">' + i + ' ' + t + '</button>' + (k === at ? '<div class="tsub">' + subs.map(([h, d, on], j) => '<button class="t2' + (on ? ' now' : '') + '" ' + d + (on ? ' aria-current="page"' : '') + '><i>' + (j + 1) + '</i><span>' + bars(fmt(h)) + '</span></button>' + (on ? '<div class="tin"></div>' : '')).join('') + (subs.length ? '' : '<div class="tin"></div>') + '</div>' : '')).join('') +
+      '<button class="t1 top" data-top>⬆️ ' + T('맨 위로', 'Back to top') + '</button></nav></aside>';
+  };
+  let spots = [];
+  const spy = () => { let k = -1; spots.forEach(([el], i) => { if (el.getBoundingClientRect().top < 40) k = i; }); if (scrollY > 0 && scrollY + innerHeight > document.documentElement.scrollHeight - 3) k = spots.length - 1; spots.forEach(([, b], i) => b.classList.toggle('now', i === k)); };
+  window.addEventListener('scroll', () => { if (spots.length) spy(); }, { passive: true });
+  function tocOn() {
+    const toc = app.querySelector('.toc'), box = toc && toc.querySelector('.tin'), btn = toc && toc.querySelector('.tocbtn'); spots = [];
+    if (!toc) return;
+    const open = v => { toc.classList.toggle('open', v); btn.setAttribute('aria-expanded', v); if (v) { const c = toc.querySelector('.t2.now,.t1.now'); if (c) c.scrollIntoView({ block: 'nearest' }); } };
+    btn.onclick = () => open(!toc.classList.contains('open'));
+    toc.onclick = e => { if (e.target === toc) open(false); };
+    toc.onkeydown = e => { if (e.key === 'Escape') { open(false); btn.focus(); } };
+    toc.querySelector('[data-top]').onclick = () => { open(false); window.scrollTo(0, 0); };
+    if (box) app.querySelectorAll('.page h5.ph, .page .mini, .page .from>b, .concept:not(.page) .topic>h5, .concept:not(.page)>h4').forEach(el => {
+      if (slide < unit(lastUnit).concept.length) return;
+      const ex = el.matches('.mini,.topic>h5'), b = document.createElement('button');
+      b.className = 't3' + (ex ? ' ex' : ''); b.innerHTML = ex ? el.querySelector('.num').innerHTML : el.innerHTML;
+      b.onclick = () => { open(false); el.scrollIntoView({ block: 'start' }); spy(); };
+      box.appendChild(b); spots.push([el, b]);
+    });
+    spy();
+  }
+
   let unitTab = 'concept', lastUnit = '', slide = 0, bankLv = null;
   function unitView(id) {
     const u = unit(id); if (!u) return home();
@@ -207,7 +236,7 @@
         '<section class="card concept"><h4><span class="num">' + (slide + 1) + '</span>' + fmt(c.h) + '</h4>' + MS.conceptFig(id, slide, db.lang) +
         '<div class="say">' + A.owl('happy') + '<div class="bubble">' + fmt(MS.L(...MS.easy[id][slide])) + '</div></div>' +
         '<div class="rule"><b>📌 ' + T('시험에 쓰는 정리', 'What to write on a test') + '</b><p>' + fmt(c.p) + '</p>' + (c.ex ? '<div class="ex">' + fmt(c.ex) + '</div>' : '') + '</div><button data-slide="' + (n + 1) + '">🧩 ' + T('왜 그럴까? 유도 과정 보기', 'Why? See where it comes from') + '</button></section>') +
-        (card !== null ? cardNav(slide === n ? note.topics.length : MS.why[id].length) : '<div class="actions">' + (slide ? '<button id="cprev">← ' + T('이전', 'Back') + '</button>' : '') + (last ? '<button class="primary grow" id="check">✅ ' + T('알겠어요! 확인 문제 3개', 'Got it! 3 quick questions') + '</button>' : '<button class="primary grow" id="cnext">' + T('다음', 'Next') + ' →</button>') + '</div>');
+        (card !== null ? cardNav(slide === n ? note.topics.length : MS.why[id].length) : '<div class="actions">' + (slide ? '<button id="cprev">← ' + T('이전', 'Back') + '</button>' : '') + (last ? '<button class="primary grow" id="check">✅ ' + T('알겠어요! 확인 문제 3개', 'Got it! 3 quick questions') + '</button>' : '<button class="primary grow" id="cnext">' + T('다음', 'Next') + ' →</button>') + '</div>') + tocOf(id, parts, at, n);
     }
     if (unitTab === 'types' && bankLv !== null) {
       const all = MS.bankOf(id, bankLv), got = me().solved[id + ':' + bankLv] || [];
@@ -224,6 +253,7 @@
 
     app.innerHTML = '<a href="#/" class="back">← ' + T('단원 목록', 'All units') + '</a><div class="unithead">' + A.icon(id) + '<div><small>' + (isOn() ? esc(MS.ontario.filter(c => (gradeTab > 7 ? c.g === gradeTab : c.g < 8) && c.units.some(x => x[0] === id)).map(c => c.code || P(c.name)).join(' → ')) : gname(u.grade) + ' · ' + esc(P(u.course))) + '</small><h2>' + esc(P(u.title)) + '</h2>' + caBadge(id, true) + '<span class="stars">' + stars(id) + '</span></div></div>' +
       '<div class="tabs">' + tabs.map(([k, i, n]) => '<button data-tab="' + k + '" class="' + (k === unitTab ? 'on' : '') + '">' + i + ' ' + n + '</button>').join('') + '</div>' + body;
+    tocOn();
     app.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { unitTab = b.dataset.tab; bankLv = null; unitView(id); });
     const back = '#/unit/' + id, on = (e, f) => { const el = document.getElementById(e); if (el) el.onclick = f; };
     app.querySelectorAll('[data-level]').forEach(b => b.onclick = () => { const l = +b.dataset.level; start(makeSet(id, l, 6), { title: MS.types[id][l].name, back, again: () => makeSet(id, l, 6) }); });
@@ -233,8 +263,10 @@
       const s = +b.dataset.set, l = bankLv, get = () => MS.bankOf(id, l).slice(s * 10, s * 10 + 10).map(q => Object.assign({}, q));
       start(get(), { title: MS.L('문제은행 ' + (s * 10 + 1) + '–' + (s * 10 + 10), 'Bank ' + (s * 10 + 1) + '–' + (s * 10 + 10)), back, again: get });
     });
-    const turn = s => { slide = s; card = null; unitView(id); window.scrollTo(0, 0); };
-    app.querySelectorAll('[data-card]').forEach(b => b.onclick = () => { const from = card; card = b.dataset.card === '' ? null : +b.dataset.card; unitView(id); const at = card === null && app.querySelector('[data-card="' + from + '"]'); if (at) at.scrollIntoView({ block: 'center' }); else window.scrollTo(0, 0); });
+    /* 단원 머리말까지 되돌아가지 않고 글의 첫머리로 */
+    const toText = () => { const el = app.querySelector('.concept'); if (el) el.scrollIntoView({ block: 'start' }); spy(); };
+    const turn = s => { slide = s; card = null; unitView(id); toText(); };
+    app.querySelectorAll('[data-card]').forEach(b => b.onclick = () => { const from = card; card = b.dataset.card === '' ? null : +b.dataset.card; unitView(id); const at = card === null && app.querySelector('.kcard[data-card="' + from + '"]'); if (at) at.scrollIntoView({ block: 'center' }); else toText(); });
     on('cnext', () => turn(slide + 1));
     on('cprev', () => turn(slide - 1));
     app.querySelectorAll('[data-slide]').forEach(b => b.onclick = () => turn(+b.dataset.slide));

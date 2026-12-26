@@ -115,10 +115,12 @@
   MS.examOfUnits = (code, ids, n) => fixedExam('ON|' + code, () => MS.units.filter(u => ids.includes(u.id)), n);
   const fixedExam = (key, units, n) => {
     if (!exams[key]) {
-      const pool = units(), seen = new Set();
+      const pool = units(), seen = new Set(), size = MS.EXAM_PLAN.length;
+      let bag = []; // 단원이 20개보다 많은 과목(IB)은 앞 회차에 안 나온 단원부터 차례로
+      const pick = () => { if (pool.length <= size) return MS.shuffle(pool); const now = bag.splice(0, size); if (now.length < size) { bag = MS.shuffle(pool.filter(u => !now.includes(u))).concat(now); now.push(...bag.splice(0, size - now.length)); } return now; };
       MS.setSeed([...key].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 2147483000, 11) + 1);
       exams[key] = Array.from({ length: MS.EXAMS }, () => {
-        const us = MS.shuffle(pool), kinds = new Set();
+        const us = pick(), kinds = new Set();
         return MS.EXAM_PLAN.map((level, i) => {
           const u = us[i % us.length];
           let q, kind, t = 0;

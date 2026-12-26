@@ -23,8 +23,10 @@
     ['h2u5', '도함수, 접선, 극대·극소', 'Derivatives, tangents, maxima and minima'],
     ['h3u5', '곱·몫·연쇄법칙', 'Product, quotient and chain rules'],
     ['h2u6', '정적분과 넓이, 속도와 거리', 'Definite integrals, area, kinematics'],
-    ['h3u6', '치환적분 (부분적분은 HL)', 'Substitution (by parts: HL)']];
-  const hl = sl.map(x => (x[0] === 'h1u2' ? ['h1u2', '복소수, 근과 계수, 이차부등식', 'Complex numbers, sums and products of roots, inequalities'] : x[0] === 'h3u6' ? ['h3u6', '치환적분과 부분적분', 'Substitution and integration by parts'] : x)).concat([
+    ['h3u6', '치환적분 (부분적분은 HL)', 'Substitution (by parts: HL)'],
+    ['ib1', '연역 증명 (귀납법과 모순은 HL)', 'Deductive proof (induction, contradiction: HL)'],
+    ['pc3', '배각 공식과 삼각방정식 (나머지는 HL)', 'Double angles, trig equations (the rest: HL)']];
+  const hl = sl.filter(x => x[0] !== 'ib1' && x[0] !== 'pc3').map(x => (x[0] === 'h1u2' ? ['h1u2', '복소수, 근과 계수, 이차부등식', 'Complex numbers, sums and products of roots, inequalities'] : x[0] === 'h3u6' ? ['h3u6', '치환적분과 부분적분', 'Substitution and integration by parts'] : x)).concat([
     ['h1u1', '나머지정리와 인수정리', 'Remainder and factor theorems'],
     ['h1u3', '순열과 조합', 'Permutations and combinations'],
     ['h1u6', '명제와 대우 (증명의 기초)', 'Statements and contrapositive (basis of proof)'],
@@ -36,7 +38,12 @@
     ['ap3', '미분방정식과 오일러 방법', 'Differential equations, Euler’s method'],
     ['ap4', '회전체의 부피', 'Volumes of revolution'],
     ['ap5', '부분분수와 이상적분', 'Partial fractions, improper integrals'],
-    ['ap8', '매클로린 급수', 'Maclaurin series']]);
+    ['ap8', '매클로린 급수', 'Maclaurin series'],
+    ['ib1', '귀납법, 모순, 반례로 증명하기', 'Proof by induction, contradiction, counterexample'],
+    ['ib2', '복소수의 극형식과 드무아브르 정리', 'Polar form and De Moivre’s theorem'],
+    ['ib3', '직선과 평면의 방정식, 벡터곱', 'Lines, planes and the vector product'],
+    ['ib4', '베이즈 정리와 확률밀도함수', 'Bayes’ theorem, probability density functions'],
+    ['ib5', '적분인자와 동차형 미분방정식', 'Integrating factors, homogeneous equations']]);
   const ai = [
     ['h2u3', '등차·등비수열', 'Arithmetic and geometric sequences'],
     ['h2u1', '지수·로그와 지수 모형', 'Exponents, logs, exponential models'],
@@ -53,7 +60,10 @@
     ['st4', '카이제곱 독립성 검정', 'Chi-square test for independence'],
     ['st5', '두 평균의 t-검정 (신뢰구간은 HL)', 'Two-sample t-test (confidence intervals: HL)'],
     ['h2u5', '다항함수의 미분과 최적화', 'Derivatives of polynomials, optimization'],
-    ['h2u6', '다항함수의 적분과 넓이', 'Integrals of polynomials, area']];
+    ['h2u6', '다항함수의 적분과 넓이', 'Integrals of polynomials, area'],
+    ['ib6', '복리와 연금, 대출', 'Compound interest, annuities and loans'],
+    ['ib7', '보로노이 다이어그램과 사다리꼴 공식', 'Voronoi diagrams, trapezoidal rule'],
+    ['ib8', '적합도 검정과 스피어만 순위상관', 'Goodness of fit, Spearman’s rank correlation']];
   const ab = [
     ['h2u4', '1단원 극한과 연속', 'Unit 1: Limits and continuity'],
     ['h2u5', '2·4·5단원 도함수와 활용', 'Units 2, 4, 5: Derivatives and applications'],
@@ -106,11 +116,11 @@
       ['st6', '5단원 상관과 회귀직선', 'Unit 5: Correlation and regression']],
       '줄기와 잎·점그림으로 분포를 글로 비교하기, 긴 서술형 답안 쓰기 연습', 'comparing distributions in words from stem and dot plots, practice with long written answers'),
     course(9, 'IB AA SL', 'IB AA SL (분석과 접근)', 'IB AA SL (Analysis and Approaches)', sl,
-      '삼각함수의 배각 공식, 간단한 연역 증명', 'double angle identities, simple deductive proof'),
+      '계산기로 하는 회귀와 정규분포 계산 연습', 'regression and normal calculations on a calculator'),
     course(9, 'IB AA HL', 'IB AA HL (분석과 접근)', 'IB AA HL (Analysis and Approaches)', hl,
-      '귀납법 증명, 드무아브르 정리, 직선과 평면의 방정식, 적분인자, 베이즈 정리, 확률밀도함수', 'proof by induction, De Moivre’s theorem, equations of lines and planes, integrating factors, Bayes’ theorem, probability density functions'),
+      '세 평면의 위치 관계(연립방정식 3개), 유리함수의 비스듬한 점근선, 계산기 사용 연습', 'three planes (systems of three equations), oblique asymptotes, calculator practice'),
     course(9, 'IB AI SL', 'IB AI SL (응용과 해석)', 'IB AI SL (Applications and Interpretation)', ai,
-      '복리와 연금, 보로노이 다이어그램, 카이제곱 적합도 검정, 스피어만 순위상관, 사다리꼴 공식', 'compound interest and annuities, Voronoi diagrams, chi-square goodness-of-fit test, Spearman’s rank correlation, trapezoidal rule'),
+      '어림값의 범위와 퍼센트 오차, 삼차·사인 모형을 계산기로 맞추기', 'bounds and percentage error, fitting cubic and sine models on a calculator'),
     course(9, 'IB AI HL', 'IB AI HL (응용과 해석)', 'IB AI HL (Applications and Interpretation)', ai.concat([
       ['h3u4', '무한등비급수의 합', 'Sum of an infinite geometric series'],
       ['h1u2', '복소수', 'Complex numbers'],
@@ -121,9 +131,14 @@
       ['h3u5', '곱·몫·연쇄법칙', 'Product, quotient and chain rules'],
       ['h3u6', '치환적분', 'Integration by substitution'],
       ['ap2', '관련 변화율 (로피탈 정리는 제외)', 'Related rates (not L’Hôpital’s rule)'],
-      ['ap3', '미분방정식, 기울기장, 오일러 방법', 'Differential equations, slope fields, Euler’s method'],
-      ['ap4', '회전체의 부피', 'Volumes of revolution']]),
-      'SL에서 빠진 내용 전부, 고윳값, 그래프 이론, 푸아송 분포, 마르코프 연쇄, 로지스틱 모형, 연립 미분방정식', 'everything missing in SL, eigenvalues, graph theory, Poisson distribution, Markov chains, logistic models, systems of differential equations')
+      ['ap3', '미분방정식, 기울기장, 오일러 방법, 로지스틱 모형', 'Differential equations, slope fields, Euler’s method, logistic models'],
+      ['ap4', '회전체의 부피', 'Volumes of revolution'],
+      ['ib2', '복소수의 극형식', 'Polar form of complex numbers'],
+      ['ib3', '직선의 벡터 방정식과 벡터곱 (평면은 제외)', 'Vector equations of lines, vector product (not planes)'],
+      ['ib9', '푸아송 분포와 마르코프 연쇄', 'Poisson distribution, Markov chains'],
+      ['ib10', '고윳값과 연립 미분방정식', 'Eigenvalues, systems of differential equations'],
+      ['ib11', '그래프 이론', 'Graph theory']]),
+      'SL에서 빠진 내용, 행렬로 나타낸 도형의 변환, 로그 눈금 그래프로 바꾸기, 비선형 회귀, 추정량', 'topics missing in SL, matrix transformations of shapes, linearizing with logs, non-linear regression, unbiased estimators')
   ];
   MS.ontario = MS.ontario.concat(EXTRA); // canada.js 의 단풍잎 표시는 온타리오 과목만으로 이미 만들어짐
 })(typeof window !== 'undefined' ? window : globalThis);

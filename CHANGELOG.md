@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.17.0 - 2026-12-26
+- 페이지 목차: 단원 화면의 단추를 누르면 그 화면의 차례가 열리고, 누른 곳으로 바로 감. 지금 보는 곳을 표시하고, 넓은 화면에서는 옆에 늘 펼쳐 둠 / a page index in every unit: jump straight to any section, see where you are, and keep it open at the side on wide screens
+- IB 새 단원 11개: 증명과 귀납법, 드무아브르 정리, 직선과 평면, 베이즈 정리와 확률밀도함수, 적분인자, 복리와 연금, 보로노이 다이어그램, 적합도 검정과 스피어만, 푸아송과 마르코프 연쇄, 고윳값, 그래프 이론. 문제, 그림, 한 페이지 설명 44장, 유도 과정과 이야기 33개 포함 / 11 new IB units with questions, pictures, 44 full pages and 33 derivations with stories
+
 ## v1.16.0 - 2026-12-26
 - 핵심 정리 카드의 한 페이지를 전 학년으로: 중2, 중3, 고1, 고2, 고3, AP(Calculus, Precalculus, Statistics)까지 57개 단원 312장을 새로 씀. 이제 67개 단원 361장이 모두 한 페이지 / full pages for the key ideas of every grade: 312 new pages in 57 units, so all 361 cards in 67 units are now full pages
 - 유도 과정 228개를 한 줄에 한 단계씩 다시 쓰고 기원을 이야기로 바꿈. 이제 263개 모두 새 글 / 228 more derivations rewritten one step per line with origin stories, so all 263 are done
