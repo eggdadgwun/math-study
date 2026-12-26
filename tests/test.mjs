@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 const ctx = vm.createContext({});
-for (const f of ['js/core.js', 'js/units-g2.js', 'js/units-g3.js', 'js/art.js', 'js/figures.js', 'js/book.js', 'js/easy.js', 'js/high.js', 'js/units-g1.js', 'js/units-h1.js', 'js/units-h2.js', 'js/units-h3.js', 'js/extra.js', 'js/geo.js', 'js/pics.js', 'js/comic.js', 'js/canada.js', 'js/english.js', 'js/notes-1.js', 'js/notes-2.js', 'js/notes-3.js', 'js/notes.js']) vm.runInContext(readFileSync(new URL('../' + f, import.meta.url), 'utf8'), ctx);
+for (const f of ['js/core.js', 'js/units-g2.js', 'js/units-g3.js', 'js/art.js', 'js/figures.js', 'js/book.js', 'js/easy.js', 'js/high.js', 'js/units-g1.js', 'js/units-h1.js', 'js/units-h2.js', 'js/units-h3.js', 'js/extra.js', 'js/geo.js', 'js/pics.js', 'js/comic.js', 'js/canada.js', 'js/english.js', 'js/notes-1.js', 'js/notes-2.js', 'js/notes-3.js', 'js/keylib.js', 'js/key-1.js', 'js/key-2.js', 'js/key-3.js', 'js/notes.js']) vm.runInContext(readFileSync(new URL('../' + f, import.meta.url), 'utf8'), ctx);
 let n = 0, bad = [];
 for (const u of ctx.MS.units) u.levels.forEach((gen, lv) => {
   for (let i = 0; i < 2000; i++) {
@@ -129,6 +129,22 @@ for (const u of M.units) {
 }
 console.log(`English mode: ${korean.size} leftovers`);
 if (korean.size) { console.log([...korean].slice(0, 40).join('\n')); process.exit(1); }
+
+// 핵심 정리 그림: 주제마다 한 장, 글자가 겹치거나 밖으로 나가지 않는지
+const keyBad = []; let keys = 0;
+for (const u of M.units) M.notes[u.id].topics.forEach((topic, i) => ['ko', 'en'].forEach(lang => {
+  const id = `${u.id} key ${i + 1} ${lang}`, s = M.keyFig(u.id, i, lang), H = +(/viewBox="0 0 360 (\d+)/.exec(s) || [])[1], B = M.keyBoxes; keys++;
+  if (!H) return keyBad.push(id + ' missing');
+  if (/NaN|undefined/.test(s)) keyBad.push(id + ' NaN');
+  if (lang === 'en' && /[가-힣]/.test(s)) keyBad.push(id + ' Korean left');
+  B.forEach((p, k) => {
+    if (p.y0 < -1 || p.y1 > H + 1) keyBad.push(`${id} outside: ${p.s}`);
+    B.slice(k + 1).forEach(q => { if (Math.min(p.x1, q.x1) - Math.max(p.x0, q.x0) > 2 && Math.min(p.y1, q.y1) - Math.max(p.y0, q.y0) > 4) keyBad.push(`${id} overlap: ${p.s} / ${q.s}`); });
+  });
+}));
+for (const u of M.units) if (M.keyArt[u.id].length !== M.notes[u.id].topics.length) keyBad.push(u.id + ' key count');
+console.log(`key pictures: ${keys}, ${keyBad.length} failures`);
+if (keyBad.length) { console.log(keyBad.slice(0, 40).join('\n')); process.exit(1); }
 
 // 버전: js/version.js 와 CHANGELOG 맨 위 버전이 같은지 (업데이트 버튼이 이 숫자를 사용)
 const read = f => readFileSync(new URL('../' + f, import.meta.url), 'utf8');

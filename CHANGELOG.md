@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.8.0 - 2026-12-25
+- 핵심 정리를 그림 중심으로: 48개 단원의 모든 주제에 그림을 새로 그리고, 말 설명은 접어 둠 / key ideas are now pictures, one per topic, with the wording folded away
+
 ## v1.7.1 - 2026-12-25
 - 영어 화면의 그림, 예시, 풀이에 남아 있던 한글을 영어로 표시 / no leftover Korean in English mode
 

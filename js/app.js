@@ -152,7 +152,8 @@
   };
 
   /* 개념 노트: 핵심 정리, 예제 풀이, 실수·OX / full concept notes */
-  const noteCore = n => '<section class="card concept"><h4>📚 ' + T('핵심 정리', 'Key ideas') + '</h4>' + n.topics.map((t, i) => '<div class="topic"><h5><span class="num">' + (i + 1) + '</span>' + fmt(t.h) + '</h5>' + t.body.map(b => (b.f ? '<div class="ex">' : '<p>') + fmt(b.t) + (b.f ? '</div>' : '</p>')).join('') + '</div>').join('') + '</section>';
+  /* 핵심 정리: 주제마다 그림 한 장. 말로 된 설명은 접어 둠 */
+  const noteCore = (n, id) => '<section class="card concept"><h4>📚 ' + T('핵심 정리', 'Key ideas') + '</h4><p class="muted">' + T('그림을 누르면 크게 볼 수 있어요.', 'Tap a picture to enlarge it.') + '</p><div class="topics">' + n.topics.map((t, i) => '<div class="topic"><h5><span class="num">' + (i + 1) + '</span>' + fmt(t.h) + '</h5>' + MS.keyFig(id, i, db.lang) + '<details><summary>' + T('말로 읽기', 'Read it in words') + '</summary>' + t.body.map(b => (b.f ? '<div class="ex">' : '<p>') + fmt(b.t) + (b.f ? '</div>' : '</p>')).join('') + '</details></div>').join('') + '</div></section>';
   const noteEx = n => '<section class="card concept"><h4>✏️ ' + T('예제 풀이', 'Worked examples') + '</h4><p class="muted">' + T('먼저 스스로 풀어 보고, 풀이를 눌러 한 줄씩 비교해요.', 'Try it first, then open the solution and compare line by line.') + '</p>' + n.examples.map((e, i) => '<div class="topic"><h5><span class="num">' + T('예제 ', 'Ex. ') + (i + 1) + '</span></h5><p class="ask">' + fmt(e.q) + '</p><details class="sol"><summary>👀 ' + T('풀이 보기', 'Show solution') + '</summary><ol>' + e.steps.map(s => '<li>' + fmt(s) + '</li>').join('') + '</ol></details></div>').join('') + '</section>';
   const noteCheck = n => '<section class="card concept"><h4>⚠️ ' + T('자주 하는 실수', 'Common mistakes') + '</h4><ul class="traps">' + n.traps.map(t => '<li>' + fmt(t) + '</li>').join('') + '</ul></section><section class="card concept"><h4>⭕❌ ' + T('맞을까, 틀릴까?', 'True or false?') + '</h4>' + MS.shuffle(n.ox).map(q => '<div class="ox" data-ok="' + (q.ok ? 1 : 0) + '"><p>' + fmt(q.t) + '</p><button data-ox="1" aria-label="' + T('맞아요', 'True') + '">⭕</button><button data-ox="0" aria-label="' + T('틀려요', 'False') + '">❌</button><p class="why" hidden>' + (q.ok ? '⭕ ' + T('맞는 말이에요.', 'True.') : '❌ ' + T('틀린 말이에요.', 'False.') + ' ' + fmt(q.why)) + '</p></div>').join('') + '</section>';
 
@@ -171,7 +172,7 @@
       const at = parts.filter(p => p[0] <= slide).length - 1;
       body = '<div class="tabs parts">' + parts.map(([s, i, t], k) => '<button data-slide="' + s + '" class="' + (k === at ? 'on' : '') + '">' + i + ' ' + t + '</button>').join('') + '</div><div class="dots">' + Array.from({ length: total }, (_, i) => '<i class="' + (i <= slide ? 'sel' : '') + '"></i>').join('') + '</div>' +
         (comic ? '<section class="card concept"><h4>🎬 ' + T('그림으로 따라 풀기', 'Follow the pictures') + '</h4><div class="comic">' + MS.comic[id].map((p, i) => '<figure style="animation-delay:' + i * 0.5 + 's"><b>' + (i + 1) + '</b><span>' + p[0] + '</span><div>' + fmt(p[1]) + '</div><figcaption>' + esc(T(p[2], p[3])) + '</figcaption></figure>').join('') + '</div></section>' :
-        slide === n ? noteCore(note) : slide === n + 1 ? noteEx(note) : slide === n + 3 ? noteCheck(note) :
+        slide === n ? noteCore(note, id) : slide === n + 1 ? noteEx(note) : slide === n + 3 ? noteCheck(note) :
         '<section class="card concept"><h4><span class="num">' + (slide + 1) + '</span>' + fmt(c.h) + '</h4>' + pic(MS.conceptArt[id][slide]) +
         '<div class="say">' + A.owl('happy') + '<div class="bubble">' + fmt(MS.L(...MS.easy[id][slide])) + '</div></div>' +
         '<div class="rule"><b>📌 ' + T('시험에 쓰는 정리', 'What to write on a test') + '</b><p>' + fmt(c.p) + '</p>' + (c.ex ? '<div class="ex">' + fmt(c.ex) + '</div>' : '') + '</div></section>') +
