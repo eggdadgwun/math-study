@@ -1,0 +1,95 @@
+/* AP·IB 수학 과목표. 온타리오 순서 화면의 AP(g 8), IB(g 9) 탭에서 씁니다.
+   AP: College Board 2026-27 과정표 (Calculus AB/BC, Statistics 새 5단원, Precalculus)
+   IB: 2019 가이드(첫 시험 2021)의 다섯 주제. 새 과정은 2029년 첫 시험부터입니다.
+   주제별로 맞춘 참고용이며 공식 대응표가 아닙니다. miss = 아직 이 앱에 문제가 없는 내용 */
+(function (G) {
+  const MS = G.MS, course = (g, code, ko, en, units, missKo, missEn) => ({ g, code, name: MS.L(ko, en), units, miss: MS.L(missKo, missEn) });
+  const sl = [
+    ['h2u3', '등차·등비수열, 시그마', 'Arithmetic and geometric sequences, sigma'],
+    ['h3u4', '무한등비급수의 합', 'Sum of an infinite geometric series'],
+    ['h2u1', '지수·로그 법칙과 함수', 'Exponent and log laws, functions'],
+    ['h3u1', '이항정리', 'Binomial theorem'],
+    ['h1u5', '직선의 방정식', 'Equations of lines'],
+    ['h1u7', '합성·역함수, 유리함수, 이동', 'Composite, inverse, rational functions; transformations'],
+    ['g3u4', '이차함수의 그래프', 'Graphs of quadratics'],
+    ['h1u2', '판별식과 이차부등식 (복소수는 HL)', 'Discriminant, quadratic inequalities (complex numbers: HL)'],
+    ['g1u9', '입체의 부피와 겉넓이', 'Volume and surface area of solids'],
+    ['h2u2', '호도법, 삼각함수, 사인·코사인법칙', 'Radians, trig functions, sine and cosine rules'],
+    ['g3u7', '상자그림, 표준편차, 산점도', 'Box plots, standard deviation, scatter plots'],
+    ['h3u2', '조건부확률과 독립', 'Conditional probability, independence'],
+    ['h3u3', '이항분포와 정규분포', 'Binomial and normal distributions'],
+    ['h2u4', '극한의 뜻', 'The idea of a limit'],
+    ['h2u5', '도함수, 접선, 극대·극소', 'Derivatives, tangents, maxima and minima'],
+    ['h3u5', '곱·몫·연쇄법칙', 'Product, quotient and chain rules'],
+    ['h2u6', '정적분과 넓이, 속도와 거리', 'Definite integrals, area, kinematics'],
+    ['h3u6', '치환적분 (부분적분은 HL)', 'Substitution (by parts: HL)']];
+  const hl = sl.map(x => (x[0] === 'h1u2' ? ['h1u2', '복소수, 근과 계수, 이차부등식', 'Complex numbers, sums and products of roots, inequalities'] : x[0] === 'h3u6' ? ['h3u6', '치환적분과 부분적분', 'Substitution and integration by parts'] : x)).concat([
+    ['h1u1', '나머지정리와 인수정리', 'Remainder and factor theorems'],
+    ['h1u3', '순열과 조합', 'Permutations and combinations'],
+    ['h1u6', '명제와 대우 (증명의 기초)', 'Statements and contrapositive (basis of proof)'],
+    ['h3u9', '벡터와 내적', 'Vectors and the scalar product'],
+    ['h3u8', '공간좌표와 거리', '3-D coordinates and distance']]);
+  const ai = [
+    ['h2u3', '등차·등비수열', 'Arithmetic and geometric sequences'],
+    ['h2u1', '지수·로그와 지수 모형', 'Exponents, logs, exponential models'],
+    ['h1u5', '직선의 방정식, 수직이등분선', 'Lines and perpendicular bisectors'],
+    ['g3u4', '이차함수 모형', 'Quadratic models'],
+    ['g1u8', '부채꼴의 호와 넓이', 'Arcs and sectors'],
+    ['g1u9', '입체의 부피와 겉넓이', 'Volume and surface area of solids'],
+    ['h2u2', '사인·코사인법칙, 삼각함수 모형', 'Sine and cosine rules, trig models'],
+    ['g3u7', '상자그림, 표준편차, 산점도', 'Box plots, standard deviation, scatter plots'],
+    ['g2u9', '확률의 기초', 'Basic probability'],
+    ['h3u2', '조건부확률과 독립', 'Conditional probability, independence'],
+    ['h3u3', '이항분포와 정규분포', 'Binomial and normal distributions'],
+    ['h2u5', '다항함수의 미분과 최적화', 'Derivatives of polynomials, optimization'],
+    ['h2u6', '다항함수의 적분과 넓이', 'Integrals of polynomials, area']];
+  const ab = [
+    ['h2u4', '1단원 극한과 연속', 'Unit 1: Limits and continuity'],
+    ['h2u5', '2·4·5단원 도함수와 활용', 'Units 2, 4, 5: Derivatives and applications'],
+    ['h3u5', '2·3단원 e^x·ln x·삼각함수, 연쇄법칙', 'Units 2, 3: e^x, ln x, trig; chain rule'],
+    ['h2u6', '6·8단원 정적분과 넓이', 'Units 6, 8: Definite integrals and area'],
+    ['h3u6', '6단원 치환적분 (부분적분은 BC)', 'Unit 6: Substitution (by parts: BC)']];
+  const EXTRA = [
+    course(8, 'AP Precalculus', 'AP Precalculus', 'AP Precalculus', [
+      ['h1u1', '1단원 다항식의 나눗셈', 'Unit 1: Polynomial division'],
+      ['h1u2', '1단원 복소수 근, 부등식', 'Unit 1: Complex zeros, inequalities'],
+      ['h3u1', '1단원 이항정리', 'Unit 1: Binomial theorem'],
+      ['h1u7', '1·2단원 유리함수, 합성·역함수', 'Units 1, 2: Rational, composite, inverse functions'],
+      ['h2u3', '2단원 등차·등비수열', 'Unit 2: Arithmetic and geometric sequences'],
+      ['h2u1', '2단원 지수·로그함수', 'Unit 2: Exponential and log functions'],
+      ['h2u2', '3단원 삼각함수', 'Unit 3: Trigonometric functions'],
+      ['h3u7', '4단원 이차곡선 (AP 시험에 안 나옴)', 'Unit 4: Conics (not on the AP exam)'],
+      ['h3u9', '4단원 벡터 (AP 시험에 안 나옴)', 'Unit 4: Vectors (not on the AP exam)'],
+      ['h1u4', '4단원 행렬 (AP 시험에 안 나옴)', 'Unit 4: Matrices (not on the AP exam)']],
+      '극좌표, 역삼각함수, 세미로그 그래프, 함수 모형 고르기, 매개변수함수', 'polar functions, inverse trig, semi-log plots, choosing a model, parametric functions'),
+    course(8, 'AP Calculus AB', 'AP Calculus AB', 'AP Calculus AB', ab,
+      '음함수·역함수 미분, 관련 변화율, 로피탈 정리, 미분방정식(7단원), 회전체의 부피', 'implicit and inverse derivatives, related rates, L’Hospital’s Rule, differential equations (Unit 7), volumes of revolution'),
+    course(8, 'AP Calculus BC', 'AP Calculus BC', 'AP Calculus BC', ab.slice(0, 4).concat([
+      ['h3u6', '6단원 치환적분과 부분적분', 'Unit 6: Substitution and integration by parts'],
+      ['h3u4', '10단원 수열의 극한과 등비급수', 'Unit 10: Limits of sequences, geometric series']]),
+      'AB에서 빠진 내용 전부, 부분분수, 이상적분, 로지스틱, 매개변수·극좌표(9단원), 수렴 판정법과 테일러 급수(10단원)', 'everything missing in AB, partial fractions, improper integrals, logistic models, parametric and polar (Unit 9), convergence tests and Taylor series (Unit 10)'),
+    course(8, 'AP Statistics', 'AP Statistics', 'AP Statistics', [
+      ['g1u10', '1단원 대푯값과 도수분포', 'Unit 1: Averages and frequency'],
+      ['g3u7', '1·5단원 상자그림, 표준편차, 산점도', 'Units 1, 5: Box plots, standard deviation, scatter plots'],
+      ['g2u9', '2단원 확률의 기초', 'Unit 2: Basic probability'],
+      ['h3u2', '2단원 조건부확률과 독립', 'Unit 2: Conditional probability, independence'],
+      ['h3u3', '2단원 이항분포와 정규분포', 'Unit 2: Binomial and normal distributions']],
+      '표본 뽑기와 실험 설계, 비율·평균의 신뢰구간과 가설검정(3·4단원), 카이제곱 검정, 최소제곱 회귀직선(5단원)', 'sampling and experiments, confidence intervals and tests for proportions and means (Units 3, 4), chi-square tests, least-squares regression (Unit 5)'),
+    course(9, 'IB AA SL', 'IB AA SL (분석과 접근)', 'IB AA SL (Analysis and Approaches)', sl,
+      '삼각함수의 배각 공식, 회귀직선, 간단한 연역 증명', 'double angle identities, regression lines, simple deductive proof'),
+    course(9, 'IB AA HL', 'IB AA HL (분석과 접근)', 'IB AA HL (Analysis and Approaches)', hl,
+      '귀납법 증명, 드무아브르 정리, 부분분수, 역삼각함수, 직선과 평면의 방정식, 음함수 미분, 로피탈 정리, 미분방정식, 매클로린 급수, 베이즈 정리, 확률밀도함수', 'proof by induction, De Moivre’s theorem, partial fractions, inverse trig, equations of lines and planes, implicit differentiation, L’Hôpital’s rule, differential equations, Maclaurin series, Bayes’ theorem, probability density functions'),
+    course(9, 'IB AI SL', 'IB AI SL (응용과 해석)', 'IB AI SL (Applications and Interpretation)', ai,
+      '복리와 연금, 보로노이 다이어그램, 카이제곱·t 검정, 스피어만 순위상관, 회귀, 사다리꼴 공식', 'compound interest and annuities, Voronoi diagrams, chi-square and t-tests, Spearman’s rank correlation, regression, trapezoidal rule'),
+    course(9, 'IB AI HL', 'IB AI HL (응용과 해석)', 'IB AI HL (Applications and Interpretation)', ai.concat([
+      ['h3u4', '무한등비급수의 합', 'Sum of an infinite geometric series'],
+      ['h1u2', '복소수', 'Complex numbers'],
+      ['h1u4', '행렬', 'Matrices'],
+      ['h1u7', '합성함수와 역함수, 이동', 'Composite and inverse functions, transformations'],
+      ['h3u9', '벡터와 내적', 'Vectors and the scalar product'],
+      ['h3u5', '곱·몫·연쇄법칙', 'Product, quotient and chain rules'],
+      ['h3u6', '치환적분', 'Integration by substitution']]),
+      'SL에서 빠진 내용 전부, 고윳값, 그래프 이론, 푸아송 분포, 마르코프 연쇄, 로지스틱 모형, 미분방정식', 'everything missing in SL, eigenvalues, graph theory, Poisson distribution, Markov chains, logistic models, differential equations')
+  ];
+  MS.ontario = MS.ontario.concat(EXTRA); // canada.js 의 단풍잎 표시는 온타리오 과목만으로 이미 만들어짐
+})(typeof window !== 'undefined' ? window : globalThis);

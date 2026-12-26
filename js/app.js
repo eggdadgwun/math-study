@@ -43,7 +43,7 @@
   const gname = g => (g <= 3 ? T('중' + g, 'Grade ' + (g + 6)) : T('고' + (g - 3), 'Grade ' + (g + 6)));
   /* 단원 순서: 한국 교과 순서 또는 온타리오(OCDSB) 과목 순서. 학생마다 따로 기억 */
   const isOn = () => db.users[db.cur].order === 'on';
-  const tabName = g => (!isOn() ? gname(g) : g === 7 ? T('한국 과정만', 'Korea only') : 'Grade ' + (g + 6));
+  const tabName = g => (!isOn() ? gname(g) : g === 7 ? T('한국 과정만', 'Korea only') : g === 8 ? 'AP' : g === 9 ? 'IB' : 'Grade ' + (g + 6));
   MS.units.forEach(u => { if (!u.course) u.course = MS.L(u.term + '학기', 'Semester ' + u.term); });
   const courses = g => MS.units.filter(u => u.grade === g).reduce((a, u) => (a.some(c => c.ko === u.course.ko) ? a : a.concat(u.course)), []);
   const bank = (id, lv) => (window.AI_QUESTIONS || []).filter(q => q.unit === id && q.level === lv && Array.isArray(q.choices) && q.choices.length === 4);
@@ -68,7 +68,7 @@
   };
   /* 지금 고른 순서에서 한 학년의 과목과 단원 / courses and units of the open tab */
   const groups = g => (isOn()
-    ? MS.ontario.filter(c => c.g === g).map(c => ({ code: c.code, name: c.name, units: c.units.map(([id, ko, en]) => ({ u: unit(id), note: MS.L(ko, en) })) }))
+    ? MS.ontario.filter(c => c.g === g).map(c => ({ code: c.code, name: c.name, miss: c.miss, units: c.units.map(([id, ko, en]) => ({ u: unit(id), note: MS.L(ko, en) })) }))
     : courses(g).map(c => ({ course: c, name: c, units: MS.units.filter(u => u.grade === g && u.course.ko === c.ko).map(u => ({ u })) })));
   const tabUnits = g => [...new Set(groups(g).flatMap(c => c.units.map(x => x.u)))];
   const caBadge = (id, full) => { const c = MS.canada[id]; return '<span class="ca">🍁 ' + esc(c[0] || T('ON 과정에 없음', 'Not in ON courses')) + (full ? '<i>' + fmt(MS.L(c[1], c[2])) + ' · ' + T('온타리오 기준 참고용', 'Ontario, approximate') + '</i>' : '') + '</span>'; };
@@ -139,13 +139,13 @@
       '<div class="chips"><span>⭐ Lv.' + lv + '</span><span>✨ ' + x + ' XP</span><span>🔥 ' + streak() + T('일', ' days') + '</span></div></div>' +
       '<div class="ring" style="--p:' + pct + '"><span>' + count + '<small>/20</small></span></div></section>' +
       gradeTabs() +
-      groups(gradeTab).map(c => '<h3 class="ribbon">' + esc(P(c.name)) + '</h3><div class="units">' + c.units.map(({ u, note }, i) =>
+      groups(gradeTab).map(c => '<h3 class="ribbon">' + esc(P(c.name)) + '</h3>' + (c.miss ? '<p class="muted small">🚧 ' + T('아직 이 앱에 문제가 없는 내용: ', 'No questions in this app yet: ') + esc(P(c.miss)) + '</p>' : '') + '<div class="units">' + c.units.map(({ u, note }, i) =>
         '<a class="unit" href="#/unit/' + u.id + '"><em>' + String((note ? i : tabUnits(gradeTab).indexOf(u)) + 1).padStart(2, '0') + '</em>' + A.icon(u.id) + '<strong>' + esc(P(u.title)) + '</strong>' + (note ? '<span class="ca">' + fmt(note) + '</span>' : caBadge(u.id)) + '<span class="stars">' + stars(u.id) + '</span><span class="bar"><i style="width:' + done(u.id) * 25 + '%"></i></span></a>').join('') + '</div>').join('');
     onGrade(home);
   }
   const gradeTabs = () => '<div class="order" role="group" aria-label="' + T('단원 순서', 'Unit order') + '"><button data-order="kr" aria-pressed="' + !isOn() + '" class="' + (isOn() ? '' : 'on') + '">🇰🇷 ' + T('한국 순서', 'Korean order') + '</button><button data-order="on" aria-pressed="' + isOn() + '" class="' + (isOn() ? 'on' : '') + '">🍁 ' + T('OCDSB 순서', 'OCDSB order') + '</button></div>' +
-    '<div class="tabs grades">' + GRADES.concat(isOn() ? 7 : []).map(g => '<button data-grade="' + g + '" class="' + (g === gradeTab ? 'on' : '') + '">' + tabName(g) + '</button>').join('') + '</div>' +
-    (isOn() ? '<p class="muted small">' + T('OCDSB 학교가 따르는 온타리오 교육과정의 과목 순서예요. 한 단원이 여러 학년에 나올 수 있고, 카드의 빨간 글씨가 그 학년에서 배우는 부분이에요. 참고용이며 공식 대응표는 아니에요.', 'Follows the Ontario curriculum used by OCDSB schools. A unit can appear in several grades; the red text says which part belongs there. A guide, not an official mapping.') + '</p>' : '');
+    '<div class="tabs grades">' + GRADES.concat(isOn() ? [8, 9, 7] : []).map(g => '<button data-grade="' + g + '" class="' + (g === gradeTab ? 'on' : '') + '">' + tabName(g) + '</button>').join('') + '</div>' +
+    (isOn() ? '<p class="muted small">' + (gradeTab === 8 ? T('AP 과목별로 이 앱에서 연습할 수 있는 단원이에요 (2026-27 과정 기준). 카드의 빨간 글씨가 AP의 어느 단원인지 알려 줘요. 학교마다 여는 과목이 다르니 학교에 확인하세요. 참고용이며 공식 대응표는 아니에요.', 'Units you can practise for each AP course (2026-27 frameworks). The red text shows which AP unit it matches. Schools offer different courses, so check with yours. A guide, not an official mapping.') : gradeTab === 9 ? T('IB 과목별로 이 앱에서 연습할 수 있는 단원이에요 (2028년 시험까지의 과정 기준, 2029년 시험부터는 새 과정). 학교마다 여는 과목이 다르니 학교에 확인하세요. 참고용이며 공식 대응표는 아니에요.', 'Units you can practise for each IB course (syllabus examined up to 2028; a new one is first examined in 2029). Schools offer different courses, so check with yours. A guide, not an official mapping.') : T('OCDSB 학교가 따르는 온타리오 교육과정의 과목 순서예요. 한 단원이 여러 학년에 나올 수 있고, 카드의 빨간 글씨가 그 학년에서 배우는 부분이에요. 참고용이며 공식 대응표는 아니에요.', 'Follows the Ontario curriculum used by OCDSB schools. A unit can appear in several grades; the red text says which part belongs there. A guide, not an official mapping.')) + '</p>' : '');
   const onGrade = f => {
     app.querySelectorAll('[data-order]').forEach(b => b.onclick = () => { db.users[db.cur].order = b.dataset.order; if (!isOn() && gradeTab > 6) gradeTab = 6; db.users[db.cur].grade = gradeTab; save(); f(); });
     app.querySelectorAll('[data-grade]').forEach(b => b.onclick = () => { gradeTab = +b.dataset.grade; me(); db.users[db.cur].grade = gradeTab; save(); f(); });
@@ -193,7 +193,7 @@
     if (unitTab === 'essay') body = '<section class="card center">' + A.owl('think') + '<h4>' + T('풀이 과정을 직접 써 보세요', 'Write out your solution') + '</h4><p>' + T('연습장에 풀이를 쓴 뒤, 모범 답안과 비교해 스스로 채점해요.', 'Solve on paper, then compare with the model answer and grade yourself.') + '</p><button class="primary" id="essay">' + T('서술형 2문제 시작', 'Start 2 written questions') + '</button></section>';
     if (unitTab === 'final') body = '<section class="card center">' + A.trophy(info.best >= 90 ? 3 : info.best >= 75 ? 2 : info.best >= 60 ? 1 : 0) + '<h4>' + T('단원 마무리 평가', 'Unit test') + '</h4><p>' + T('10문제 · 100점 만점 · 제출 후 채점', '10 questions · 100 points · graded on submit') + '</p>' + (info.best !== undefined ? '<p>' + T('최고 점수', 'Best score') + ': <b>' + info.best + '</b></p>' : '') + '<button class="primary" id="final">' + T('시험 시작', 'Start test') + '</button></section>';
 
-    app.innerHTML = '<a href="#/" class="back">← ' + T('단원 목록', 'All units') + '</a><div class="unithead">' + A.icon(id) + '<div><small>' + (isOn() ? esc(MS.ontario.filter(c => c.units.some(x => x[0] === id)).map(c => c.code || P(c.name)).join(' → ')) : gname(u.grade) + ' · ' + esc(P(u.course))) + '</small><h2>' + esc(P(u.title)) + '</h2>' + caBadge(id, true) + '<span class="stars">' + stars(id) + '</span></div></div>' +
+    app.innerHTML = '<a href="#/" class="back">← ' + T('단원 목록', 'All units') + '</a><div class="unithead">' + A.icon(id) + '<div><small>' + (isOn() ? esc(MS.ontario.filter(c => (gradeTab > 7 ? c.g === gradeTab : c.g < 8) && c.units.some(x => x[0] === id)).map(c => c.code || P(c.name)).join(' → ')) : gname(u.grade) + ' · ' + esc(P(u.course))) + '</small><h2>' + esc(P(u.title)) + '</h2>' + caBadge(id, true) + '<span class="stars">' + stars(id) + '</span></div></div>' +
       '<div class="tabs">' + tabs.map(([k, i, n]) => '<button data-tab="' + k + '" class="' + (k === unitTab ? 'on' : '') + '">' + i + ' ' + n + '</button>').join('') + '</div>' + body;
     app.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { unitTab = b.dataset.tab; bankLv = null; unitView(id); });
     const back = '#/unit/' + id, on = (e, f) => { const el = document.getElementById(e); if (el) el.onclick = f; };
@@ -356,7 +356,7 @@
     const host = app.querySelector('#like') && app.querySelector('#like').parentNode;
     if (host) {
       const ai = forMe();
-      host.insertAdjacentHTML('afterend', '<section class="card"><h4>👨‍👩‍👧 ' + T('부모님과 AI 문제 만들기', 'AI questions with a parent') + '</h4><p>' + T('① 아래 버튼으로 오답 파일을 저장해 부모님께 드려요. ② 부모님이 부모용 페이지(tools/parent.html)에서 비슷한 문제를 만들어요. ③ 그 파일을 불러오면 풀 수 있어요.', '1) Save your mistakes file for a parent. 2) The parent makes similar questions on the parent page (tools/parent.html). 3) Load that file here.') + '</p><div class="actions"><button id="export">📤 ' + T('오답 파일 저장', 'Save mistakes file') + '</button>' + (ai.length ? '<button class="primary" id="aiplay">🤖 ' + T('AI 비슷한 문제 ' + ai.length + '개', ai.length + ' AI questions') + '</button>' : '') + '</div><p><label>📥 ' + T('AI 문제 파일 불러오기', 'Load AI question file') + ' <input type="file" id="aifile" accept=".json"></label></p></section>');
+      host.insertAdjacentHTML('afterend', '<section class="card"><h4>👨‍👩‍👧 ' + T('부모님과 AI 문제 만들기', 'AI questions with a parent') + '</h4><p>' + T('부모님이 부모님 화면에서 내 오답과 비슷한 문제를 만들어 주시면 여기에서 풀 수 있어요.', 'A parent makes questions like your mistakes on the parent page, and you solve them here.') + '</p><div class="actions"><a class="btn" id="parent" href="tools/parent.html">🔑 ' + T('부모님 화면 열기', 'Open the parent page') + '</a>' + (ai.length ? '<button class="primary" id="aiplay">🤖 ' + T('AI 비슷한 문제 ' + ai.length + '개', ai.length + ' AI questions') + '</button>' : '') + '</div><details><summary>' + T('부모님이 다른 기기를 쓰실 때', 'If your parent uses another device') + '</summary><p><button id="export">📤 ' + T('오답 파일 저장', 'Save mistakes file') + '</button></p><p><label>📥 ' + T('AI 문제 파일 불러오기', 'Load AI question file') + ' <input type="file" id="aifile" accept=".json"></label></p></details></section>');
       document.getElementById('aifile').onchange = e => { const f = e.target.files[0]; if (f) f.text().then(t => { const add = JSON.parse(t).filter(goodAi).slice(0, 100); me().ai = (me().ai || []).filter(a => !add.some(b => b.q.ko === a.q.ko)).concat(add).slice(-200); save(); route(); }).catch(() => alert(T('파일을 읽을 수 없어요.', 'Could not read the file.'))); };
       document.getElementById('export').onclick = exportWrong;
       const aiBtn = document.getElementById('aiplay');
@@ -400,5 +400,8 @@
   gradeTab = db.users[db.cur].grade || 2;
   document.getElementById('user').onchange = e => { db.cur = +e.target.value; gradeTab = db.users[db.cur].grade || 2; save(); stop(); session = null; go('#/'); };
   window.addEventListener('hashchange', route);
+  /* 부모님 화면이나 다른 탭에서 바꾼 기록을 덮어쓰지 않게 다시 읽기 */
+  window.addEventListener('storage', e => { if (e.key !== KEY || !e.newValue) return; try { const s = JSON.parse(e.newValue); if (s && s.users) db = Object.assign(s, { cur: db.cur, lang: db.lang }); } catch (x) { /* ignore */ } });
+  window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
   route();
 })();

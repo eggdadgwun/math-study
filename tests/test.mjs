@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 const ctx = vm.createContext({});
-for (const f of ['js/core.js', 'js/units-g2.js', 'js/units-g3.js', 'js/art.js', 'js/figures.js', 'js/book.js', 'js/easy.js', 'js/high.js', 'js/units-g1.js', 'js/units-h1.js', 'js/units-h2.js', 'js/units-h3.js', 'js/extra.js', 'js/geo.js', 'js/pics.js', 'js/comic.js', 'js/canada.js', 'js/english.js', 'js/notes-1.js', 'js/notes-2.js', 'js/notes-3.js', 'js/keylib.js', 'js/key-1.js', 'js/key-2.js', 'js/key-3.js', 'js/exlib.js', 'js/ex-1.js', 'js/ex-2.js', 'js/ex-3.js', 'js/notes.js']) vm.runInContext(readFileSync(new URL('../' + f, import.meta.url), 'utf8'), ctx);
+for (const f of ['js/core.js', 'js/units-g2.js', 'js/units-g3.js', 'js/art.js', 'js/figures.js', 'js/book.js', 'js/easy.js', 'js/high.js', 'js/units-g1.js', 'js/units-h1.js', 'js/units-h2.js', 'js/units-h3.js', 'js/extra.js', 'js/geo.js', 'js/pics.js', 'js/comic.js', 'js/canada.js', 'js/apib.js', 'js/english.js', 'js/notes-1.js', 'js/notes-2.js', 'js/notes-3.js', 'js/keylib.js', 'js/key-1.js', 'js/key-2.js', 'js/key-3.js', 'js/exlib.js', 'js/ex-1.js', 'js/ex-2.js', 'js/ex-3.js', 'js/notes.js']) vm.runInContext(readFileSync(new URL('../' + f, import.meta.url), 'utf8'), ctx);
 let n = 0, bad = [];
 for (const u of ctx.MS.units) u.levels.forEach((gen, lv) => {
   for (let i = 0; i < 2000; i++) {
@@ -100,10 +100,10 @@ for (const u of M.units) {
   n.ox.forEach(q => { text(q.t, u.id); if (!q.ok) text(q.why, u.id + ' why'); });
 }
 // 온타리오 순서: 모든 단원이 어딘가에 있고, 과목마다 시험 6회를 만들 수 있는지
-for (const u of M.units) if (!M.ontario.some(c => c.units.some(x => x[0] === u.id))) notes.push(u.id + ' not in Ontario order');
+for (const u of M.units) if (!M.ontario.some(c => c.g < 8 && c.units.some(x => x[0] === u.id))) notes.push(u.id + ' not in Ontario order');
 for (const c of M.ontario) {
   const ids = c.units.map(x => x[0]), all = [0, 1, 2, 3, 4, 5].flatMap(n => M.examOfUnits(c.code, ids, n));
-  if (new Set(ids).size !== ids.length || ids.some(id => !M.units.find(u => u.id === id)) || c.units.some(x => !x[1] || !x[2])) notes.push(c.code + ' unit list');
+  if (new Set(ids).size !== ids.length || ids.some(id => !M.units.find(u => u.id === id)) || c.units.some(x => !x[1] || !x[2]) || /[가-힣]/.test(c.name.en + (c.miss ? c.miss.en : '') + c.units.map(x => x[2]).join('')) || (c.g > 7 && !c.miss)) notes.push(c.code + ' unit list');
   if (new Set(all.map(q => q.q.ko)).size !== 120 || ids.some(id => !all.some(q => q.unit === id)) || all.some(q => !ids.includes(q.unit))) notes.push(c.code + ' exams');
 }
 console.log(`notes and Ontario order: ${notes.length} failures`);
@@ -170,3 +170,9 @@ const read = f => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
 const app = /APP_VERSION = '(\d+\.\d+\.\d+)'/.exec(read('js/version.js'))?.[1], log = /^## v(\d+\.\d+\.\d+)/m.exec(read('CHANGELOG.md'))?.[1];
 console.log(`version ${app}`);
 if (!app || app !== log) { console.log(`js/version.js ${app} != CHANGELOG ${log}`); process.exit(1); }
+
+// 부모용 화면: 아이 화면은 AI 주소에 접속할 수 없고, 부모용 화면은 키를 저장하지 않는지
+const child = read('index.html'), parentJs = read('tools/parent.js');
+const leaks = [/googleapis/.test(child + read('js/app.js')) && '아이 화면이 AI 주소를 씀', !read('js/app.js').includes('href="tools/parent.html"') && '부모용 화면 링크 없음', /setItem\((?!KEY, JSON\.stringify\(d\)\))/.test(parentJs) && '부모용 화면이 기록 말고 다른 것을 저장함'].filter(Boolean);
+console.log(`parent page checked, ${leaks.length} failures`);
+if (leaks.length) { console.log(leaks.join('\n')); process.exit(1); }

@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.11.0 - 2026-12-26
+- OCDSB 순서에 AP(Precalculus, Calculus AB·BC, Statistics)와 IB(AA·AI, SL·HL) 탭 추가. 과목별 실전 시험 6회, 아직 없는 내용도 표시 / AP and IB tabs with exams per course and a note on topics not covered yet
+
+## v1.10.0 - 2026-12-26
+- 부모용 AI 문제 만들기를 웹에서 바로: 오답노트의 *부모님 화면 열기* 로 들어가면 파일을 주고받지 않고 오답을 읽고, 확인한 문제를 바로 넣음. API 키는 저장하지 않음 / the parent page now opens from the review notebook and reads and saves questions directly, no files needed
+- 검색 엔진에 나오지 않도록 표시 / ask search engines not to list the site
+
 ## v1.9.0 - 2026-12-25
 - 예제 풀이, 자주 하는 실수, OX도 그림으로: 예제 109개는 빈칸 그림과 채워진 그림, 실수 96개는 ❌/⭕ 비교 그림, OX 144개는 답을 고른 뒤 까닭 그림 / worked examples, common mistakes and true-or-false are now pictures too
 
