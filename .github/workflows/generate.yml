@@ -1,0 +1,30 @@
+# Actions 탭에서 수동 실행. 결과는 새 브랜치에 올라가며, 검토 후 main에 merge 하세요.
+name: Generate AI questions (adult only)
+on:
+  workflow_dispatch:
+    inputs:
+      unit: { description: '단원 ID (g2u1~g2u9, g3u1~g3u7)', required: true, default: 'g2u4' }
+      level: { description: '1=초급 2=중급 3=상급', type: choice, options: ['1', '2', '3'], default: '2' }
+      count: { description: '문제 수 (최대 20)', default: '5' }
+permissions:
+  contents: write
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          UNIT: ${{ inputs.unit }}
+          LEVEL: ${{ inputs.level }}
+          COUNT: ${{ inputs.count }}
+        run: node tools/generate.mjs --unit "$UNIT" --level "$LEVEL" --count "$COUNT"
+      - run: |
+          git diff --quiet && { echo "새 문제 없음"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "ai-questions/$GITHUB_RUN_ID"
+          git commit -am "Add AI questions (review before merge)"
+          git push -u origin HEAD
