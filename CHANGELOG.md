@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.18.0 - 2026-12-26
+- 시험을 온타리오 학교 시험지 모양으로 바꿈: 단원 시험(2회 + 랜덤), 중간고사와 기말고사(4회씩 + 랜덤). 객관식, 단답형, 풀이, 의사소통, 사고력이 한 장에 나오고 지식·적용·사고·의사소통 영역별 점수와 성취 수준을 보여 줌 / tests now look like Ontario school papers: unit tests (2 forms plus random), midterms and finals (4 forms each plus random) with multiple choice, short answer, full solutions, communication and thinking, scored by K/A/T/C category and achievement level
+- 78개 단원마다 시험 전용 문제 3개(모두 234개)와 한 단계 1점짜리 채점 기준을 새로 씀 / 234 new test questions, 3 per unit, with step-by-step marking guides
+- 시험지는 영어로 나오고 단추로 한국어로 바꿀 수 있음. 공식표, 인쇄, 남은 시간 저장과 이어 풀기 / papers open in English with a Korean switch, a formula sheet, printing, and saved progress
+- 예전 20문항 실전 시험은 이 시험으로 바뀜. 지난 기록은 내 기록에 남아 있음 / these replace the old 20-question exams; past results stay on My page
+
 ## v1.17.0 - 2026-12-26
 - 페이지 목차: 단원 화면의 단추를 누르면 그 화면의 차례가 열리고, 누른 곳으로 바로 감. 지금 보는 곳을 표시하고, 넓은 화면에서는 옆에 늘 펼쳐 둠 / a page index in every unit: jump straight to any section, see where you are, and keep it open at the side on wide screens
 - IB 새 단원 11개: 증명과 귀납법, 드무아브르 정리, 직선과 평면, 베이즈 정리와 확률밀도함수, 적분인자, 복리와 연금, 보로노이 다이어그램, 적합도 검정과 스피어만, 푸아송과 마르코프 연쇄, 고윳값, 그래프 이론. 문제, 그림, 한 페이지 설명 44장, 유도 과정과 이야기 33개 포함 / 11 new IB units with questions, pictures, 44 full pages and 33 derivations with stories

@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 const ctx = vm.createContext({});
-for (const f of ['js/core.js', 'js/units-g2.js', 'js/units-g3.js', 'js/art.js', 'js/figures.js', 'js/book.js', 'js/easy.js', 'js/high.js', 'js/units-g1.js', 'js/units-h1.js', 'js/units-h2.js', 'js/units-h3.js', 'js/keylib.js', 'js/units-ap.js', 'js/units-pc.js', 'js/units-st.js', 'js/units-ib.js', 'js/units-ib2.js', 'js/extra.js', 'js/geo.js', 'js/pics.js', 'js/comic.js', 'js/canada.js', 'js/apib.js', 'js/english.js', 'js/notes-1.js', 'js/notes-2.js', 'js/notes-3.js', 'js/notes-ap.js', 'js/notes-pc.js', 'js/notes-st.js', 'js/notes-ib.js', 'js/concepts.js', 'js/key-1.js', 'js/key-2.js', 'js/key-3.js', 'js/exlib.js', 'js/ex-1.js', 'js/ex-2.js', 'js/ex-3.js', 'js/art-ap.js', 'js/art-pc.js', 'js/art-st.js', 'js/art-ib.js', 'js/story-1.js', 'js/story-2.js', 'js/story-3.js', 'js/story-4.js', 'js/story-5.js', 'js/story-6.js', 'js/story-7.js', 'js/story-8.js', 'js/story-9.js', 'js/why-art.js', 'js/notes.js', 'js/more-lib.js', 'js/more-1.js', 'js/more-2.js', 'js/more-3.js', 'js/more-4.js', 'js/more-5.js', 'js/more-6.js', 'js/more-7.js', 'js/more-8.js', 'js/page-lib.js', 'js/page-1.js', 'js/page-1b.js', 'js/page-2.js', 'js/page-2b.js', 'js/page-2c.js', 'js/page-2d.js', 'js/page-3.js', 'js/page-3b.js', 'js/page-3c.js', 'js/page-4.js', 'js/page-4b.js', 'js/page-5.js', 'js/page-5b.js', 'js/page-6.js', 'js/page-6b.js', 'js/page-6c.js', 'js/page-7.js', 'js/page-7b.js', 'js/page-8.js', 'js/page-9.js', 'js/page-10.js', 'js/page-11.js']) vm.runInContext(readFileSync(new URL('../' + f, import.meta.url), 'utf8'), ctx);
+for (const f of ['js/core.js', 'js/units-g2.js', 'js/units-g3.js', 'js/art.js', 'js/figures.js', 'js/book.js', 'js/easy.js', 'js/high.js', 'js/units-g1.js', 'js/units-h1.js', 'js/units-h2.js', 'js/units-h3.js', 'js/keylib.js', 'js/units-ap.js', 'js/units-pc.js', 'js/units-st.js', 'js/units-ib.js', 'js/units-ib2.js', 'js/extra.js', 'js/geo.js', 'js/pics.js', 'js/comic.js', 'js/canada.js', 'js/apib.js', 'js/english.js', 'js/notes-1.js', 'js/notes-2.js', 'js/notes-3.js', 'js/notes-ap.js', 'js/notes-pc.js', 'js/notes-st.js', 'js/notes-ib.js', 'js/concepts.js', 'js/key-1.js', 'js/key-2.js', 'js/key-3.js', 'js/exlib.js', 'js/ex-1.js', 'js/ex-2.js', 'js/ex-3.js', 'js/art-ap.js', 'js/art-pc.js', 'js/art-st.js', 'js/art-ib.js', 'js/story-1.js', 'js/story-2.js', 'js/story-3.js', 'js/story-4.js', 'js/story-5.js', 'js/story-6.js', 'js/story-7.js', 'js/story-8.js', 'js/story-9.js', 'js/why-art.js', 'js/notes.js', 'js/more-lib.js', 'js/more-1.js', 'js/more-2.js', 'js/more-3.js', 'js/more-4.js', 'js/more-5.js', 'js/more-6.js', 'js/more-7.js', 'js/more-8.js', 'js/page-lib.js', 'js/page-1.js', 'js/page-1b.js', 'js/page-2.js', 'js/page-2b.js', 'js/page-2c.js', 'js/page-2d.js', 'js/page-3.js', 'js/page-3b.js', 'js/page-3c.js', 'js/page-4.js', 'js/page-4b.js', 'js/page-5.js', 'js/page-5b.js', 'js/page-6.js', 'js/page-6b.js', 'js/page-6c.js', 'js/page-7.js', 'js/page-7b.js', 'js/page-8.js', 'js/page-9.js', 'js/page-10.js', 'js/page-11.js', 'js/exam-1.js', 'js/exam-2.js', 'js/exam-3.js', 'js/exam-4.js', 'js/exam-lib.js']) vm.runInContext(readFileSync(new URL('../' + f, import.meta.url), 'utf8'), ctx);
 let n = 0, bad = [];
 for (const u of ctx.MS.units) u.levels.forEach((gen, lv) => {
   for (let i = 0; i < 2000; i++) {
@@ -79,6 +79,34 @@ for (const g of [1, 2, 3, 4, 5, 6]) {
 }
 console.log(`exams: ${examCount} sets, ${wrongExam.length} failures`);
 if (wrongExam.length) { console.log(wrongExam.join('\n')); process.exit(1); }
+
+// 학교 시험지: 시험 전용 문제의 글과 그림, 단원 시험·중간고사·기말고사의 문항 수와 고정 여부
+const papers = []; let paperCount = 0;
+M.pageLoad();
+const line = (v, where) => { if (!v.ko || !v.en || /[가-힣]/.test(v.en) || /[{}]/.test((v.ko + v.en).replace(/\{[^{}|]+\|[^{}|]+\}/g, ''))) papers.push(`${where}: ${v.ko} / ${v.en}`); };
+for (const u of M.units) {
+  const t = M.examTasks(u.id);
+  if (t.filter(q => q.cat === 'A').length < 2 || !t.some(q => q.cat === 'T')) papers.push(u.id + ' needs 2 A and 1 T');
+  for (const q of t) {
+    if (q.pts.length < 3 || q.pts.length > 5) papers.push(q.id + ' steps');
+    [q.q, ...q.pts].forEach(v => line(v, q.id));
+    if (q.fig) for (const l of ['ko', 'en']) { const f = M.moreFig(q.fig, l); if (/undefined|NaN|Infinity/.test(f) || (l === 'en' && /[가-힣]/.test(f))) papers.push(q.id + ' picture'); }
+  }
+}
+const checkPaper = spec => {
+  const p = M.examPaper(spec), P = M.examPlan(spec.type, spec.g), where = `${spec.type} ${spec.code} ${spec.n}`, long = [...p.A, ...p.C, ...p.T], ids = long.map(q => q.id), ask = [...p.mc, ...p.sa].map(q => q.q.ko); paperCount++;
+  if (p.mc.length !== P.mc[0] + P.mc[1] || p.sa.length !== P.sa[0] + P.sa[1] || p.A.length !== P.A || p.C.length !== P.C || p.T.length !== P.T) papers.push(where + ' size');
+  if (new Set(ids).size !== ids.length || new Set(ask).size !== ask.length) papers.push(where + ' repeats');
+  if (p.mc.some((q, i) => i && q.level < p.mc[i - 1].level && i > P.mc[0])) papers.push(where + ' order');
+  if ([...p.mc, ...p.sa, ...long].some(q => !M.examUnits(spec.type, spec.ids).includes(q.unit))) papers.push(where + ' outside its units');
+  if (spec.n !== null && JSON.stringify(p) !== JSON.stringify(M.examPaper(spec))) papers.push(where + ' not fixed');
+  const m = M.paperMarks(p), all = m.K + m.A + m.T + m.C; if (m.K / all < 0.2 || m.T / all < 0.08 || m.T / all > 0.3 || m.C / all < 0.08) papers.push(`${where} balance ${JSON.stringify(m)}`);
+  p.sa.forEach(q => { if (!M.sameAnswer(q.choices[q.answer].en, q.choices[q.answer])) papers.push(where + ' answer check'); });
+};
+for (const u of M.units) for (const n of [0, 1, null]) checkPaper({ type: 'unit', ids: [u.id], g: u.grade, code: u.id, n });
+for (const c of M.ontario) for (const type of ['mid', 'final']) for (const n of [0, 1, 2, 3, null]) checkPaper({ type, ids: c.units.map(x => x[0]), g: c.g, code: 'ON|' + (c.code || c.name.en), n });
+console.log(`school tests: ${paperCount} papers, ${papers.length} failures`);
+if (papers.length) { console.log(papers.slice(0, 40).join('\n')); process.exit(1); }
 
 // 개념 노트: 단원마다 정리·예제·실수·OX 가 있고, 한국어와 영어가 모두 있으며, 기호 짝이 맞는지
 const notes = [], text = (v, where) => {
