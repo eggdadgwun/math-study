@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 const ctx = vm.createContext({});
-for (const f of ['js/core.js', 'js/units-g2.js', 'js/units-g3.js', 'js/art.js', 'js/figures.js', 'js/book.js', 'js/easy.js', 'js/high.js', 'js/units-g1.js', 'js/units-h1.js', 'js/units-h2.js', 'js/units-h3.js', 'js/extra.js', 'js/geo.js', 'js/pics.js', 'js/comic.js', 'js/canada.js']) vm.runInContext(readFileSync(new URL('../' + f, import.meta.url), 'utf8'), ctx);
+for (const f of ['js/core.js', 'js/units-g2.js', 'js/units-g3.js', 'js/art.js', 'js/figures.js', 'js/book.js', 'js/easy.js', 'js/high.js', 'js/units-g1.js', 'js/units-h1.js', 'js/units-h2.js', 'js/units-h3.js', 'js/extra.js', 'js/geo.js', 'js/pics.js', 'js/comic.js', 'js/canada.js', 'js/notes-1.js', 'js/notes-2.js', 'js/notes-3.js', 'js/notes.js']) vm.runInContext(readFileSync(new URL('../' + f, import.meta.url), 'utf8'), ctx);
 let n = 0, bad = [];
 for (const u of ctx.MS.units) u.levels.forEach((gen, lv) => {
   for (let i = 0; i < 2000; i++) {
@@ -79,6 +79,35 @@ for (const g of [1, 2, 3, 4, 5, 6]) {
 }
 console.log(`exams: ${examCount} sets, ${wrongExam.length} failures`);
 if (wrongExam.length) { console.log(wrongExam.join('\n')); process.exit(1); }
+
+// 개념 노트: 단원마다 정리·예제·실수·OX 가 있고, 한국어와 영어가 모두 있으며, 기호 짝이 맞는지
+const notes = [], text = (v, where) => {
+  if (!v || !v.ko || !v.en) return notes.push(where + ' empty');
+  if (/[가-힣]/.test(v.en)) notes.push(`${where} Korean in English: ${v.en}`);
+  if (/ \/\/ /.test(v.en)) notes.push(where + ' extra //');
+  for (const s of [v.ko, v.en]) {
+    const left = s.replace(/\{[^{}|]+\|[^{}|]+\}/g, '');
+    if (/[{}]/.test(left)) notes.push(`${where} fraction: ${s}`);
+    if ((s.match(/\(/g) || []).length !== (s.match(/\)/g) || []).length) notes.push(`${where} brackets: ${s}`);
+  }
+};
+for (const u of M.units) {
+  const n = M.notes[u.id]; if (!n) { notes.push(u.id + ' no notes'); continue; }
+  if (n.topics.length < 4 || n.examples.length < 2 || n.traps.length < 2 || n.ox.length < 3 || !n.ox.some(q => q.ok) || !n.ox.some(q => !q.ok)) notes.push(u.id + ' too short');
+  n.topics.forEach(t => { text(t.h, u.id); if (!t.body.length) notes.push(u.id + ' empty topic'); t.body.forEach(b => text(b.t, u.id)); });
+  n.examples.forEach(e => { text(e.q, u.id); if (!e.steps.length) notes.push(u.id + ' no solution'); e.steps.forEach(s => text(s, u.id)); });
+  n.traps.forEach(t => text(t, u.id));
+  n.ox.forEach(q => { text(q.t, u.id); if (!q.ok) text(q.why, u.id + ' why'); });
+}
+// 온타리오 순서: 모든 단원이 어딘가에 있고, 과목마다 시험 6회를 만들 수 있는지
+for (const u of M.units) if (!M.ontario.some(c => c.units.some(x => x[0] === u.id))) notes.push(u.id + ' not in Ontario order');
+for (const c of M.ontario) {
+  const ids = c.units.map(x => x[0]), all = [0, 1, 2, 3, 4, 5].flatMap(n => M.examOfUnits(c.code, ids, n));
+  if (new Set(ids).size !== ids.length || ids.some(id => !M.units.find(u => u.id === id)) || c.units.some(x => !x[1] || !x[2])) notes.push(c.code + ' unit list');
+  if (new Set(all.map(q => q.q.ko)).size !== 120 || ids.some(id => !all.some(q => q.unit === id)) || all.some(q => !ids.includes(q.unit))) notes.push(c.code + ' exams');
+}
+console.log(`notes and Ontario order: ${notes.length} failures`);
+if (notes.length) { console.log(notes.join('\n')); process.exit(1); }
 
 // 버전: js/version.js 와 CHANGELOG 맨 위 버전이 같은지 (업데이트 버튼이 이 숫자를 사용)
 const read = f => readFileSync(new URL('../' + f, import.meta.url), 'utf8');

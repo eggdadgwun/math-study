@@ -38,6 +38,9 @@
   const unit = id => MS.units.find(u => u.id === id);
   const GRADES = [1, 2, 3, 4, 5, 6];
   const gname = g => (g <= 3 ? T('중' + g, 'Grade ' + (g + 6)) : T('고' + (g - 3), 'Grade ' + (g + 6)));
+  /* 단원 순서: 한국 교과 순서 또는 온타리오(OCDSB) 과목 순서. 학생마다 따로 기억 */
+  const isOn = () => db.users[db.cur].order === 'on';
+  const tabName = g => (!isOn() ? gname(g) : g === 7 ? T('한국 과정만', 'Korea only') : 'Grade ' + (g + 6));
   MS.units.forEach(u => { if (!u.course) u.course = MS.L(u.term + '학기', 'Semester ' + u.term); });
   const courses = g => MS.units.filter(u => u.grade === g).reduce((a, u) => (a.some(c => c.ko === u.course.ko) ? a : a.concat(u.course)), []);
   const bank = (id, lv) => (window.AI_QUESTIONS || []).filter(q => q.unit === id && q.level === lv && Array.isArray(q.choices) && q.choices.length === 4);
@@ -60,7 +63,12 @@
     a.href = URL.createObjectURL(new Blob([JSON.stringify(me().wrong.slice(0, 20).map(w => ({ unit: w.unit, level: w.level, q: w.q, answer: w.choices[w.answer] })), null, 1)], { type: 'application/json' }));
     a.download = 'wrong.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   };
-  const caBadge = (id, full) => { const c = MS.canada[id]; return '<span class="ca">🍁 ' + esc(c[0] || T('ON 과정에 없음', 'Not in ON courses')) + (full ? '<i>' + esc(T(c[1], c[2])) + ' · ' + T('온타리오 기준 참고용', 'Ontario, approximate') + '</i>' : '') + '</span>'; };
+  /* 지금 고른 순서에서 한 학년의 과목과 단원 / courses and units of the open tab */
+  const groups = g => (isOn()
+    ? MS.ontario.filter(c => c.g === g).map(c => ({ code: c.code, name: c.name, units: c.units.map(([id, ko, en]) => ({ u: unit(id), note: MS.L(ko, en) })) }))
+    : courses(g).map(c => ({ course: c, name: c, units: MS.units.filter(u => u.grade === g && u.course.ko === c.ko).map(u => ({ u })) })));
+  const tabUnits = g => [...new Set(groups(g).flatMap(c => c.units.map(x => x.u)))];
+  const caBadge = (id, full) => { const c = MS.canada[id]; return '<span class="ca">🍁 ' + esc(c[0] || T('ON 과정에 없음', 'Not in ON courses')) + (full ? '<i>' + fmt(MS.L(c[1], c[2])) + ' · ' + T('온타리오 기준 참고용', 'Ontario, approximate') + '</i>' : '') + '</span>'; };
   const fromBank = q => {
     const order = MS.shuffle([0, 1, 2, 3]);
     return { q: q.q, explain: q.explain, choices: order.map(i => q.choices[i]), answer: order.indexOf(q.answer), ai: true };
@@ -128,12 +136,22 @@
       '<div class="chips"><span>⭐ Lv.' + lv + '</span><span>✨ ' + x + ' XP</span><span>🔥 ' + streak() + T('일', ' days') + '</span></div></div>' +
       '<div class="ring" style="--p:' + pct + '"><span>' + count + '<small>/20</small></span></div></section>' +
       gradeTabs() +
-      courses(gradeTab).map(course => '<h3 class="ribbon">' + esc(P(course)) + '</h3><div class="units">' + MS.units.filter(u => u.grade === gradeTab && u.course.ko === course.ko).map(u =>
-        '<a class="unit" href="#/unit/' + u.id + '"><em>' + String(MS.units.filter(v => v.grade === u.grade).indexOf(u) + 1).padStart(2, '0') + '</em>' + A.icon(u.id) + '<strong>' + esc(P(u.title)) + '</strong>' + caBadge(u.id) + '<span class="stars">' + stars(u.id) + '</span><span class="bar"><i style="width:' + done(u.id) * 25 + '%"></i></span></a>').join('') + '</div>').join('');
+      groups(gradeTab).map(c => '<h3 class="ribbon">' + esc(P(c.name)) + '</h3><div class="units">' + c.units.map(({ u, note }, i) =>
+        '<a class="unit" href="#/unit/' + u.id + '"><em>' + String((note ? i : tabUnits(gradeTab).indexOf(u)) + 1).padStart(2, '0') + '</em>' + A.icon(u.id) + '<strong>' + esc(P(u.title)) + '</strong>' + (note ? '<span class="ca">' + fmt(note) + '</span>' : caBadge(u.id)) + '<span class="stars">' + stars(u.id) + '</span><span class="bar"><i style="width:' + done(u.id) * 25 + '%"></i></span></a>').join('') + '</div>').join('');
     onGrade(home);
   }
-  const gradeTabs = () => '<div class="tabs">' + GRADES.map(g => '<button data-grade="' + g + '" class="' + (g === gradeTab ? 'on' : '') + '">' + gname(g) + '</button>').join('') + '</div>';
-  const onGrade = f => app.querySelectorAll('[data-grade]').forEach(b => b.onclick = () => { gradeTab = +b.dataset.grade; me(); db.users[db.cur].grade = gradeTab; save(); f(); });
+  const gradeTabs = () => '<div class="order" role="group" aria-label="' + T('단원 순서', 'Unit order') + '"><button data-order="kr" aria-pressed="' + !isOn() + '" class="' + (isOn() ? '' : 'on') + '">🇰🇷 ' + T('한국 순서', 'Korean order') + '</button><button data-order="on" aria-pressed="' + isOn() + '" class="' + (isOn() ? 'on' : '') + '">🍁 ' + T('OCDSB 순서', 'OCDSB order') + '</button></div>' +
+    '<div class="tabs grades">' + GRADES.concat(isOn() ? 7 : []).map(g => '<button data-grade="' + g + '" class="' + (g === gradeTab ? 'on' : '') + '">' + tabName(g) + '</button>').join('') + '</div>' +
+    (isOn() ? '<p class="muted small">' + T('OCDSB 학교가 따르는 온타리오 교육과정의 과목 순서예요. 한 단원이 여러 학년에 나올 수 있고, 카드의 빨간 글씨가 그 학년에서 배우는 부분이에요. 참고용이며 공식 대응표는 아니에요.', 'Follows the Ontario curriculum used by OCDSB schools. A unit can appear in several grades; the red text says which part belongs there. A guide, not an official mapping.') + '</p>' : '');
+  const onGrade = f => {
+    app.querySelectorAll('[data-order]').forEach(b => b.onclick = () => { db.users[db.cur].order = b.dataset.order; if (!isOn() && gradeTab > 6) gradeTab = 6; db.users[db.cur].grade = gradeTab; save(); f(); });
+    app.querySelectorAll('[data-grade]').forEach(b => b.onclick = () => { gradeTab = +b.dataset.grade; me(); db.users[db.cur].grade = gradeTab; save(); f(); });
+  };
+
+  /* 개념 노트: 핵심 정리, 예제 풀이, 실수·OX / full concept notes */
+  const noteCore = n => '<section class="card concept"><h4>📚 ' + T('핵심 정리', 'Key ideas') + '</h4>' + n.topics.map((t, i) => '<div class="topic"><h5><span class="num">' + (i + 1) + '</span>' + fmt(t.h) + '</h5>' + t.body.map(b => (b.f ? '<div class="ex">' : '<p>') + fmt(b.t) + (b.f ? '</div>' : '</p>')).join('') + '</div>').join('') + '</section>';
+  const noteEx = n => '<section class="card concept"><h4>✏️ ' + T('예제 풀이', 'Worked examples') + '</h4><p class="muted">' + T('먼저 스스로 풀어 보고, 풀이를 눌러 한 줄씩 비교해요.', 'Try it first, then open the solution and compare line by line.') + '</p>' + n.examples.map((e, i) => '<div class="topic"><h5><span class="num">' + T('예제 ', 'Ex. ') + (i + 1) + '</span></h5><p class="ask">' + fmt(e.q) + '</p><details class="sol"><summary>👀 ' + T('풀이 보기', 'Show solution') + '</summary><ol>' + e.steps.map(s => '<li>' + fmt(s) + '</li>').join('') + '</ol></details></div>').join('') + '</section>';
+  const noteCheck = n => '<section class="card concept"><h4>⚠️ ' + T('자주 하는 실수', 'Common mistakes') + '</h4><ul class="traps">' + n.traps.map(t => '<li>' + fmt(t) + '</li>').join('') + '</ul></section><section class="card concept"><h4>⭕❌ ' + T('맞을까, 틀릴까?', 'True or false?') + '</h4>' + MS.shuffle(n.ox).map(q => '<div class="ox" data-ok="' + (q.ok ? 1 : 0) + '"><p>' + fmt(q.t) + '</p><button data-ox="1" aria-label="' + T('맞아요', 'True') + '">⭕</button><button data-ox="0" aria-label="' + T('틀려요', 'False') + '">❌</button><p class="why" hidden>' + (q.ok ? '⭕ ' + T('맞는 말이에요.', 'True.') : '❌ ' + T('틀린 말이에요.', 'False.') + ' ' + fmt(q.why)) + '</p></div>').join('') + '</section>';
 
   /* 문제집 흐름: 개념 → 유형 → 서술형 → 단원 마무리 */
   let unitTab = 'concept', lastUnit = '', slide = 0, bankLv = null;
@@ -144,13 +162,17 @@
     const tabs = [['concept', '📖', T('개념', 'Concepts')], ['types', '🎯', T('유형', 'Types')], ['essay', '✍️', T('서술형', 'Written')], ['final', '🏁', T('마무리', 'Unit test')]];
     let body = '';
     if (unitTab === 'concept') {
-      const total = u.concept.length + 1, comic = slide === u.concept.length, c = u.concept[slide], last = slide === total - 1;
-      body = '<div class="dots">' + Array.from({ length: total }, (_, i) => '<i class="' + (i <= slide ? 'sel' : '') + '"></i>').join('') + '</div>' +
+      /* 순서: 그림 개념들 → 핵심 정리 → 예제 → 그림으로 따라 풀기 → 실수·OX */
+      const n = u.concept.length, total = n + 4, comic = slide === n + 2, c = u.concept[slide], last = slide === total - 1, note = MS.notes[id];
+      const parts = [[0, '🖼️', T('그림 개념', 'Pictures')], [n, '📚', T('핵심 정리', 'Key ideas')], [n + 1, '✏️', T('예제', 'Examples')], [n + 3, '⚠️', T('실수·OX', 'Mistakes')]];
+      const at = parts.filter(p => p[0] <= slide).length - 1;
+      body = '<div class="tabs parts">' + parts.map(([s, i, t], k) => '<button data-slide="' + s + '" class="' + (k === at ? 'on' : '') + '">' + i + ' ' + t + '</button>').join('') + '</div><div class="dots">' + Array.from({ length: total }, (_, i) => '<i class="' + (i <= slide ? 'sel' : '') + '"></i>').join('') + '</div>' +
         (comic ? '<section class="card concept"><h4>🎬 ' + T('그림으로 따라 풀기', 'Follow the pictures') + '</h4><div class="comic">' + MS.comic[id].map((p, i) => '<figure style="animation-delay:' + i * 0.5 + 's"><b>' + (i + 1) + '</b><span>' + p[0] + '</span><div>' + fmt(p[1]) + '</div><figcaption>' + esc(T(p[2], p[3])) + '</figcaption></figure>').join('') + '</div></section>' :
+        slide === n ? noteCore(note) : slide === n + 1 ? noteEx(note) : slide === n + 3 ? noteCheck(note) :
         '<section class="card concept"><h4><span class="num">' + (slide + 1) + '</span>' + fmt(c.h) + '</h4>' + MS.conceptArt[id][slide] +
         '<div class="say">' + A.owl('happy') + '<div class="bubble">' + fmt(MS.L(...MS.easy[id][slide])) + '</div></div>' +
         '<div class="rule"><b>📌 ' + T('시험에 쓰는 정리', 'What to write on a test') + '</b><p>' + fmt(c.p) + '</p>' + (c.ex ? '<div class="ex">' + fmt(c.ex) + '</div>' : '') + '</div></section>') +
-        '<div class="actions">' + (slide ? '<button id="cprev">← ' + T('이전', 'Back') + '</button>' : '') + (last ? '<button class="primary grow" id="check">✅ ' + T('알겠어요! 확인 문제 3개', 'Got it! 3 quick questions') + '</button>' : '<button class="primary grow" id="cnext">' + T('다음 그림', 'Next picture') + ' →</button>') + '</div>';
+        '<div class="actions">' + (slide ? '<button id="cprev">← ' + T('이전', 'Back') + '</button>' : '') + (last ? '<button class="primary grow" id="check">✅ ' + T('알겠어요! 확인 문제 3개', 'Got it! 3 quick questions') + '</button>' : '<button class="primary grow" id="cnext">' + T('다음', 'Next') + ' →</button>') + '</div>';
     }
     if (unitTab === 'types' && bankLv !== null) {
       const all = MS.bankOf(id, bankLv), got = me().solved[id + ':' + bankLv] || [];
@@ -165,7 +187,7 @@
     if (unitTab === 'essay') body = '<section class="card center">' + A.owl('think') + '<h4>' + T('풀이 과정을 직접 써 보세요', 'Write out your solution') + '</h4><p>' + T('연습장에 풀이를 쓴 뒤, 모범 답안과 비교해 스스로 채점해요.', 'Solve on paper, then compare with the model answer and grade yourself.') + '</p><button class="primary" id="essay">' + T('서술형 2문제 시작', 'Start 2 written questions') + '</button></section>';
     if (unitTab === 'final') body = '<section class="card center">' + A.trophy(info.best >= 90 ? 3 : info.best >= 75 ? 2 : info.best >= 60 ? 1 : 0) + '<h4>' + T('단원 마무리 평가', 'Unit test') + '</h4><p>' + T('10문제 · 100점 만점 · 제출 후 채점', '10 questions · 100 points · graded on submit') + '</p>' + (info.best !== undefined ? '<p>' + T('최고 점수', 'Best score') + ': <b>' + info.best + '</b></p>' : '') + '<button class="primary" id="final">' + T('시험 시작', 'Start test') + '</button></section>';
 
-    app.innerHTML = '<a href="#/" class="back">← ' + T('단원 목록', 'All units') + '</a><div class="unithead">' + A.icon(id) + '<div><small>' + gname(u.grade) + ' · ' + esc(P(u.course)) + '</small><h2>' + esc(P(u.title)) + '</h2>' + caBadge(id, true) + '<span class="stars">' + stars(id) + '</span></div></div>' +
+    app.innerHTML = '<a href="#/" class="back">← ' + T('단원 목록', 'All units') + '</a><div class="unithead">' + A.icon(id) + '<div><small>' + (isOn() ? esc(MS.ontario.filter(c => c.units.some(x => x[0] === id)).map(c => c.code || P(c.name)).join(' → ')) : gname(u.grade) + ' · ' + esc(P(u.course))) + '</small><h2>' + esc(P(u.title)) + '</h2>' + caBadge(id, true) + '<span class="stars">' + stars(id) + '</span></div></div>' +
       '<div class="tabs">' + tabs.map(([k, i, n]) => '<button data-tab="' + k + '" class="' + (k === unitTab ? 'on' : '') + '">' + i + ' ' + n + '</button>').join('') + '</div>' + body;
     app.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { unitTab = b.dataset.tab; bankLv = null; unitView(id); });
     const back = '#/unit/' + id, on = (e, f) => { const el = document.getElementById(e); if (el) el.onclick = f; };
@@ -176,8 +198,15 @@
       const s = +b.dataset.set, l = bankLv, get = () => MS.bankOf(id, l).slice(s * 10, s * 10 + 10).map(q => Object.assign({}, q));
       start(get(), { title: MS.L('문제은행 ' + (s * 10 + 1) + '–' + (s * 10 + 10), 'Bank ' + (s * 10 + 1) + '–' + (s * 10 + 10)), back, again: get });
     });
-    on('cnext', () => { slide++; unitView(id); });
-    on('cprev', () => { slide--; unitView(id); });
+    const turn = s => { slide = s; unitView(id); window.scrollTo(0, 0); };
+    on('cnext', () => turn(slide + 1));
+    on('cprev', () => turn(slide - 1));
+    app.querySelectorAll('[data-slide]').forEach(b => b.onclick = () => turn(+b.dataset.slide));
+    app.querySelectorAll('[data-ox]').forEach(b => b.onclick = () => {
+      const box = b.parentNode, ok = b.dataset.ox === box.dataset.ok;
+      box.classList.add(ok ? 'good' : 'bad'); box.querySelector('.why').hidden = false;
+      box.querySelectorAll('button').forEach(x => { x.disabled = true; x.classList.toggle('sel', x === b); });
+    });
     on('check', () => { mark(id, 'c', 1); start(makeSet(id, 0, 3), { title: MS.L('개념 확인', 'Quick check'), back, again: () => makeSet(id, 0, 3) }); });
     const essay = () => [1, 2].map(l => Object.assign(u.levels[l](), { unit: id, level: l }));
     on('essay', () => start(essay(), { title: MS.L('서술형', 'Written answers'), back, again: essay, essay: true }));
@@ -288,8 +317,8 @@
   }
 
   /* 모의고사: 초급 7, 중급 8, 상급 5 = 20문항 30분 */
-  function mockSet(grade, course) {
-    const us = MS.shuffle(MS.units.filter(u => u.grade === grade && (!course || u.course.ko === course)));
+  function mockSet(units) {
+    const us = MS.shuffle(units);
     const seen = new Set();
     return MS.EXAM_PLAN.map((lv, i) => {
       let q, n = 0;
@@ -297,19 +326,20 @@
       seen.add(q.q.ko); return q;
     });
   }
-  const examKey = (g, c, n) => g + '|' + (c ? c.ko : '') + '|' + n;
+  const examKey = (g, c, n) => (c && c.code !== undefined ? 'ON|' + c.code : g + '|' + (c ? c.name.ko : '')) + '|' + n;
   function mock() {
-    const list = [null].concat(courses(gradeTab));
+    /* 온타리오 순서에서는 과목마다 시험을 따로 냄 */
+    const list = (isOn() ? [] : [null]).concat(groups(gradeTab));
     app.innerHTML = '<section class="hero">' + A.owl('think') + '<div><div class="bubble">' + T('실전처럼! 20문항 · 30분 · 제출 후 채점', 'Real exam: 20 questions · 30 minutes · graded on submit') + '</div></div></section>' + gradeTabs() +
-      list.map((c, i) => '<section class="card center"><h4>' + ['💯', '🌸', '🍁', '❄️'][i % 4] + ' ' + (c ? esc(P(c)) : T('전 범위', 'Everything')) + '</h4><div class="sets">' +
+      list.map((c, i) => '<section class="card center"><h4>' + ['💯', '🌸', '🍁', '❄️'][i % 4] + ' ' + (c ? esc(P(c.name)) : T('전 범위', 'Everything')) + '</h4><div class="sets">' +
         Array.from({ length: MS.EXAMS }, (_, n) => { const best = me().exams[examKey(gradeTab, c, n)]; return '<button data-c="' + i + '" data-n="' + n + '" class="' + (best >= 90 ? 'full' : '') + '"><b>' + T((n + 1) + '회', 'Exam ' + (n + 1)) + '</b><small>' + (best === undefined ? T('도전!', 'Try it!') : (best >= 90 ? '⭐ ' : '') + T('최고 ' + best + '점', 'Best ' + best)) + '</small></button>'; }).join('') +
         '<button data-c="' + i + '"><b>🎲</b><small>' + T('랜덤 시험', 'Random') + '</small></button></div></section>').join('');
     onGrade(mock);
     app.querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
-      const g = gradeTab, c = list[+b.dataset.c], k = c ? c.ko : null;
-      const fixed = b.dataset.n !== undefined, n = +b.dataset.n, get = () => (fixed ? MS.examOf(g, k, n) : mockSet(g, k));
-      const name = MS.L((c ? c.ko : '전 범위') + ' ' + (fixed ? (n + 1) + '회' : '랜덤'), (c ? c.en : 'Everything') + (fixed ? ' ' + (n + 1) : ' random'));
-      start(get(), { title: MS.L((g <= 3 ? '중' + g : '고' + (g - 3)) + ' 실전 시험 · ' + name.ko, 'Grade ' + (g + 6) + ' Exam · ' + name.en), back: '#/mock', again: get, minutes: 30, grade: g, name, exam: fixed ? examKey(g, c, n) : undefined });
+      const g = gradeTab, on = isOn(), c = list[+b.dataset.c], ids = c ? c.units.map(x => x.u.id) : null;
+      const fixed = b.dataset.n !== undefined, n = +b.dataset.n, get = () => (fixed ? (on ? MS.examOfUnits(c.code, ids, n) : MS.examOf(g, c ? c.name.ko : null, n)) : mockSet(ids ? ids.map(unit) : MS.units.filter(u => u.grade === g)));
+      const name = MS.L((c ? c.name.ko : '전 범위') + ' ' + (fixed ? (n + 1) + '회' : '랜덤'), (c ? c.name.en : 'Everything') + (fixed ? ' ' + (n + 1) : ' random'));
+      start(get(), { title: on ? MS.L('실전 시험 · ' + name.ko, 'Exam · ' + name.en) : MS.L((g <= 3 ? '중' + g : '고' + (g - 3)) + ' 실전 시험 · ' + name.ko, 'Grade ' + (g + 6) + ' Exam · ' + name.en), back: '#/mock', again: get, minutes: 30, grade: on ? null : g, name, exam: fixed ? examKey(g, c, n) : undefined });
     });
   }
 
@@ -339,8 +369,8 @@
     app.innerHTML = '<section class="card center"><div class="avatars">' + A.AVATARS.map(([, k, e], i) => '<button data-ava="' + i + '" title="' + T(k, e) + '" aria-label="' + T(k, e) + '" class="' + (ava(db.cur) === i ? 'on' : '') + '">' + A.avatar(i) + '</button>').join('') + '</div><p><input id="name" maxlength="30" value="' + esc(db.users[db.cur].name) + '"> <button id="rename">' + T('저장', 'Save') + '</button></p></section>' +
       '<section class="card"><h4>📊 ' + T('최근 7일', 'Last 7 days') + '</h4><div class="week">' + week.map(w => '<div><b>' + w.n + '</b><i style="height:' + Math.round(90 * w.n / max) + 'px"></i><small>' + w.l + '</small></div>').join('') + '</div></section>' +
       '<section class="card"><h4>🏅 ' + T('배지', 'Badges') + '</h4><div class="badges">' + badges().map(([i, n, ok]) => '<div class="' + (ok ? 'on' : '') + '"><span>' + i + '</span>' + n + '</div>').join('') + '</div></section>' +
-      '<section class="card"><h4>🗺️ ' + T('단원별 기록', 'By unit') + '</h4>' + gradeTabs() + MS.units.filter(u => u.grade === gradeTab).map(u => '<div class="row">' + A.icon(u.id, 'icon small') + '<div class="grow">' + esc(P(u.title)) + [0, 1, 2].map(l => { const s = d.stats[u.id + ':' + l], v = s ? Math.round(100 * s.right / s.total) : 0; return '<div class="meter"><small>' + T(...LEVELS[l]) + '</small><span class="bar l' + l + '"><i style="width:' + v + '%"></i></span><small>' + (s ? v + '%' : '—') + '</small></div>'; }).join('') + '</div></div>').join('') + '</section>' +
-      '<section class="card"><h4>📝 ' + T('실전 시험 기록', 'Exam history') + '</h4>' + (d.tests.length ? '<ul>' + d.tests.slice(0, 20).map(t => '<li>' + t.date + ' · ' + gname(t.grade) + (t.name ? ' ' + esc(P(t.name)) : '') + ' · ' + t.right + '/' + t.total + '</li>').join('') + '</ul>' : '<p>' + T('기록이 없습니다.', 'No exams yet.') + '</p>') + '</section><p><button id="reset">' + T('이 학생의 기록 지우기', 'Reset this student’s data') + '</button></p>';
+      '<section class="card"><h4>🗺️ ' + T('단원별 기록', 'By unit') + '</h4>' + gradeTabs() + tabUnits(gradeTab).map(u => '<div class="row">' + A.icon(u.id, 'icon small') + '<div class="grow">' + esc(P(u.title)) + [0, 1, 2].map(l => { const s = d.stats[u.id + ':' + l], v = s ? Math.round(100 * s.right / s.total) : 0; return '<div class="meter"><small>' + T(...LEVELS[l]) + '</small><span class="bar l' + l + '"><i style="width:' + v + '%"></i></span><small>' + (s ? v + '%' : '—') + '</small></div>'; }).join('') + '</div></div>').join('') + '</section>' +
+      '<section class="card"><h4>📝 ' + T('실전 시험 기록', 'Exam history') + '</h4>' + (d.tests.length ? '<ul>' + d.tests.slice(0, 20).map(t => '<li>' + t.date + ' · ' + (t.grade ? gname(t.grade) : '🍁') + (t.name ? ' ' + esc(P(t.name)) : '') + ' · ' + t.right + '/' + t.total + '</li>').join('') + '</ul>' : '<p>' + T('기록이 없습니다.', 'No exams yet.') + '</p>') + '</section><p><button id="reset">' + T('이 학생의 기록 지우기', 'Reset this student’s data') + '</button></p>';
     onGrade(progress);
     app.querySelectorAll('[data-ava]').forEach(b => b.onclick = () => { db.users[db.cur].avatar = +b.dataset.ava; save(); route(); });
     document.getElementById('rename').onclick = () => { const v = document.getElementById('name').value.trim(); if (v) { db.users[db.cur].name = v; save(); route(); } };

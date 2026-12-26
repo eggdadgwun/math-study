@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.7.0 - 2026-12-25
+- 개념을 풍성하게: 48개 단원에 핵심 정리, 예제 풀이, 자주 하는 실수, OX 문제 추가 / full concept notes with worked examples, common mistakes and true-or-false
+- 한국 교과 순서와 오타와 OCDSB(온타리오) Grade 7~12 순서를 바꾸는 버튼, 온타리오 과목별 실전 시험 / Korean or Ontario course order, with exams per Ontario course
+- 온타리오 과목 표시를 공식 교육과정에 맞게 수정 / corrected Ontario course labels
+
 ## v1.6.0 - 2026-12-25
 - 아이콘만 나오던 계산·함수·확률·이차곡선 문제에 그림 추가 / pictures for number, function, probability and conic questions
 

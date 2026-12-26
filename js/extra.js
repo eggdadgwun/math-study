@@ -110,10 +110,12 @@
   const exams = {};
   MS.EXAMS = 6; // 늘려도 앞 회차의 문제는 바뀌지 않음
   MS.EXAM_PLAN = [0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2];
-  MS.examOf = (grade, course, n) => {
-    const key = grade + '|' + (course || '');
+  MS.examOf = (grade, course, n) => fixedExam(grade + '|' + (course || ''), () => MS.units.filter(u => u.grade === grade && (!course || (u.course ? u.course.ko : u.term + '학기') === course)), n);
+  /* 온타리오 과목처럼 단원을 직접 고른 시험 */
+  MS.examOfUnits = (code, ids, n) => fixedExam('ON|' + code, () => MS.units.filter(u => ids.includes(u.id)), n);
+  const fixedExam = (key, units, n) => {
     if (!exams[key]) {
-      const pool = MS.units.filter(u => u.grade === grade && (!course || (u.course ? u.course.ko : u.term + '학기') === course)), seen = new Set();
+      const pool = units(), seen = new Set();
       MS.setSeed([...key].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 2147483000, 11) + 1);
       exams[key] = Array.from({ length: MS.EXAMS }, () => {
         const us = MS.shuffle(pool), kinds = new Set();
