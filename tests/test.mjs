@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 const ctx = vm.createContext({});
-for (const f of ['js/core.js', 'js/units-g2.js', 'js/units-g3.js', 'js/art.js', 'js/figures.js', 'js/book.js', 'js/easy.js', 'js/high.js', 'js/units-g1.js', 'js/units-h1.js', 'js/units-h2.js', 'js/units-h3.js', 'js/keylib.js', 'js/units-ap.js', 'js/extra.js', 'js/geo.js', 'js/pics.js', 'js/comic.js', 'js/canada.js', 'js/apib.js', 'js/english.js', 'js/notes-1.js', 'js/notes-2.js', 'js/notes-3.js', 'js/notes-ap.js', 'js/concepts.js', 'js/key-1.js', 'js/key-2.js', 'js/key-3.js', 'js/exlib.js', 'js/ex-1.js', 'js/ex-2.js', 'js/ex-3.js', 'js/art-ap.js', 'js/why-1.js', 'js/why-2.js', 'js/why-art.js', 'js/notes.js']) vm.runInContext(readFileSync(new URL('../' + f, import.meta.url), 'utf8'), ctx);
+for (const f of ['js/core.js', 'js/units-g2.js', 'js/units-g3.js', 'js/art.js', 'js/figures.js', 'js/book.js', 'js/easy.js', 'js/high.js', 'js/units-g1.js', 'js/units-h1.js', 'js/units-h2.js', 'js/units-h3.js', 'js/keylib.js', 'js/units-ap.js', 'js/units-pc.js', 'js/extra.js', 'js/geo.js', 'js/pics.js', 'js/comic.js', 'js/canada.js', 'js/apib.js', 'js/english.js', 'js/notes-1.js', 'js/notes-2.js', 'js/notes-3.js', 'js/notes-ap.js', 'js/notes-pc.js', 'js/concepts.js', 'js/key-1.js', 'js/key-2.js', 'js/key-3.js', 'js/exlib.js', 'js/ex-1.js', 'js/ex-2.js', 'js/ex-3.js', 'js/art-ap.js', 'js/art-pc.js', 'js/why-1.js', 'js/why-2.js', 'js/why-art.js', 'js/notes.js']) vm.runInContext(readFileSync(new URL('../' + f, import.meta.url), 'utf8'), ctx);
 let n = 0, bad = [];
 for (const u of ctx.MS.units) u.levels.forEach((gen, lv) => {
   for (let i = 0; i < 2000; i++) {

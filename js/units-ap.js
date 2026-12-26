@@ -16,6 +16,8 @@
   const TRI = [[3, 4, 5], [4, 3, 5], [5, 12, 13], [12, 5, 13], [6, 8, 10], [8, 6, 10], [8, 15, 17], [15, 8, 17], [7, 24, 25], [24, 7, 25], [9, 12, 15], [12, 9, 15], [20, 21, 29], [21, 20, 29]];
   const solid = (f, h) => { const m = Math.max(f(0), f(1)), y = u => 74 - 58 * f(u) / m, X0 = u => 70 + 210 * u, up = seq(31, i => (i ? 'L' : 'M') + X0(i / 30).toFixed(1) + ' ' + y(i / 30).toFixed(1)), dn = seq(31, i => 'L' + X0(1 - i / 30).toFixed(1) + ' ' + (148 - y(1 - i / 30)).toFixed(1)); return st(up + dn + 'Z', B, sk, 3) + a(40, 74, 326, 74, '#7a86a3', 2) + el(280, 74, 13, 58 * f(1) / m, ye, O) + t(334, 79, 'x', 14, GY) + t(280, 160, h, 15, O); };
 
+  MS.apLib = { fig, sg, par, near, Q, pi, lines, curve, TRI }; // units-pc.js 도 함께 씀
+
   add({ id: 'ap1', grade: 8, course: AB, title: L('음함수와 역함수의 미분', 'Implicit & Inverse Derivatives'), sign: ['#ffd3e0', "y y'", 'implicit'],
     concept: [
       card('음함수의 미분', 'Implicit differentiation', 'y가 혼자 있지 않아도 괜찮아요. y를 미분할 때마다 y′ 스티커를 하나씩 붙여요!', 'y does not have to be alone. Every time you differentiate a y, stick on a y′!', '양변을 x로 미분합니다. (y^n)′ = n y^(n−1) y′. 그다음 y′에 대해 풉니다.', 'Differentiate both sides in x: (y^n)′ = n y^(n−1) y′. Then solve for y′.',

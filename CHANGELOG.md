@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.13.0 - 2026-12-26
+- AP Precalculus 새 단원 5개 (OCDSB 순서의 AP 탭): 변화율과 다항·유리함수, 함수 모형과 세미로그 그래프, 역삼각함수와 삼각방정식, 극좌표와 극함수, 매개변수함수. 문제·개념·핵심 정리·유도와 기원·만화·실전 시험까지 / five new AP Precalculus units: rates of change with polynomials and rationals, function models and semi-log plots, inverse trig and trig equations, polar functions, parametric functions
+- 역삼각함수 단원은 IB AA HL, 함수 모형 단원은 IB AI HL 탭에도 추가 / inverse trig also in IB AA HL, function models also in IB AI HL
+
 ## v1.12.0 - 2026-12-26
 - 유도 과정과 기원: 56개 단원의 공식 223개를 그림, 한 단계씩 바꿔 가는 식과 까닭, 처음 알아낸 이야기로 설명. 개념 탭의 *유도·기원* / where 223 formulas come from: pictures, one reason per step, and their history
 - 개념 그림을 "시험에 쓰는 정리" 글과 하나씩 맞춰 새로 그림: 글에 나오는 a, L, f(a), r, n 같은 문자가 그림에도 보임. 빠지면 알려 주는 테스트 추가 / concept pictures redrawn so every letter in the rule appears in the picture, with a test that checks it
