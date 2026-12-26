@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.12.0 - 2026-12-26
+- 유도 과정과 기원: 56개 단원의 공식 223개를 그림, 한 단계씩 바꿔 가는 식과 까닭, 처음 알아낸 이야기로 설명. 개념 탭의 *유도·기원* / where 223 formulas come from: pictures, one reason per step, and their history
+- 개념 그림을 "시험에 쓰는 정리" 글과 하나씩 맞춰 새로 그림: 글에 나오는 a, L, f(a), r, n 같은 문자가 그림에도 보임. 빠지면 알려 주는 테스트 추가 / concept pictures redrawn so every letter in the rule appears in the picture, with a test that checks it
+- AP Calculus 새 단원 8개 (OCDSB 순서의 AP·IB 탭): 음함수·역함수의 미분, 관련 변화율과 로피탈 정리, 미분방정식, 평균값과 부피, 부분분수와 이상적분, 매개변수와 극좌표, 수렴 판정, 테일러 급수 / eight new AP Calculus units in the AP and IB tabs
+
 ## v1.11.0 - 2026-12-26
 - OCDSB 순서에 AP(Precalculus, Calculus AB·BC, Statistics)와 IB(AA·AI, SL·HL) 탭 추가. 과목별 실전 시험 6회, 아직 없는 내용도 표시 / AP and IB tabs with exams per course and a note on topics not covered yet
 

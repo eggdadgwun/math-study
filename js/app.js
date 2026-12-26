@@ -30,7 +30,7 @@
   const pic = svg => (db.lang === 'en' ? MS.enArt(svg) : svg);
   const fmt = v => {
     let s = esc(plain(v));
-    s = s.replace(/√\(([^()]*)\)/g, '√<span class="ov">$1</span>');
+    s = s.replace(/√\(((?:[^()]|\([^()]*\))*)\)/g, '√<span class="ov">$1</span>');
     s = s.replace(/\^\(([^()]*)\)/g, '<sup>$1</sup>').replace(/\^(-?\d+|[a-z])/g, '<sup>$1</sup>').replace(/log_(\d+|[a-z])/g, 'log<sub>$1</sub>');
     s = s.replace(/⟦([^⟧]*)⟧/g, (_, m) => '<span class="mat">' + m.split(';').map(r => '<span>' + r.split(',').map(x => '<i>' + x + '</i>').join('') + '</span>').join('') + '</span>');
     s = s.replace(/\{([^{}|]+)\|([^{}|]+)\}/g, '<span class="fr"><span>$1</span><span>$2</span></span>');
@@ -40,7 +40,7 @@
   /* ---------- 문제 / questions ---------- */
   const unit = id => MS.units.find(u => u.id === id);
   const GRADES = [1, 2, 3, 4, 5, 6];
-  const gname = g => (g <= 3 ? T('중' + g, 'Grade ' + (g + 6)) : T('고' + (g - 3), 'Grade ' + (g + 6)));
+  const gname = g => (g > 7 ? 'AP' : g <= 3 ? T('중' + g, 'Grade ' + (g + 6)) : T('고' + (g - 3), 'Grade ' + (g + 6)));
   /* 단원 순서: 한국 교과 순서 또는 온타리오(OCDSB) 과목 순서. 학생마다 따로 기억 */
   const isOn = () => db.users[db.cur].order === 'on';
   const tabName = g => (!isOn() ? gname(g) : g === 7 ? T('한국 과정만', 'Korea only') : g === 8 ? 'AP' : g === 9 ? 'IB' : 'Grade ' + (g + 6));
@@ -52,7 +52,7 @@
     const u = unit(it.unit), i = Math.min(it.level, u.concept.length - 1), c = u.concept[i], comic = MS.comic[it.unit] || [];
     return '<details class="detail"><summary>🔎 ' + T('자세한 설명 보기', 'Explain it in detail') + '</summary>' +
       (picked === null || picked === undefined ? '' : '<p class="vs"><span class="x">❌ ' + T('내가 고른 답', 'You picked') + ': ' + fmt(it.choices[picked]) + '</span><span class="o">⭕ ' + T('정답', 'Answer') + ': ' + fmt(it.choices[it.answer]) + '</span></p>') +
-      '<ol class="steps"><li><b>💡 ' + T('먼저 그림으로 이해하기', 'Picture the idea') + ' · ' + fmt(c.h) + '</b>' + pic(MS.conceptArt[it.unit][i]) + '<p>' + fmt(MS.L(...MS.easy[it.unit][i])) + '</p></li>' +
+      '<ol class="steps"><li><b>💡 ' + T('먼저 그림으로 이해하기', 'Picture the idea') + ' · ' + fmt(c.h) + '</b>' + MS.conceptFig(it.unit, i, db.lang) + '<p>' + fmt(MS.L(...MS.easy[it.unit][i])) + '</p></li>' +
       '<li><b>📌 ' + T('꼭 쓰는 규칙', 'The rule to use') + '</b><p>' + fmt(c.p) + '</p>' + (c.ex ? '<div class="ex">' + fmt(c.ex) + '</div>' : '') + '</li>' +
       '<li><b>✏️ ' + T('이 문제에 적용하면', 'Apply it here') + '</b><p>' + fmt(it.explain) + '</p><p>' + T('따라서 정답은', 'So the answer is') + ' <mark>' + fmt(it.choices[it.answer]) + '</mark></p></li>' +
       (comic.length ? '<li><b>🎬 ' + T('비슷한 예를 한 칸씩', 'A similar example, step by step') + '</b><div class="comic">' + comic.map((p, n) => '<figure><b>' + (n + 1) + '</b><span>' + p[0] + '</span><div>' + fmt(p[1]) + '</div><figcaption>' + esc(T(p[2], p[3])) + '</figcaption></figure>').join('') + '</div></li>' : '') +
@@ -159,6 +159,9 @@
   const noteEx = (n, id) => '<section class="card concept"><h4>✏️ ' + T('예제 풀이', 'Worked examples') + '</h4><p class="muted">' + T('그림의 ? 를 먼저 채워 보고, 풀이를 눌러 비교해요.', 'Fill in each ? first, then open the solution and compare.') + '</p>' + n.examples.map((e, i) => '<div class="topic"><h5><span class="num">' + T('예제 ', 'Ex. ') + (i + 1) + '</span></h5><p class="ask">' + fmt(e.q) + '</p><div class="blank">' + MS.exFig(id, i, db.lang, false) + '</div><details class="sol"><summary>👀 ' + T('풀이 보기', 'Show solution') + '</summary>' + MS.exFig(id, i, db.lang, true) + words('<ol>' + e.steps.map(s => '<li>' + fmt(s) + '</li>').join('') + '</ol>') + '</details></div>').join('') + '</section>';
   const noteCheck = (n, id) => '<section class="card concept"><h4>⚠️ ' + T('자주 하는 실수', 'Common mistakes') + '</h4><div class="topics">' + n.traps.map((t, i) => '<div class="topic">' + MS.trapFig(id, i, db.lang) + words('<p>' + fmt(t) + '</p>') + '</div>').join('') + '</div></section><section class="card concept"><h4>⭕❌ ' + T('맞을까, 틀릴까?', 'True or false?') + '</h4>' + MS.shuffle(n.ox.map((q, i) => [q, i])).map(([q, i]) => '<div class="ox" data-ok="' + (q.ok ? 1 : 0) + '"><p>' + fmt(q.t) + '</p><button data-ox="1" aria-label="' + T('맞아요', 'True') + '">⭕</button><button data-ox="0" aria-label="' + T('틀려요', 'False') + '">❌</button><div class="why" hidden><p>' + (q.ok ? '⭕ ' + T('맞는 말이에요.', 'True.') : '❌ ' + T('틀린 말이에요.', 'False.') + ' ' + fmt(q.why)) + '</p>' + MS.oxFig(id, i, db.lang) + '</div></div>').join('') + '</section>';
 
+  /* 유도와 기원: 공식마다 그림, 한 단계씩 바꿔 가는 식과 까닭, 처음 알아낸 이야기 */
+  const noteWhy = id => ('<section class="card concept"><h4>🧩 ' + T('유도 과정과 기원', 'Where the formulas come from') + '</h4><p class="muted">' + T('외우기 전에, 왜 그런지 한 단계씩 따라가 봐요.', 'Before memorizing, follow each step and see why it is true.') + '</p><div class="topics whys">' + MS.why[id].map((w, i) => '<div class="topic"><h5><span class="num">' + (i + 1) + '</span>' + fmt(w.h) + '</h5>' + MS.whyFig(id, i, db.lang) + '<ol class="steps-why">' + w.steps.map(s => '<li>' + (s.t ? '<small>' + fmt(s.t) + '</small>' : '') + '<div>' + fmt(s.f) + '</div></li>').join('') + '</ol><div class="from"><b>🏛️ ' + T('어디서 왔을까?', 'Where did it come from?') + '</b><p>' + fmt(w.from) + '</p></div></div>').join('') + '</div></section>').replace(/∣/g, '|');
+
   /* 문제집 흐름: 개념 → 유형 → 서술형 → 단원 마무리 */
   let unitTab = 'concept', lastUnit = '', slide = 0, bankLv = null;
   function unitView(id) {
@@ -168,16 +171,16 @@
     const tabs = [['concept', '📖', T('개념', 'Concepts')], ['types', '🎯', T('유형', 'Types')], ['essay', '✍️', T('서술형', 'Written')], ['final', '🏁', T('마무리', 'Unit test')]];
     let body = '';
     if (unitTab === 'concept') {
-      /* 순서: 그림 개념들 → 핵심 정리 → 예제 → 그림으로 따라 풀기 → 실수·OX */
-      const n = u.concept.length, total = n + 4, comic = slide === n + 2, c = u.concept[slide], last = slide === total - 1, note = MS.notes[id];
-      const parts = [[0, '🖼️', T('그림 개념', 'Pictures')], [n, '📚', T('핵심 정리', 'Key ideas')], [n + 1, '✏️', T('예제', 'Examples')], [n + 3, '⚠️', T('실수·OX', 'Mistakes')]];
+      /* 순서: 그림 개념들 → 핵심 정리 → 유도·기원 → 예제 → 그림으로 따라 풀기 → 실수·OX */
+      const n = u.concept.length, total = n + 5, comic = slide === n + 3, c = u.concept[slide], last = slide === total - 1, note = MS.notes[id];
+      const parts = [[0, '🖼️', T('그림 개념', 'Pictures')], [n, '📚', T('핵심 정리', 'Key ideas')], [n + 1, '🧩', T('유도·기원', 'Why?')], [n + 2, '✏️', T('예제', 'Examples')], [n + 4, '⚠️', T('실수·OX', 'Mistakes')]];
       const at = parts.filter(p => p[0] <= slide).length - 1;
       body = '<div class="tabs parts">' + parts.map(([s, i, t], k) => '<button data-slide="' + s + '" class="' + (k === at ? 'on' : '') + '">' + i + ' ' + t + '</button>').join('') + '</div><div class="dots">' + Array.from({ length: total }, (_, i) => '<i class="' + (i <= slide ? 'sel' : '') + '"></i>').join('') + '</div>' +
         (comic ? '<section class="card concept"><h4>🎬 ' + T('그림으로 따라 풀기', 'Follow the pictures') + '</h4><div class="comic">' + MS.comic[id].map((p, i) => '<figure style="animation-delay:' + i * 0.5 + 's"><b>' + (i + 1) + '</b><span>' + p[0] + '</span><div>' + fmt(p[1]) + '</div><figcaption>' + esc(T(p[2], p[3])) + '</figcaption></figure>').join('') + '</div></section>' :
-        slide === n ? noteCore(note, id) : slide === n + 1 ? noteEx(note, id) : slide === n + 3 ? noteCheck(note, id) :
-        '<section class="card concept"><h4><span class="num">' + (slide + 1) + '</span>' + fmt(c.h) + '</h4>' + pic(MS.conceptArt[id][slide]) +
+        slide === n ? noteCore(note, id) : slide === n + 1 ? noteWhy(id) : slide === n + 2 ? noteEx(note, id) : slide === n + 4 ? noteCheck(note, id) :
+        '<section class="card concept"><h4><span class="num">' + (slide + 1) + '</span>' + fmt(c.h) + '</h4>' + MS.conceptFig(id, slide, db.lang) +
         '<div class="say">' + A.owl('happy') + '<div class="bubble">' + fmt(MS.L(...MS.easy[id][slide])) + '</div></div>' +
-        '<div class="rule"><b>📌 ' + T('시험에 쓰는 정리', 'What to write on a test') + '</b><p>' + fmt(c.p) + '</p>' + (c.ex ? '<div class="ex">' + fmt(c.ex) + '</div>' : '') + '</div></section>') +
+        '<div class="rule"><b>📌 ' + T('시험에 쓰는 정리', 'What to write on a test') + '</b><p>' + fmt(c.p) + '</p>' + (c.ex ? '<div class="ex">' + fmt(c.ex) + '</div>' : '') + '</div><button data-slide="' + (n + 1) + '">🧩 ' + T('왜 그럴까? 유도 과정 보기', 'Why? See where it comes from') + '</button></section>') +
         '<div class="actions">' + (slide ? '<button id="cprev">← ' + T('이전', 'Back') + '</button>' : '') + (last ? '<button class="primary grow" id="check">✅ ' + T('알겠어요! 확인 문제 3개', 'Got it! 3 quick questions') + '</button>' : '<button class="primary grow" id="cnext">' + T('다음', 'Next') + ' →</button>') + '</div>';
     }
     if (unitTab === 'types' && bankLv !== null) {

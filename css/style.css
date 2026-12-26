@@ -105,3 +105,7 @@ details.good{background:var(--good)}details.bad{background:var(--bad)}summary{cu
 .topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}.topics .topic{border:0;background:#f8faff;border-radius:18px;padding:10px 12px;min-width:0}.topic .key{margin:6px auto;border-style:solid;background:#fff}.topic details{margin-top:4px}.topic summary{cursor:pointer;color:#4a5578;font-weight:700;padding:6px 2px}
 /* 예제·실수·OX 그림. 풀이를 열면 빈칸 그림은 숨김 */
 .sol>.key{margin:10px auto}.blank:has(+.sol[open]){display:none}.ox .key{margin:8px auto;border-style:solid;background:#fff}.ox .why p{font-weight:700}
+/* 유도 과정: 까닭 → 식 → 다음 식 */
+.steps-why{list-style:none;margin:10px 0;padding:0}.steps-why li{position:relative;padding:0 0 22px;text-align:center}.steps-why li:not(:last-child)::after{content:'↓';position:absolute;left:0;right:0;bottom:0;line-height:20px;color:#8d99b8;font-weight:700}
+.steps-why small{display:block;color:#b34700;font-size:.92em;line-height:1.5;margin-bottom:4px}.steps-why div{background:#fff;border:2px solid #d5def2;border-radius:14px;padding:8px 10px;font-weight:700;font-size:1.08em;line-height:1.9;overflow-x:auto}.steps-why li:last-child{padding-bottom:4px}.steps-why li:last-child div{background:#c9f2e1;border-color:#13845a}
+.from{background:#fff6dc;border-radius:14px;padding:8px 14px}.from p{margin:4px 0;line-height:1.7}

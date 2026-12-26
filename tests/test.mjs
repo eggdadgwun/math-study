@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 const ctx = vm.createContext({});
-for (const f of ['js/core.js', 'js/units-g2.js', 'js/units-g3.js', 'js/art.js', 'js/figures.js', 'js/book.js', 'js/easy.js', 'js/high.js', 'js/units-g1.js', 'js/units-h1.js', 'js/units-h2.js', 'js/units-h3.js', 'js/extra.js', 'js/geo.js', 'js/pics.js', 'js/comic.js', 'js/canada.js', 'js/apib.js', 'js/english.js', 'js/notes-1.js', 'js/notes-2.js', 'js/notes-3.js', 'js/keylib.js', 'js/key-1.js', 'js/key-2.js', 'js/key-3.js', 'js/exlib.js', 'js/ex-1.js', 'js/ex-2.js', 'js/ex-3.js', 'js/notes.js']) vm.runInContext(readFileSync(new URL('../' + f, import.meta.url), 'utf8'), ctx);
+for (const f of ['js/core.js', 'js/units-g2.js', 'js/units-g3.js', 'js/art.js', 'js/figures.js', 'js/book.js', 'js/easy.js', 'js/high.js', 'js/units-g1.js', 'js/units-h1.js', 'js/units-h2.js', 'js/units-h3.js', 'js/keylib.js', 'js/units-ap.js', 'js/extra.js', 'js/geo.js', 'js/pics.js', 'js/comic.js', 'js/canada.js', 'js/apib.js', 'js/english.js', 'js/notes-1.js', 'js/notes-2.js', 'js/notes-3.js', 'js/notes-ap.js', 'js/concepts.js', 'js/key-1.js', 'js/key-2.js', 'js/key-3.js', 'js/exlib.js', 'js/ex-1.js', 'js/ex-2.js', 'js/ex-3.js', 'js/art-ap.js', 'js/why-1.js', 'js/why-2.js', 'js/why-art.js', 'js/notes.js']) vm.runInContext(readFileSync(new URL('../' + f, import.meta.url), 'utf8'), ctx);
 let n = 0, bad = [];
 for (const u of ctx.MS.units) u.levels.forEach((gen, lv) => {
   for (let i = 0; i < 2000; i++) {
@@ -100,7 +100,7 @@ for (const u of M.units) {
   n.ox.forEach(q => { text(q.t, u.id); if (!q.ok) text(q.why, u.id + ' why'); });
 }
 // 온타리오 순서: 모든 단원이 어딘가에 있고, 과목마다 시험 6회를 만들 수 있는지
-for (const u of M.units) if (!M.ontario.some(c => c.g < 8 && c.units.some(x => x[0] === u.id))) notes.push(u.id + ' not in Ontario order');
+for (const u of M.units) if (!M.ontario.some(c => (u.grade < 8 ? c.g < 8 : c.g > 7) && c.units.some(x => x[0] === u.id))) notes.push(u.id + ' not in Ontario order');
 for (const c of M.ontario) {
   const ids = c.units.map(x => x[0]), all = [0, 1, 2, 3, 4, 5].flatMap(n => M.examOfUnits(c.code, ids, n));
   if (new Set(ids).size !== ids.length || ids.some(id => !M.units.find(u => u.id === id)) || c.units.some(x => !x[1] || !x[2]) || /[가-힣]/.test(c.name.en + (c.miss ? c.miss.en : '') + c.units.map(x => x[2]).join('')) || (c.g > 7 && !c.miss)) notes.push(c.code + ' unit list');
@@ -145,6 +145,33 @@ for (const u of M.units) M.notes[u.id].topics.forEach((topic, i) => ['ko', 'en']
 for (const u of M.units) if (M.keyArt[u.id].length !== M.notes[u.id].topics.length) keyBad.push(u.id + ' key count');
 console.log(`key pictures: ${keys}, ${keyBad.length} failures`);
 if (keyBad.length) { console.log(keyBad.slice(0, 40).join('\n')); process.exit(1); }
+
+// 개념 그림: 두 언어 모두 그려지고, 정리 글에 나온 문자(a, L, r …)가 그림에도 보이는지
+const conBad = []; let cons = 0;
+const letters = s => new Set((s.replace(/lim|log|sin|cos|tan|ln/g, ' ').normalize('NFKD').match(/(?<![A-Za-z])[a-zA-Zαβθσ](?![A-Za-z])/g) || []));
+for (const u of M.units) u.concept.forEach((c, i) => ['ko', 'en'].forEach(lang => {
+  cons++; const id = `${u.id} concept ${i + 1} ${lang}`, drawn = M.conceptNew[u.id + '.' + i], s = M.conceptFig(u.id, i, lang), H = +(/viewBox="0 0 360 (\d+)/.exec(s) || [])[1], B = drawn ? M.keyBoxes : [];
+  if (!s || /NaN|undefined/.test(s)) conBad.push(id + ' broken'); if (lang === 'en' && /[가-힣]/.test(s)) conBad.push(id + ' Korean');
+  B.forEach((p, k) => { if (p.moved || p.y0 < -1 || p.y1 > H + 1) conBad.push(id + ' outside: ' + p.s); B.slice(k + 1).forEach(q => { if (Math.min(p.x1, q.x1) - Math.max(p.x0, q.x0) > 2 && Math.min(p.y1, q.y1) - Math.max(p.y0, q.y0) > 4) conBad.push(`${id} overlap: ${p.s} / ${q.s}`); }); });
+  if (lang === 'ko') { const have = letters([...s.matchAll(/>([^<>]+)</g)].map(m => m[1].replace(/./gu, '$& ')).join(' ')), miss = [...letters(c.p.ko)].filter(v => !have.has(v) && !/[xyzP]/.test(v)); if (miss.length) conBad.push(id + ' not in picture: ' + miss.join(', ')); }
+}));
+console.log(`concept pictures: ${cons}, ${conBad.length} failures`);
+if (conBad.length) { console.log(conBad.join('\n')); process.exit(1); }
+
+// 유도 과정과 기원: 단원마다 있고, 단계·까닭·기원이 두 언어로 있으며, 그림이 그려지는지
+const whyBad = []; let whys = 0; const used = new Set();
+for (const u of M.units) {
+  const W = M.why[u.id]; if (!W || W.length < 2) { whyBad.push(u.id + ' too few'); continue; }
+  const chk = (v, id) => { notes.length = 0; text(v, id); whyBad.push(...notes); };
+  W.forEach((w, i) => { whys++; const id = u.id + ' why ' + (i + 1); chk(w.h, id); chk(w.from, id); if (w.steps.length < 2) whyBad.push(id + ' steps'); w.steps.forEach(s => { chk(s.f, id); if (s.t) chk(s.t, id); }); if (w.steps.filter(s => s.t).length < 2) whyBad.push(id + ' reasons');
+    if (w.pic) for (const lang of ['ko', 'en']) { used.add(w.pic); let s; try { s = M.whyFig(u.id, i, lang); } catch (e) { whyBad.push(id + ' picture ' + e.message); continue; } if (!/viewBox/.test(s) || /NaN|undefined/.test(s)) whyBad.push(id + ' picture');
+      if (lang === 'en' && /[가-힣]/.test(s)) whyBad.push(id + ' Korean in picture');
+      if (!w.pic.includes(':')) { const H = +/viewBox="0 0 360 (\d+)/.exec(s)[1], B = M.keyBoxes; B.forEach((p, k) => { if (p.moved || p.y0 < -1 || p.y1 > H + 1) whyBad.push(`${w.pic} ${lang} outside: ${p.s}`); B.slice(k + 1).forEach(q => { if (Math.min(p.x1, q.x1) - Math.max(p.x0, q.x0) > 2 && Math.min(p.y1, q.y1) - Math.max(p.y0, q.y0) > 4) whyBad.push(`${w.pic} ${lang} overlap: ${p.s} / ${q.s}`); }); }); } }
+  });
+}
+for (const p of Object.keys(M.whyArt)) if (!used.has(p)) whyBad.push('unused picture ' + p);
+console.log(`derivations: ${whys}, ${whyBad.length} failures`);
+if (whyBad.length) { console.log([...new Set(whyBad)].join('\n')); process.exit(1); }
 
 // 예제·실수·OX 그림: 빠진 것, NaN, 영어에 남은 한글, 밖으로 나감, 글자 겹침, 풀기 전 그림에 ? 가 있는지
 let more = 0; const moreBad = [];
