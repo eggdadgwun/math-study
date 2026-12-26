@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.16.0 - 2026-12-26
+- 핵심 정리 카드의 한 페이지를 전 학년으로: 중2, 중3, 고1, 고2, 고3, AP(Calculus, Precalculus, Statistics)까지 57개 단원 312장을 새로 씀. 이제 67개 단원 361장이 모두 한 페이지 / full pages for the key ideas of every grade: 312 new pages in 57 units, so all 361 cards in 67 units are now full pages
+- 유도 과정 228개를 한 줄에 한 단계씩 다시 쓰고 기원을 이야기로 바꿈. 이제 263개 모두 새 글 / 228 more derivations rewritten one step per line with origin stories, so all 263 are done
+
 ## v1.15.0 - 2026-12-26
 - 핵심 정리를 카드 목록으로 바꾸고, 카드를 누르면 한 페이지로 펼쳐짐: 생각 열기, 원리와 그림, 표, 푸는 순서, 까닭을 붙인 예제(기본·응용·도전), 흔한 실수, 스스로 확인. 중1 10개 단원 49장을 새로 씀 (다른 학년은 지금까지의 글을 같은 틀로 보여 줌) / key ideas are now cards that open into a full page. All 49 pages of the 10 Grade 7 units are newly written; other grades show their existing text in the new layout
 - 중1 유도 과정 35개를 생략 없이 한 줄에 한 단계씩 다시 쓰고, 기원을 이야기로 바꿈 / the 35 Grade 7 derivations are rewritten with no skipped steps, and their origins are told as stories

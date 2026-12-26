@@ -1,4 +1,4 @@
-/* 유도 과정의 그림과, why-1·2.js 의 글을 화면에서 쓰는 모양으로 바꾸는 일.
+/* 유도 과정의 그림과, story-1~8.js 의 글을 화면에서 쓰는 모양으로 바꾸는 일.
    MS.why[단원] = [{h, pic, steps: [{f, t}], from}], MS.whyFig(단원, 번호, 언어) → svg 또는 '' */
 (function (G) {
   const MS = G.MS, { S, t, b, k, a, l, o, el, st, tb, nl, V, cone, sph, I, B, R, O, GR, PU, GY, sk, pk, yl, ye, mn, lv, pc, C } = MS.keyLib;

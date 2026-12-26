@@ -1,6 +1,6 @@
-/* AP Statistics 단원(st1~st6)의 핵심 정리·예제·실수·OX, 유도와 기원, 만화. 형식은 notes-1.js, why-1.js 와 같음 */
+/* AP Statistics 단원(st1~st6)의 핵심 정리·예제·실수·OX, 만화. 형식은 notes-1.js, story-1.js 와 같음 */
 (function (G) {
-  const MS = G.MS, N = MS.noteText = MS.noteText || {}, W = MS.whyText = MS.whyText || {};
+  const MS = G.MS, N = MS.noteText = MS.noteText || {};
   N.st1 = `
 # 모집단과 표본 // Population and sample
 알고 싶은 전체가 모집단, 실제로 조사한 일부가 표본입니다. // The population is everyone we care about; the sample is the part we actually ask.
@@ -201,129 +201,6 @@ o 95% 신뢰구간 밖의 값은 유의수준 0.05의 양측검정에서 기각�
 o 회귀직선은 언제나 점 (x̄, ȳ)를 지난다. // The regression line always passes through (x̄, ȳ).
 x r = −0.9 는 r = 0.5 보다 약한 관계이다. → 부호는 방향일 뿐, 0.9가 더 강합니다. // r = −0.9 is weaker than r = 0.5. → The sign is only direction; 0.9 is stronger.
 o x의 단위를 cm에서 m로 바꾸어도 r은 같다. // Changing x from cm to m does not change r.`;
-
-  /* ---------- 유도 과정과 기원 ---------- */
-  W.st1 = `
-# 비례 층화추출의 사람 수 // Sizes in a proportional stratified sample
-@ key:1
-> 뽑는 비율 = {n|N} || sampling fraction = {n|N} :: 전체 N명 가운데 n명 // n out of all N
-> A층에서 뽑는 수 = (A층의 사람 수) × {n|N} || from stratum A = (size of A) × {n|N} :: 모든 층에 같은 비율을 쓴다 // Use the same fraction in every stratum
-> 더하면 N × {n|N} = n || total N × {n|N} = n :: 층의 사람 수를 모두 더하면 N // The strata add to N
-* 1936년 미국의 한 잡지는 200만 명이 넘는 답을 모으고도 대통령 선거를 틀리게 예측했습니다. 전화번호부와 자동차 등록부로 사람을 골라 치우쳤기 때문이에요. // In 1936 an American magazine collected over two million answers and still predicted the election wrongly: names came from phone books and car lists, so the sample was one-sided.
-# 왜 무작위로 배정할까 // Why assign at random
-@ con:1
-> 차이 = 처리의 효과 + 원래 있던 차이 + 우연 || difference = effect + earlier differences + chance :: 두 집단의 결과가 다른 까닭은 세 가지 // Three reasons results differ
-> 무작위 배정 → 원래 있던 차이 ≈ 0 || random assignment → earlier differences ≈ 0 :: 나이, 건강, 습관이 고르게 섞인다 // Age, health and habits mix evenly
-> 우연은 p-값으로 잰다 || measure chance with a p-value :: 남는 것은 처리의 효과 // What remains is the effect
-* 피셔는 1920년대 영국의 농업 연구소에서 밭마다 비료를 무작위로 정하는 방법을 만들었습니다. 홍차에 우유를 먼저 넣었는지 맛으로 알 수 있다는 사람을 시험한 이야기도 유명해요. // Fisher developed random assignment in the 1920s at an English farm research station, giving fertilizers to plots at random. He is also famous for testing a person who claimed to taste whether milk went in before the tea.`;
-
-  W.st2 = `
-# p̂의 평균과 표준편차 // Mean and standard deviation of p̂
-@ con:0
-> X ~ B(n, p) → E(X) = np,  σ(X) = √(np(1 − p)) :: 찬성한 사람 수는 이항분포 // The number of yes answers is binomial
-> p̂ = {X|n} :: 비율은 n으로 나눈 것 // The proportion divides by n
-> E(p̂) = {np|n} = p :: 평균도 n으로 나눈다 // The mean divides by n
-> σ(p̂) = {√(np(1 − p))|n} = √({p(1 − p)|n}) :: 표준편차도 n으로 나누어 정리 // So does the standard deviation; simplify
-* 드무아브르는 1733년에 동전 던지기 같은 이항분포가 종 모양 곡선에 가까워짐을 밝혔습니다. 여론조사의 "오차범위"가 바로 이 식에서 나와요. // In 1733 de Moivre showed that binomial counts, like coin tosses, approach the bell curve. The margin of error in polls comes from this formula.
-# 95% 신뢰구간 // The 95% interval
-@ con:1
-> P(−1.96 ≤ {p̂ − p|SE} ≤ 1.96) = 0.95 :: 정규분포의 가운데 95% (SE는 표준오차) // The middle 95% of the normal curve (SE is the standard error)
-> −1.96 SE ≤ p̂ − p ≤ 1.96 SE :: SE를 곱한다 // Multiply by SE
-> p̂ − 1.96 SE ≤ p ≤ p̂ + 1.96 SE :: p만 가운데 남긴다 // Leave p alone in the middle
-* 네이만이 1937년에 신뢰구간이라는 생각을 발표했습니다. "구간이 p를 잡을 비율"로 뜻을 분명히 했어요. // Neyman introduced confidence intervals in 1937, making clear that the level is how often the intervals catch p.
-# 필요한 표본의 크기 // Sample size needed
-@ key:4
-> z × √({p̂(1 − p̂)|n}) ≤ E :: 오차한계가 E 이하 // The margin is at most E
-> {z^2 × p̂(1 − p̂)|n} ≤ E^2 :: 양쪽을 제곱 // Square both sides
-> n ≥ ({z|E})^2 × p̂(1 − p̂) :: n에 대해 푼다 // Solve for n
-> p̂(1 − p̂) ≤ 0.25 :: p̂ = 0.5 일 때 가장 크므로 모르면 0.5를 넣는다 // Largest at p̂ = 0.5, so use that when unsure
-* 그래서 여론조사는 보통 1000명쯤 묻습니다. 95% 신뢰도에서 오차가 약 3%포인트예요. 나라의 인구가 아주 많아도 거의 같은 수면 됩니다! // That is why polls ask about 1000 people: the 95% margin is about 3 points. Even for a huge country, nearly the same number is enough!`;
-
-  W.st3 = `
-# z 통계량 // The z statistic
-@ key:1
-> p̂의 평균 = p₀,  표준편차 = √({p₀(1 − p₀)|n}) || mean of p̂ = p₀,  sd = √({p₀(1 − p₀)|n}) :: H₀가 참이라고 놓는다 // Assume H₀ is true
-> z = (p̂ − 평균) ÷ 표준편차 || z = (p̂ − mean) ÷ sd :: 표준화 // Standardize
-> z = {p̂ − p₀|√(p₀(1 − p₀) ÷ n)} :: 표준편차 몇 개만큼 떨어졌는지 // How many standard deviations away
-* 네이만과 이건 피어슨이 1930년쯤 두 가설과 두 가지 오류를 함께 따지는 방법을 만들었습니다. 재판에서 "무죄로 보고 시작한다"는 것과 같은 생각이에요. // Neyman and Egon Pearson built the theory of two hypotheses and two errors around 1930. It works like a court: innocent until the evidence is strong.
-# 합동표본비율 // The pooled proportion
-@ key:4
-> H₀: p₁ = p₂ = p :: 두 집단의 비율이 같다고 놓는다 // Suppose both groups share one p
-> p̂ = {x₁ + x₂|n₁ + n₂} :: 그렇다면 자료를 모두 합친 것이 가장 좋은 추정 // Then all the data together estimate it best
-> V(p̂₁ − p̂₂) = {p(1 − p)|n₁} + {p(1 − p)|n₂} :: 서로 독립이면 차이의 분산은 분산의 합 // For independent samples the variances add
-> = p(1 − p)(1/n₁ + 1/n₂) :: 묶고 p에 p̂을 넣는다 // Factor, then put p̂ for p
-* 새 약과 가짜 약(위약)을 비교하는 의학 실험, 웹사이트의 두 화면을 비교하는 A/B 시험이 모두 이 검정을 씁니다. // Medical trials comparing a drug with a placebo, and website A/B tests, both use this.
-# 검정력은 왜 1 − β 일까 // Why power is 1 − β
-@ con:1
-> 실제로 H₀가 거짓일 때 || when H₀ is really false :: 할 수 있는 판단은 두 가지 // Two decisions are possible
-> P(기각하지 못함) = β || P(fail to reject) = β :: 제2종 오류 // Type II error
-> P(기각) = 1 − β || P(reject) = 1 − β :: 두 확률의 합은 1 // The two chances add to 1
-* 유의수준 0.05는 피셔가 편하다고 쓴 뒤 널리 퍼진 관습입니다. 자연의 법칙은 아니에요. // The 0.05 level is a habit that spread after Fisher called it convenient. It is not a law of nature.`;
-
-  W.st4 = `
-# 기대도수 // Expected counts
-@ con:0
-> P(행) = {행의 합|전체},  P(열) = {열의 합|전체} || P(row) = {row total|total},  P(column) = {column total|total}
-> P(행이면서 열) = P(행) × P(열) || P(row and column) = P(row) × P(column) :: H₀: 서로 독립이면 곱한다 // H₀: independent, so multiply
-> E = 전체 × P(행) × P(열) || E = total × P(row) × P(column) :: 사람 수로 바꾼다 // Turn it into a count
-> E = {(행의 합) × (열의 합)|전체} || E = {(row total) × (column total)|total} :: 전체 하나가 약분된다 // One total cancels
-* 칼 피어슨이 1900년에 카이제곱 검정을 발표했습니다. 주사위가 공평한지, 유전 법칙이 맞는지를 숫자로 따질 수 있게 되었어요. // Karl Pearson published the chi-square test in 1900. It let people check with numbers whether dice are fair or a law of heredity fits.
-# 자유도 (행 − 1)(열 − 1) // Degrees of freedom (r − 1)(c − 1)
-@ key:3
-> 한 줄에서 마지막 칸은 저절로 정해진다 || the last cell of a row is forced :: 가로 합이 정해져 있으므로 // The row total is fixed
-> 한 열에서도 마지막 칸은 저절로 정해진다 || the last cell of a column is forced :: 세로 합이 정해져 있으므로 // The column total is fixed
-> (행 − 1)(열 − 1) || (rows − 1)(columns − 1) :: 마음대로 채울 수 있는 칸의 수 // The number of cells we can fill freely
-* 피어슨은 처음에 자유도를 잘못 세었고, 1922년에 피셔가 바로잡았습니다. 큰 학자도 실수를 해요! // Pearson first counted the degrees of freedom wrongly; Fisher corrected it in 1922. Great scholars make mistakes too!
-# 왜 E로 나눌까 // Why divide by E
-@ key:2
-> 10명 예상에서 5명 차이: {25|10} = 2.5 || off by 5 when expecting 10: {25|10} = 2.5 :: 절반이나 어긋났다 // Off by half
-> 1000명 예상에서 5명 차이: {25|1000} = 0.025 || off by 5 when expecting 1000: {25|1000} = 0.025 :: 거의 맞았다 // Almost right
-> χ^2 = Σ {(O − E)^2|E} :: 예상한 크기에 견주어 어긋난 정도를 모은다 // Add the gaps relative to what was expected
-* χ는 그리스 문자 "카이"입니다. 제곱을 더해 만든 값이라 χ^2 이라고 써요. // χ is the Greek letter chi. The statistic adds squares, so it is written χ^2.`;
-
-  W.st5 = `
-# t 통계량 // The t statistic
-@ con:0
-> z = {x̄ − μ₀|σ ÷ √(n)} :: σ를 알면 정규분포 // With σ known this is normal
-> t = {x̄ − μ₀|s ÷ √(n)} :: σ를 모르니 s로 바꾼다 // σ is unknown, so replace it with s
-> s는 표본마다 달라진다 → 꼬리가 두꺼워진다 || s changes from sample to sample → fatter tails :: 그래서 t-분포를 쓴다 // So we use the t-distribution
-* 고셋은 아일랜드의 기네스 맥주 회사에서 보리를 연구하며 작은 표본을 다루는 이 방법을 찾았습니다. 회사 규칙 때문에 1908년에 "Student"라는 이름으로 발표했어요. // Gosset found this while studying barley at the Guinness brewery in Dublin, where samples were small. Company rules made him publish in 1908 under the name “Student”.
-# 두 표본의 표준오차 // Standard error for two samples
-@ key:5
-> V(x̄₁) = {σ₁^2|n₁},  V(x̄₂) = {σ₂^2|n₂} :: 표본평균의 분산 // Variance of each mean
-> V(x̄₁ − x̄₂) = V(x̄₁) + V(x̄₂) :: 서로 독립이면 빼도 분산은 더해진다 // Independent: variances add even when subtracting
-> SE = √({s₁^2|n₁} + {s₂^2|n₂}) :: σ 대신 s, 그리고 제곱근 // Use s for σ and take the root
-* 피타고라스 정리와 닮았지요? 서로 독립인 흔들림은 직각으로 만나는 두 변처럼 더해집니다. // It looks like Pythagoras: independent wobbles add like the two legs of a right triangle.
-# 왜 n − 1 일까 // Why n − 1
-@ key:1
-> (x₁ − x̄) + (x₂ − x̄) + … + (xₙ − x̄) = 0 :: 편차의 합은 언제나 0 // Deviations always add to 0
-> n − 1 개를 알면 마지막 하나가 정해진다 || knowing n − 1 of them fixes the last :: 자유로운 정보는 n − 1 개 // Only n − 1 are free
-> s^2 = {Σ(x − x̄)^2|n − 1} :: 그래서 n − 1 로 나눈다 // So divide by n − 1
-* 이렇게 나누면 분산을 평균적으로 딱 맞게 어림합니다. 독일의 베셀 이름을 따서 "베셀 보정"이라고 불러요. // Dividing this way estimates the variance correctly on average. It is called Bessel’s correction after the German astronomer.`;
-
-  W.st6 = `
-# 왜 (x̄, ȳ)를 지날까 // Why the line passes through (x̄, ȳ)
-@ key:2
-> Σ(y − a − bx)^2 을 가장 작게 || make Σ(y − a − bx)^2 smallest :: 잔차의 제곱의 합 // The sum of squared residuals
-> Σ(y − a − bx) = 0 :: a로 미분해서 0 (a의 이차식의 꼭짓점) // Derivative in a is 0 (vertex of a quadratic in a)
-> nȳ − na − bnx̄ = 0 :: Σy = nȳ, Σx = nx̄
-> a = ȳ − bx̄ :: n으로 나눈다. 곧 ȳ = a + bx̄ // Divide by n: that is, ȳ = a + bx̄
-* 르장드르가 1805년에 혜성의 길을 계산하려고 최소제곱법을 발표했습니다. 가우스는 자기가 1795년부터 썼다고 해서 다툼이 있었어요. // Legendre published least squares in 1805 to work out the paths of comets. Gauss claimed to have used it since 1795, and a quarrel followed.
-# 기울기 b = r × {s_y|s_x} // Slope b = r × {s_y|s_x}
-@ con:0
-> X = {x − x̄|s_x},  Y = {y − ȳ|s_y} :: 두 변수를 표준화한다 // Standardize both variables
-> ΣX^2 = ΣY^2 = n − 1,  ΣXY = (n − 1)r :: s와 r을 정한 방법에서 // From the definitions of s and r
-> Σ(Y − mX)^2 = (n − 1)(1 − 2mr + m^2) :: 펼쳐서 정리 // Expand and tidy
-> m = r :: m의 이차식은 m = r 에서 가장 작다 // This quadratic in m is smallest at m = r
-> {ŷ − ȳ|s_y} = r × {x − x̄|s_x} → b = r × {s_y|s_x} :: 원래 단위로 되돌린다 // Go back to the original units
-* 골턴은 1886년에 키 큰 부모의 아이는 부모보다 평균 쪽에 가깝다는 것을 보고 "평균으로의 회귀"라고 불렀습니다. 회귀라는 이름이 여기서 왔어요. r은 늘 1 이하라서 그렇습니다. // In 1886 Galton noticed that children of tall parents are closer to average than their parents and called it regression towards the mean. That is where the name comes from: r is never above 1.
-# r² 의 뜻 // The meaning of r²
-@ key:4
-> Σ(Y − rX)^2 = (n − 1)(1 − 2r^2 + r^2) :: 위의 식에 m = r // Put m = r above
-> = (n − 1)(1 − r^2) :: 직선을 쓰고도 남은 흔들림 // The variation left after using the line
-> 처음 흔들림 = n − 1 || variation at the start = n − 1 :: 직선이 없을 때 // Without the line
-> 설명된 비율 = 1 − (1 − r^2) = r^2 || share explained = 1 − (1 − r^2) = r^2
-* 칼 피어슨이 1890년대에 골턴의 생각을 이어받아 r의 식을 다듬었습니다. // Karl Pearson built on Galton’s idea and shaped the formula for r in the 1890s.`;
 
   Object.assign(MS.comic, {
     st1: [['🍲', 'N', '맛을 보고 싶어요.', 'We want to taste a pot of soup.'], ['🥄', '🎲', '잘 저어야 해요!', 'Stir it well: that is randomness!'], ['😋', 'n', '한 숟가락이면 충분!', 'One spoon is enough!'], ['🎉', 'n → N', '냄비 전체의 맛을 알았어요.', 'Now we know the whole pot.']],
