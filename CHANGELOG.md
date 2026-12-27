@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.22.0 - 2026-12-27
+- 내 기록을 모험 일지로 새로 그림: 내 동물이 걷는 길, 일주일 꽃밭, 발자국 달력, 메달, 트로피 / My page is now an adventure log with a trail for your animal, a week garden, a stamp calendar, medals and trophies
+- 위쪽 메뉴를 모던한 선 아이콘으로, 내 기록의 제목 아이콘을 직접 그린 그림으로 바꿈 / modern line icons in the top menu and hand-drawn title icons on My page
+- 학생 동물 12마리를 새로 그림 / redrew all 12 student animals
+
 ## v1.21.4 - 2026-12-27
 - 시험지와 개념 페이지의 그림을 모두 다시 확인하고, 각도와 길이의 비율을 문제의 수와 똑같이 그림 / checked every exam and concept page picture and drew angles and lengths to the true scale of the question
 - 빠진 대각선, 외각, 접선, 눈금, 꼭짓점 이름을 그림에 넣음 / added missing diagonals, exterior angles, tangents, scale marks and corner names
