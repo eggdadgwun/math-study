@@ -137,7 +137,7 @@ $ log_a b = {1|log_b a},  log_a b × log_b c = log_a c
 # 그래프
 ~ 소문은 y = 2^x 처럼 퍼지고, 외국어 실력은 y = log x 처럼 늘어요. 하나는 갈수록 무섭게, 하나는 갈수록 느리게. 그런데 둘은 거울 속 쌍둥이랍니다! // Rumours spread like y = 2^x, while language skills grow like y = log x: one ever faster, one ever slower. Yet they are twins in a mirror!
 = 쌍둥이 그래프 // Twin graphs
-@ gr; -4,6,-4,6; E2; L2; P1,0; p0,1; p1,0,1 :: 파랑 y = 2^x, 빨강 y = log_2 x, 초록 y = x // Blue y = 2^x, red y = log_2 x, green y = x
+@ gr; -4,6,-4,6; =; E2; L2; P1,0; p0,1; p1,0,1 :: 파랑 y = 2^x, 빨강 y = log_2 x, 초록 y = x // Blue y = 2^x, red y = log_2 x, green y = x
 % 성질 ; y = a^x ; y = log_a x / 꼭 지나는 점 ; (0, 1) ; (1, 0) / 점근선 ; x축 (y = 0) ; y축 (x = 0) / 정의역 ; 모든 실수 ; x > 0 / 치역 ; y > 0 ; 모든 실수 // property ; y = a^x ; y = log_a x / always through ; (0, 1) ; (1, 0) / asymptote ; x-axis, y = 0 ; y-axis, x = 0 / domain ; all reals ; x > 0 / range ; y > 0 ; all reals
 = 밑이 방향을 정한다 // The base sets the direction
 - a > 1 이면 오른쪽으로 갈수록 커져요. // With a > 1 it rises to the right.

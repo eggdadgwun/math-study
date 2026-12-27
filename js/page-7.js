@@ -118,7 +118,7 @@ $ (xy)′ = y + x y′
 # 역함수의 미분
 ~ 한국 돈을 캐나다 돈으로 바꿀 때 1000원에 1달러라면, 거꾸로는 1달러에 1000원. 방향을 바꾸면 비율이 뒤집혀요. 기울기도 똑같아요! // If 1000 won buys 1 dollar, then going back 1 dollar buys 1000 won. Reverse the direction and the rate flips. So do slopes!
 = 거울이 가로와 세로를 바꾼다 // The mirror swaps across and up
-@ gr; -1,6,-1,6; P1,0,0; R1; P1,0; p2,4,(2, 4); p4,2,(4, 2) :: y = x^2 의 (2, 4)와 y = √(x) 의 (4, 2). 기울기는 4와 {1|4} // (2, 4) on y = x^2 and (4, 2) on y = √(x): slopes 4 and {1|4}
+@ gr; -1,6,-1,6; =; P1,0,0; R1; P1,0; p2,4,(2, 4); p4,2,(4, 2) :: y = x^2 의 (2, 4)와 y = √(x) 의 (4, 2). 기울기는 4와 {1|4} // (2, 4) on y = x^2 and (4, 2) on y = √(x): slopes 4 and {1|4}
 $ f(a) = b → (f⁻¹)′(b) = {1|f′(a)}
 + 기울기 = 세로 ÷ 가로. 거울에 비추면 가로 ÷ 세로가 되니 역수예요. // Slope is up ÷ across; in the mirror it becomes across ÷ up, the reciprocal.
 = 세 걸음 // Three steps
@@ -191,7 +191,7 @@ $ (arctan u)′ = {u′|1 + u^2},  (arcsin u)′ = {u′|√(1 − u^2)}
 ~ 풍선을 불어요. 1초마다 같은 양의 바람을 넣는데 처음엔 훅 커지다가 나중엔 잘 안 커지는 것 같죠? 부피와 반지름의 빠르기가 식으로 묶여 있기 때문이에요. // Blow up a balloon at a steady rate. It swells fast at first, then hardly seems to grow. The rates of volume and radius are tied together by a formula.
 = 묶인 것은 빠르기도 묶인다 // Tied quantities, tied rates
 $ A = πr^2 → {dA|dt} = 2πr {dr|dt}
-@ ci; full; r :: 반지름이 조금 자라면 둘레를 따라 얇은 띠가 생긴다. 띠의 넓이 = 둘레 2πr × 두께 // When r grows a little, a thin ring appears: rim 2πr × thickness
+@ ci; full; r; dr :: 반지름이 조금 자라면 둘레를 따라 얇은 띠가 생긴다. 띠의 넓이 = 둘레 2πr × 두께 // When r grows a little, a thin ring appears: rim 2πr × thickness
 - 식의 양쪽을 시간 t로 미분해요. r도 A도 시간에 따라 변하니 모두 {d|dt} 가 붙어요. // Differentiate both sides in time t. Both r and A change with time, so each brings its rate.
 = 빠르기의 사전 // A dictionary of rates
 % 말 ; 기호 / 반지름이 1초에 3 cm씩 는다 ; {dr|dt} = 3 / 물이 1분에 5 L씩 샌다 ; {dV|dt} = −5 / 높이는 얼마나 빨리 변하나? ; {dh|dt} = ? / r = 4인 순간 ; 미분한 뒤 r에 4를 넣는다 // words ; symbols / the radius grows 3 cm a second ; {dr|dt} = 3 / water leaks 5 L a minute ; {dV|dt} = −5 / how fast is the height changing? ; {dh|dt} = ? / when r = 4 ; put 4 for r after differentiating
@@ -242,7 +242,7 @@ $ A = πr^2 → {dA|dt} = 2πr {dr|dt}
 > 65z′ = 60 × 60 + 25 × 25 = 4225
 > 65 km/h
 ? 높이와 반지름이 같은 원뿔 모양으로 모래가 1분에 12π m³씩 쌓입니다. h = 2 m일 때 높이의 변화율은? // Sand piles up at 12π m³ a minute in a cone whose height equals its radius. How fast is the height growing at h = 2 m?
-@ so; cone; r; h
+@ so; cone1; r; h
 > V = {1|3}πr^2 h = {1|3}πh^3 :: r = h 로 글자를 하나로 줄인다 // Use r = h to have one letter
 > {dV|dt} = πh^2 {dh|dt} → 12π = 4π {dh|dt}
 > 3 m/min
@@ -651,7 +651,7 @@ $ f(c) = {1|b − a} ∫[a, b] f(x) dx
 ~ 도자기 물레 위에서 흙이 빙글빙글 돌면 옆 선이 둥근 꽃병이 돼요. 꽃병을 얇게 썰면 한 장 한 장이 동그란 원판! // Clay spins on a wheel and a curved line becomes a vase. Slice the vase thinly and every slice is a round disc!
 = 원판을 쌓는다 // Stack the discs
 $ V = π ∫[a, b] r^2 dx
-@ so; cyl; r; dx :: 얇은 원판 하나의 부피 = πr^2 × dx // One thin disc: πr^2 × dx
+@ so; disc; r; dx :: 얇은 원판 하나의 부피 = πr^2 × dx // One thin disc: πr^2 × dx
 - 곡선을 돌릴 축을 확인해요. // See which axis you spin about.
 - 반지름 r = 축에서 곡선까지의 거리 // The radius r is the distance from axis to curve.
 - r^2 을 적분하고 π를 곱해요. // Integrate r^2 and multiply by π.

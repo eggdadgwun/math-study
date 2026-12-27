@@ -153,7 +153,7 @@ $ PMT = PV × {i|1 − (1 + i)^(−n)}
 - AB의 기울기를 구해요. // Find the slope of AB.
 - 뒤집고 부호를 바꿔 수직인 기울기를 얻어요. // Flip it and change the sign for the perpendicular slope.
 - 가운데 점을 지나는 직선을 써요. // Write the line through the midpoint.
-@ gr; -3,7,-1,5; P-2,5; G0,0,4,2; p0,0,A; p4,2,B; p2,1 :: A(0, 0)과 B(4, 2)의 경계 y = −2x + 5 // The border of A(0, 0) and B(4, 2): y = −2x + 5
+@ gr; -3,7,-1,5; =; P-2,5; G0,0,4,2; p0,0,A; p4,2,B; p2,1 :: A(0, 0)과 B(4, 2)의 경계 y = −2x + 5 // The border of A(0, 0) and B(4, 2): y = −2x + 5
 % AB의 기울기 ; 경계의 기울기 / 2 ; −{1|2} / −{3|4} ; {4|3} / 0 (가로) ; 세로선 x = 가운데 / 없음 (세로) ; 가로선 y = 가운데 // slope of AB ; slope of the border / 2 ; −{1|2} / −{3|4} ; {4|3} / 0 (horizontal) ; vertical line x = middle / none (vertical) ; horizontal line y = middle
 = 거리로도 구할 수 있다 // Using distance instead
 $ (x − a)^2 + (y − b)^2 = (x − c)^2 + (y − d)^2
@@ -170,7 +170,7 @@ $ (x − a)^2 + (y − b)^2 = (x − c)^2 + (y − d)^2
 > y − 5 = −{1|2}(x − 4)
 > y = −{1|2}x + 7
 ? 경계선이 y = x + 1 이고 A(1, 4)일 때 B는? // The border is y = x + 1 and A is (1, 4). Find B.
-@ gr; -3,9,-1,6; P1,1; p1,4,A; p3,2,B; p2,3
+@ gr; -3,9,-1,6; =; P1,1; p1,4,A; p3,2,B; p2,3
 > AB는 경계에 수직 → 기울기 −1 → y = −x + 5 || AB is perpendicular → slope −1 → y = −x + 5 :: A(1, 4)를 지난다 // Through A(1, 4)
 > x + 1 = −x + 5 → 가운데 점 (2, 3) || x + 1 = −x + 5 → midpoint (2, 3)
 > B = (2 × 2 − 1, 2 × 3 − 4) = (3, 2) :: 가운데 점은 두 좌표의 평균 // The midpoint is the average

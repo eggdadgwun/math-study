@@ -224,7 +224,7 @@ $ e = lim (n→∞) (1 + {1|n})^n = 2.71828…
 $ lim (x→0) (1 + x)^(1/x) = e
 + 모양이 중요해요: (1 + ■)^(1/■) 에서 두 ■가 똑같고 0으로 갈 때만 e! // The shape matters: in (1 + ■)^(1/■) both ■ must be the same and go to 0. Only then is it e!
 = 자연로그 ln // The natural log
-@ gr; -3,5,-3,5; E2.718; L2.718; P1,0; p0,1; p1,0 :: y = e^x 와 y = ln x 는 y = x 에 대해 서로 거울 // y = e^x and y = ln x mirror each other in y = x
+@ gr; -3,5,-3,5; =; E2.718; L2.718; P1,0; p0,1; p1,0 :: y = e^x 와 y = ln x 는 y = x 에 대해 서로 거울 // y = e^x and y = ln x mirror each other in y = x
 - ln x 는 밑이 e인 로그: e를 몇 제곱하면 x가 되나? // ln x is the log with base e: what power of e gives x?
 - ln e = 1, ln 1 = 0
 - ln e^x = x, e^(ln x) = x (서로 되돌린다) // ln e^x = x and e^(ln x) = x: they undo each other.

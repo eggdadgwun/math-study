@@ -324,7 +324,7 @@ $ 2 : 3 = 8 : x → 2x = 24 → x = 12
 ~ 피자 한 조각 같은 직각삼각형의 직각에서 빗변으로 선을 하나만 그어 보세요. 신기하게도 크기가 다른 쌍둥이 삼각형이 세 개 생겨요! // Draw a single line from the right angle of a right triangle to its hypotenuse. Like magic, three triangles of the same shape appear!
 ~ 큰 것 하나, 중간 것 하나, 작은 것 하나. 모두 닮았어요. // One large, one medium, one small, and all similar.
 = 왜 모두 닮았을까? // Why are they all similar?
-@ gr; -1,14,-1.5,7; G0,0,13,0; G0,0,4,6; G4,6,13,0; G4,0,4,6; p4,6,A; p0,0,B; p13,0,C; p4,0,H :: ∠A = 90°, AH ⊥ BC. 큰 △ABC 안에 △HBA와 △HAC // ∠A = 90°, AH ⊥ BC. Inside △ABC are △HBA and △HAC
+@ gr; -1,14,-1.5,7; G0,0,13,0; G0,0,4,6; G4,6,13,0; G4,0,4,6; =; p4,6,A; p0,0,B; p13,0,C; p4,0,H :: ∠A = 90°, AH ⊥ BC. 큰 △ABC 안에 △HBA와 △HAC // ∠A = 90°, AH ⊥ BC. Inside △ABC are △HBA and △HAC
 + △ABC와 △HBA는 ∠B를 함께 쓰고 직각이 하나씩 있어요 → AA. △ABC와 △HAC는 ∠C를 함께 쓰고 직각이 있어요 → AA. 그래서 셋이 모두 닮음! // △ABC and △HBA share ∠B and each has a right angle → AA. △ABC and △HAC share ∠C and each has a right angle → AA. So all three are similar!
 $ △ABC ∽ △HBA ∽ △HAC
 = 공식 세 가지 // Three rules

@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.21.4 - 2026-12-27
+- 시험지와 개념 페이지의 그림을 모두 다시 확인하고, 각도와 길이의 비율을 문제의 수와 똑같이 그림 / checked every exam and concept page picture and drew angles and lengths to the true scale of the question
+- 빠진 대각선, 외각, 접선, 눈금, 꼭짓점 이름을 그림에 넣음 / added missing diagonals, exterior angles, tangents, scale marks and corner names
+
 ## v1.21.3 - 2026-12-27
 - 모든 단원의 개념·핵심 정리·유도·예제·실수·OX·문제 그림을 다시 확인하고, 식과 다르게 그려졌거나 글자가 빠진 그림을 고침 / checked the concept, key-idea, derivation, example, mistake, true/false and question pictures in every unit and fixed those that did not match their formula or missed a label
 - 계산 순서를 괄호 → 거듭제곱 → ×÷ → +− 로 바로잡음 / order of operations now starts with brackets, then powers

@@ -7,7 +7,7 @@
 ~ 강아지가 길(직선)과 나무(점)에서 똑같은 거리만큼 떨어져 걷고 싶대요. 그 발자국을 이으면? 놀랍게도 포물선이 돼요! // A puppy wants to stay equally far from a road and a tree. Join its footprints and you get, surprisingly, a parabola!
 = 거리가 같은 점들 // Points at equal distances
 $ (초점까지의 거리) = (준선까지의 거리) // (distance to the focus) = (distance to the directrix)
-@ gr; -4,8,-7.5,7.5; T2; V-2; G2,0,5,6.325; G5,6.325,-2,6.325; p2,0,F; p5,6.325,P :: y^2 = 8x : 빨강(초점까지)과 초록(준선까지)은 길이가 7로 같다 // y^2 = 8x: red to the focus and green to the directrix are both 7
+@ gr; -4,8,-7.5,7.5; =; T2; V-2; G2,0,5,6.325; G5,6.325,-2,6.325; p2,0,F; p5,6.325,P :: y^2 = 8x : 빨강(초점까지)과 초록(준선까지)은 길이가 7로 같다 // y^2 = 8x: red to the focus and green to the directrix are both 7
 = 식과 초점 // Equation and focus
 $ y^2 = 4px : 초점 (p, 0), 준선 x = −p // y^2 = 4px : focus (p, 0), directrix x = −p
 $ x^2 = 4py : 초점 (0, p), 준선 y = −p // x^2 = 4py : focus (0, p), directrix y = −p
@@ -199,7 +199,7 @@ $ x → x − m,  y → y − n
 - 직선과 평면: 포함된다, 한 점에서 만난다, 평행하다 // Line and plane: inside it, meeting at one point, or parallel.
 - 두 평면: 한 직선(교선)에서 만나거나 평행하다 // Two planes: they meet in a line or are parallel.
 ? 한 평면 위에 있지 않은 4개의 점으로 정해지는 평면의 개수는? // Four points are not all in one plane. How many planes do they fix?
-@ so; pyr :: 뾰족한 입체를 떠올려 보자 // Picture a pointed solid
+@ so; tet :: 뾰족한 입체를 떠올려 보자 // Picture a pointed solid
 > 세 점마다 평면 하나 || every three points fix one plane
 > 4C3 = 4 :: 어느 세 점도 한 직선 위에 있지 않다 // No three are in a line, or all four would share a plane
 > 4
@@ -208,7 +208,7 @@ $ x → x − m,  y → y − n
 > 둘을 함께 담는 평면이 없다 || no plane holds both
 > 정하지 못한다 || no
 ? 정육면체에서 한 모서리와 꼬인 위치인 모서리는 몇 개? // In a cube, how many edges are skew to a given edge?
-@ so; box
+@ so; cube
 > 나머지 모서리 12 - 1 = 11 || other edges 12 - 1 = 11
 > 만나는 것 4 (양 끝에서 2개씩), 평행한 것 3 || crossing 4 (2 at each end), parallel 3
 > 11 - 4 - 3 = 4
@@ -420,7 +420,7 @@ $ (잘린 원의 반지름)^2 = r^2 − d^2 // (radius of the cut)^2 = r^2 − d
 - 반대 벡터: 크기는 같고 방향이 거꾸로. BA = −AB // Opposite: same size, reversed. BA = −AB
 - 영벡터 0: 크기가 0. AA = 0 // The zero vector 0 has size 0: AA = 0
 = 도형 속의 벡터 // Vectors in figures
-@ qd; par; AB; AD :: 평행사변형에서 마주 보는 변은 같은 벡터: AB = DC, AD = BC // In a parallelogram opposite sides are equal vectors: AB = DC, AD = BC
+@ qd; par; AB; BC; ; ; ; DC; A,B,C,D :: 평행사변형에서 마주 보는 변은 같은 벡터: AB = DC, AD = BC // In a parallelogram opposite sides are equal vectors: AB = DC, AD = BC
 + 글자의 순서가 방향이에요. AB = DC 는 맞지만 AB = CD 는 반대 방향이라 틀려요! // The order of the letters is the direction. AB = DC is right, AB = CD points the wrong way!
 ? 그림의 두 화살표는 같은 벡터일까요? // Are the two arrows the same vector?
 @ ve; -1,8,-1,5; 1,1,3,3,a; 4,1,6,3,b
@@ -436,7 +436,7 @@ $ (잘린 원의 반지름)^2 = r^2 − d^2 // (radius of the cut)^2 = r^2 − d
 > AC는 대각선 || AC is a diagonal
 > √(1^2 + 1^2) = √(2)
 ? 한 변이 2인 정육각형의 중심을 O라 할 때 벡터 OA와 같은 벡터는 꼭짓점을 이어 만든 변 중 몇 개? (정육각형 ABCDEF) // ABCDEF is a regular hexagon of side 2 with centre O. How many of its sides, with a direction chosen, equal the vector OA?
-@ reg; 6; O
+@ reg; 6; O; ; o; E,F,A,B,C,D
 > OA와 평행한 변은 CB와 EF || the sides parallel to OA are CB and EF
 > 길이는 모두 2 || all have length 2
 > 2개 || 2

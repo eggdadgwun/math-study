@@ -324,7 +324,7 @@ T 직선 r = (1, 1, 0) + t(1, 2, 2)와 평면 x + 2y + 2z = 21 의 교점을 구
 + 거리 = {∣1 + 2 + 0 − 21∣|3} = 6 // Distance = {∣1 + 2 + 0 − 21∣|3} = 6
 @ib4
 A 부품의 60%는 가 공장, 40%는 나 공장에서 만듭니다. 불량률은 각각 2%, 5%입니다. 부품 하나가 불량일 확률과, 불량품이 나 공장에서 만든 것일 확률을 구하세요. // Factory A makes 60% of the parts and Factory B 40%. Their defect rates are 2% and 5%. Find the probability that a part is defective, and that a defective part came from B.
-~ tr; A 0.6 / B 0.4
+~ tr; 가 0.6//A 0.6; 나 0.4//B 0.4; 0.02; 0.98; 0.05; 0.95
 + 0.6 × 0.02 + 0.4 × 0.05 = 0.032
 + {0.4 × 0.05|0.032}
 + {0.02|0.032} = 0.625

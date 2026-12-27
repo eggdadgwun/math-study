@@ -82,7 +82,7 @@ $ G = ({x₁ + x₂ + x₃|3}, {y₁ + y₂ + y₃|3})
 = 식을 쓰는 여러 길 // Ways to write it
 % 아는 것 ; 식 / 기울기 m, 한 점 (x₁, y₁) ; y − y₁ = m(x − x₁) / 두 점 ; m = {y₂ − y₁|x₂ − x₁} 를 먼저 구한다 / x절편 a, y절편 b ; {x|a} + {y|b} = 1 / 세로선 ; x = a // you know ; equation / slope m and a point (x₁, y₁) ; y − y₁ = m(x − x₁) / two points ; find m = {y₂ − y₁|x₂ − x₁} first / intercepts a and b ; {x|a} + {y|b} = 1 / vertical line ; x = a
 = 평행과 수직 // Parallel and perpendicular
-@ gr; -4,8,-2.5,6; P2,1; P-0.5,3; p0.8,2.6 :: 기울기 2와 −{1|2} : 곱이 −1 이라 직각 // Slopes 2 and −{1|2}: product −1, a right angle
+@ gr; -4,8,-2.5,6; =; P2,1; P-0.5,3; p0.8,2.6 :: 기울기 2와 −{1|2} : 곱이 −1 이라 직각 // Slopes 2 and −{1|2}: product −1, a right angle
 $ 평행: m = m′, 절편은 다르다 // parallel: m = m′, different intercepts
 $ 수직: m × m′ = −1 // perpendicular: m × m′ = −1
 - 수직인 기울기는 뒤집고 부호를 바꿔요. {2|3} → −{3|2} // For the perpendicular slope, flip and change the sign: {2|3} → −{3|2}
@@ -117,7 +117,7 @@ $ 수직: m × m′ = −1 // perpendicular: m × m′ = −1
 ~ 물에 빠진 친구를 구하러 해안선에서 헤엄쳐 나갈 때, 가장 짧은 길은 해안선에 수직인 길. 수학에서 "거리"는 언제나 가장 짧은 길이에요. // To reach a friend in the water, the shortest swim is at right angles to the shore. In maths, “distance” always means the shortest way.
 = 공식 // The formula
 $ d = {∣ax₁ + by₁ + c∣|√(a^2 + b^2)}
-@ gr; -1.5,4.5,-1,3.8; P-0.75,2.5; G0,0,1.2,1.6; p0,0; p1.2,1.6,H :: 원점에서 3x + 4y − 10 = 0 까지의 거리 OH = 2 // From the origin to 3x + 4y − 10 = 0: OH = 2
+@ gr; -1.5,4.5,-1,3.8; =; P-0.75,2.5; G0,0,1.2,1.6; p0,0; p1.2,1.6,H :: 원점에서 3x + 4y − 10 = 0 까지의 거리 OH = 2 // From the origin to 3x + 4y − 10 = 0: OH = 2
 - 직선을 ax + by + c = 0 꼴로 고쳐요. 오른쪽은 꼭 0! // Rewrite the line as ax + by + c = 0, with 0 on the right.
 - 점의 좌표를 왼쪽에 넣고 절댓값을 씌워요. // Put the point in and take the absolute value.
 - √(a^2 + b^2) 으로 나눠요. 여기에 c는 없어요. // Divide by √(a^2 + b^2). No c here.
@@ -501,7 +501,7 @@ $ f(a) = b ⇄ f^(−1)(b) = a
 - x와 y를 바꿔 써요. // Swap x and y.
 - f의 치역이 역함수의 정의역이 돼요. // The range of f becomes the domain of the inverse.
 = 거울에 비친 그래프 // Mirror-image graphs
-@ gr; -7,8,-7,7; P2,-6; P0.5,3; P1,0; p6,6,(6,6) :: 파랑 y = 2x − 6, 빨강 y = {1|2}x + 3, 초록 거울 y = x // Blue y = 2x − 6, red y = {1|2}x + 3, green mirror y = x
+@ gr; -7,8,-7,7; =; P2,-6; P0.5,3; P1,0; p6,6,(6,6) :: 파랑 y = 2x − 6, 빨강 y = {1|2}x + 3, 초록 거울 y = x // Blue y = 2x − 6, red y = {1|2}x + 3, green mirror y = x
 % 성질 ; 식 / 두 번 되돌리면 ; 역함수의 역함수는 f / 되돌리면 제자리 ; f^(−1)(f(x)) = x / 합성의 역함수 ; (g∘f)^(−1) = f^(−1)∘g^(−1) // property ; formula / undo twice ; the inverse of the inverse is f / undoing returns ; f^(−1)(f(x)) = x / inverse of a composite ; (g∘f)^(−1) = f^(−1)∘g^(−1)
 ? y = 2x − 6 의 역함수는? // Find the inverse of y = 2x − 6.
 > x = {1|2}y + 3 :: x에 대해 푼다 // Solve for x

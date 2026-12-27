@@ -79,7 +79,7 @@ $ sin 30°, sin 45°, sin 60° = {√(1)|2}, {√(2)|2}, {√(3)|2}
 ~ 놀이터 미끄럼틀을 바닥에 완전히 눕히면 높이는 0, 수직으로 세우면 밑변이 0이에요. 삼각형이 사라지는 순간의 값이 0°와 90°의 삼각비! // Lay a slide flat and its height is 0; stand it upright and its base is 0. Those vanishing moments give the ratios at 0° and 90°.
 ~ 빗변의 길이를 1로 맞추면 나눗셈도 사라져서 그림만 보고 읽을 수 있어요. // Fix the hypotenuse at 1 and even the division disappears: just read the picture.
 = 반지름이 1인 사분원 // A quarter circle of radius 1
-@ gr; -0.25,1.6,-0.15,1.2; O0,0,1,1; G0,0,0.8,0.6; G0.8,0,0.8,0.6; G0,0,0.8,0; p0.8,0.6,(cos A, sin A) :: 빗변이 1이면 높이가 곧 sin A, 밑변이 곧 cos A // With hypotenuse 1, the height is sin A and the base is cos A
+@ gr; -0.25,1.6,-0.15,1.2; =; Q1; G0,0,0.8,0.6; G0.8,0,0.8,0.6; G0,0,0.8,0; p0.8,0.6,(cos A, sin A) :: 빗변이 1이면 높이가 곧 sin A, 밑변이 곧 cos A // With hypotenuse 1, the height is sin A and the base is cos A
 + 각 A가 점점 작아져 0°가 되면 높이는 0, 밑변은 1. 점점 커져 90°가 되면 높이는 1, 밑변은 0이에요. // As A shrinks to 0° the height becomes 0 and the base 1. As it grows to 90° the height becomes 1 and the base 0.
 % 각 ; sin ; cos ; tan / 0° ; 0 ; 1 ; 0 / 90° ; 1 ; 0 ; 없다 // angle ; sin ; cos ; tan / 0° ; 0 ; 1 ; 0 / 90° ; 1 ; 0 ; none
 = tan 90°가 없는 까닭 // Why there is no tan 90°
@@ -330,7 +330,7 @@ $ ∠A + ∠C = 180°,  ∠B + ∠D = 180°
 = 성질 // The property
 $ ∠BAT = ∠ACB
 + AT는 A에서의 접선, AB는 현이에요. 그 사이의 각은 "각 안쪽에 있는 호 AB"를 원 위에서 바라본 각과 같아요. // AT is the tangent at A and AB a chord. The angle between them equals the inscribed angle on the arc AB that lies inside the angle.
-@ ci; in; 130°; 65° :: 호 AB의 원주각 65° = 접선과 현이 이루는 각 // The inscribed angle 65° on arc AB = the tangent–chord angle
+@ ci; tc; 65°; 65° :: 호 AB의 원주각 65° = 접선과 현이 이루는 각 // The inscribed angle 65° on arc AB = the tangent–chord angle
 = 짝을 찾는 순서 // Finding the partner
 - 접점 A에서 접선과 현을 색칠해요. // Colour the tangent and the chord at A.
 - 그 사이에 끼인 호를 찾아요. // Find the arc trapped between them.

@@ -20,7 +20,7 @@
 > BA는 왼쪽, CB와 CD는 시작점이 C || BA goes left; CB and CD start at C
 > 반직선 BD || ray BD :: 시작점 B, 방향 오른쪽이 모두 같다 // Same start, same direction
 ? 어느 세 점도 한 직선 위에 있지 않은 다섯 점이 있습니다. 두 점을 지나는 직선과 반직선은 각각 몇 개일까요? // Five points, no three on a line. How many lines and how many rays pass through two of them?
-@ reg; 5
+@ reg; 5; ; ; all
 > 5 × 4 = 20 :: 시작점 5가지, 방향을 정하는 점 4가지. 반직선은 순서가 중요하다 // 5 starts and 4 directions; order matters for rays
 > 반직선 20개 || 20 rays
 > 20 ÷ 2 = 10 :: 직선은 AB와 BA가 같으므로 2로 나눈다 // Lines AB and BA are the same, so halve
@@ -335,7 +335,7 @@ $ △ABC ≡ △DEF
 > ∠AOC = ∠BOD :: 맞꼭지각 // Vertical angles
 > △AOC ≡ △BOD (SAS) :: 각이 두 변 사이에 끼어 있다 // The angle lies between the two sides
 ? AB ∥ DC이고 AB = DC인 사각형 ABCD에서 △ABD ≡ △CDB임을 보이세요. // In quadrilateral ABCD, AB ∥ DC and AB = DC. Show △ABD ≡ △CDB.
-@ qd; par; DC; ; ;
+@ qd; par; DC; ; ; ; ; AB; D,C,B,A; 02
 > AB = CD :: 주어진 조건 // Given
 > BD = DB :: 두 삼각형이 함께 쓰는 변 // Shared side
 > ∠ABD = ∠CDB :: AB ∥ DC이므로 엇각이 같다 // Alternate angles, since AB ∥ DC
@@ -360,7 +360,7 @@ $ △ABC ≡ △DEF
 # 대각선의 개수
 ~ 6명이 둥글게 앉았어요. 바로 옆 사람과는 이미 손을 잡고 있고, 나머지 모두와 실 전화기로 연결하고 싶어요. 실은 몇 가닥 필요할까요? 이 실이 바로 육각형의 대각선이에요! // Six people sit in a circle holding hands with their neighbours. They want string telephones to everyone else. How many strings? Those strings are exactly the diagonals of a hexagon!
 = 한 꼭짓점에서 // From one corner
-@ reg; 6; 6 − 3 = 3 :: 한 꼭짓점에서 갈 수 있는 곳은 6 − 3 = 3곳 // From one corner you can reach 6 − 3 = 3 others
+@ reg; 6; 6 − 3 = 3; ; 1 :: 한 꼭짓점에서 갈 수 있는 곳은 6 − 3 = 3곳 // From one corner you can reach 6 − 3 = 3 others
 + 꼭짓점 6개 가운데 자기 자신에게는 그을 수 없고, 양옆 꼭짓점과는 이미 변으로 이어져 있어요. 그래서 3개를 빼요. // You cannot join a corner to itself, and its two neighbours are already joined by sides. So subtract 3.
 = 모두 세기 // Counting them all
 + 꼭짓점 6개에서 3개씩 그으면 6 × 3 = 18. 그런데 A에서 D로 그은 것과 D에서 A로 그은 것은 같은 실이에요. 두 번씩 셌으니 2로 나눠서 9개! // Six corners with 3 each makes 18. But A to D and D to A are the same string. Everything was counted twice, so halve it: 9!
@@ -394,7 +394,7 @@ $ {n(n − 3)|2}
 % 다각형 ; 삼각형의 수 ; 내각의 합 / 삼각형 ; 1 ; 180° / 사각형 ; 2 ; 360° / 오각형 ; 3 ; 540° / 육각형 ; 4 ; 720° / n각형 ; n − 2 ; 180° × (n − 2) // polygon ; triangles ; interior angles / triangle ; 1 ; 180° / quadrilateral ; 2 ; 360° / pentagon ; 3 ; 540° / hexagon ; 4 ; 720° / n-gon ; n − 2 ; 180° × (n − 2)
 + 한 꼭짓점에서 대각선을 모두 그으면 삼각형 n − 2개로 딱 나뉘어요. 변이 하나 늘 때마다 삼각형이 하나, 180°가 늘어나는 셈이에요. // All the diagonals from one corner cut the shape into n − 2 triangles. Every extra side adds one triangle, 180° more.
 = 삼각형의 외각 // Exterior angle of a triangle
-@ tri; 60°; 50°; 70° :: ∠C의 외각 = 180° − 70° = 110° = 60° + 50° // Exterior angle at C = 180° − 70° = 110° = 60° + 50°
+@ tri; 60°; 50°; 70°; ; ; ; ; 110° :: ∠C의 외각 = 180° − 70° = 110° = 60° + 50° // Exterior angle at C = 180° − 70° = 110° = 60° + 50°
 $ (한 외각) = (이웃하지 않은 두 내각의 합) // exterior angle = sum of the two far interior angles
 + 외각과 내각을 더하면 180°, 세 내각을 더해도 180°. 똑같이 ∠C를 빼면 외각과 ∠A + ∠B가 같아져요. // Exterior plus interior is 180°, and the three interiors are 180°. Take ∠C off both and the exterior equals ∠A + ∠B.
 = 외각의 합은 언제나 360° // Exterior angles always add to 360°
@@ -573,7 +573,7 @@ $ (꼭짓점) − (모서리) + (면) = 2 // vertices − edges + faces = 2
 > 정삼각형 면: 정사면체, 정팔면체, 정이십면체 || triangles: tetrahedron, octahedron, icosahedron
 > 한 꼭짓점에 4개 → 정팔면체 || four at a corner → octahedron :: 3개면 정사면체, 5개면 정이십면체 // 3 is the tetrahedron, 5 the icosahedron
 ? 정육면체의 각 면의 한가운데 점을 이으면 어떤 입체가 될까요? // Join the centres of the faces of a cube. What solid appears?
-@ so; box
+@ so; cube; mid
 > 면이 6개 → 꼭짓점 6개 || 6 faces → 6 vertices :: 면의 중심이 새 꼭짓점이 된다 // Each centre becomes a vertex
 > 정육면체의 꼭짓점 8개 → 면 8개 || 8 corners → 8 faces :: 한 꼭짓점 둘레의 세 면의 중심이 삼각형을 만든다 // Three centres round a corner make a triangle
 > 정팔면체 || an octahedron

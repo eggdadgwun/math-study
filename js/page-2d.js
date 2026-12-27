@@ -164,7 +164,7 @@ $ P + Q = R
 ~ 직각삼각형 모양의 지붕이 있어요. 두 비탈은 3 m, 4 m, 바닥은 5 m. 지붕 꼭대기까지의 높이는 얼마일까요? 올라가서 재지 않아도 돼요. // A roof is a right triangle with slopes of 3 m and 4 m over a 5 m floor. How high is the peak? No need to climb up.
 ~ 같은 삼각형의 넓이를 두 번 재면 답이 나와요! // Measure the same area twice and the answer falls out!
 = 넓이 두 번 재기 // The same area twice
-@ gr; -0.5,5.5,-0.6,3; G0,0,5,0; G0,0,1.8,2.4; G1.8,2.4,5,0; G1.8,0,1.8,2.4; p1.8,2.4; p1.8,0,H :: 빗변을 바닥에 놓으면 높이 h가 보인다 // Lay the hypotenuse on the floor and the height h appears
+@ gr; -0.5,5.5,-0.6,3; G0,0,5,0; G0,0,1.8,2.4; G1.8,2.4,5,0; G1.8,0,1.8,2.4; =; t1.8,1.2,h; p1.8,2.4; p1.8,0,H :: 빗변을 바닥에 놓으면 높이 h가 보인다 // Lay the hypotenuse on the floor and the height h appears
 + 직각을 낀 변 a를 밑변으로 보면 높이는 b, 넓이는 {1|2}ab 예요. // With leg a as the base, the height is b and the area {1|2}ab.
 + 빗변 c를 밑변으로 보면 높이는 h, 넓이는 {1|2}ch 예요. // With the hypotenuse c as the base, the height is h and the area {1|2}ch.
 $ {1|2}ab = {1|2}ch → ab = ch → h = {ab|c}
@@ -188,7 +188,7 @@ $ {1|2}ab = {1|2}ch → ab = ch → h = {ab|c}
 > 5 × 12 = 13 × h
 > h = {60|13}
 ? 직선 y = −{3|4}x + 6 과 원점 사이의 거리를 구하세요. // Find the distance from the origin to the line y = −{3|4}x + 6.
-@ gr; -1,9.5,-1,7; P-0.75,6; G0,0,2.88,3.84; p8,0,8; p0,6; p2.88,3.84,H
+@ gr; -1,9.5,-1,7; P-0.75,6; G0,0,2.88,3.84; =; p8,0,8; y6; p0,6; p2.88,3.84,H
 > y절편 6, x절편 8 || y-intercept 6, x-intercept 8 :: 두 축과 직선이 직각삼각형을 만든다 // The axes and the line form a right triangle
 > 빗변^2 = 6^2 + 8^2 = 100 → 10 || hypotenuse^2 = 6^2 + 8^2 = 100 → 10
 > 6 × 8 = 10 × h :: 원점에서 내린 수선이 거리 h // The perpendicular from the origin is the distance h

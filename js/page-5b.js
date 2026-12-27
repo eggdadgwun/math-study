@@ -9,7 +9,7 @@
 $ lim (x→a) f(x) = L
 @ tb; x,1.9,1.99,1.999,2,2.001,2.01/f(x),3.9,3.99,3.999,?,4.001,4.01 :: f(x) = {x^2 − 4|x − 2} : x = 2 에서는 값이 없지만 4로 다가간다 // f(x) = {x^2 − 4|x − 2} has no value at 2, yet heads for 4
 + x = a 에서 함숫값이 없어도, 다른 값이어도 극한은 상관하지 않아요. x는 a가 아니라 a의 "바로 옆"에만 있으니까요. // The value at x = a may be missing or different; the limit does not care, for x is only ever beside a.
-@ gr; -1,4.5,-1,6.5; P1,2; o2,4; p2,1.5 :: 직선에 구멍 (2, 4), 점은 (2, 1.5) : 극한값은 구멍의 높이 4 // A hole at (2, 4) and a point at (2, 1.5): the limit is the height of the hole, 4
+@ gr; -1,4.5,-1,6.5; P1,2; x2; y4; o2,4; p2,1.5 :: 직선에 구멍 (2, 4), 점은 (2, 1.5) : 극한값은 구멍의 높이 4 // A hole at (2, 4) and a point at (2, 1.5): the limit is the height of the hole, 4
 = 쉬운 경우와 어려운 경우 // Easy and hard cases
 % 넣어 보니 ; 할 일 / 수가 나온다 ; 그것이 답 / {0|0} ; 약분이나 유리화 / {수|0} (0이 아닌 수) ; 끝없이 커지거나 작아진다 / {∞|∞} ; 최고차항으로 나눈다 // substituting gives ; do / a number ; that is the answer / {0|0} ; cancel or rationalize / {number|0}, not zero on top ; grows without end / {∞|∞} ; divide by the top power
 = 극한의 계산 // Limits add and multiply
@@ -19,7 +19,7 @@ $ lim (x→a) f(x) = L
 > 이어진 함수이므로 그냥 넣는다 || no break, so just substitute
 > 2 × 3 + 1 = 7
 ? 그래프에서 x → 2 일 때의 극한값은? // Read the limit as x → 2 from the graph.
-@ gr; -1,4.5,-1,5; P-1,5; o2,3; p2,1
+@ gr; -1,4.5,-1,5; P-1,5; Y3; Y1; x2; y3; y1; o2,3; p2,1
 > 점 (2, 1)은 x = 2 에서의 값일 뿐 || the dot (2, 1) is only the value at x = 2
 > 곡선이 다가가는 높이는 3 || the curve heads for height 3
 > 3
@@ -44,7 +44,7 @@ $ lim (x→a) f(x) = L
 = 두 방향 // Two directions
 $ x → a− (왼쪽에서),  x → a+ (오른쪽에서) // x → a− (from the left),  x → a+ (from the right)
 $ 좌극한 = 우극한 = L ⇄ lim (x→a) f(x) = L // left = right = L ⇄ lim (x→a) f(x) = L
-@ gr; -1,3.5,-0.5,4.5; J-1,1|P1,0; J1,3.5|P0.5,2.5; o1,1; p1,3 :: x → 1 : 왼쪽은 1, 오른쪽은 3 → 극한이 없다 // x → 1: left 1, right 3, so no limit
+@ gr; -1,3.5,-0.5,4.5; J-1,1|P1,0; J1,3.5|P0.5,2.5; Y1; Y3; x1; y1; y3; o1,1; p1,3 :: x → 1 : 왼쪽은 1, 오른쪽은 3 → 극한이 없다 // x → 1: left 1, right 3, so no limit
 = 꼭 양쪽을 봐야 할 함수 // When you must look both ways
 % 함수 ; 왜 / ∣x∣ 가 들어 있다 ; 0의 앞뒤에서 식이 바뀐다 / [x] (x를 넘지 않는 가장 큰 정수) ; 정수마다 한 칸 뛴다 / 나누어 정의한 함수 ; 경계에서 식이 바뀐다 / {1|x} ; 왼쪽은 −∞, 오른쪽은 +∞ // function ; why / contains ∣x∣ ; the rule changes at 0 / [x], the greatest integer not above x ; jumps at every integer / defined in pieces ; the rule changes at the border / {1|x} ; −∞ on the left, +∞ on the right
 = 읽는 순서 // Steps
@@ -52,7 +52,7 @@ $ 좌극한 = 우극한 = L ⇄ lim (x→a) f(x) = L // left = right = L ⇄ lim
 - a의 오른쪽에서 쓰는 식을 골라 a를 넣어요. // Do the same on the right.
 - 두 값이 같으면 극한, 다르면 "없다". // Equal: that is the limit. Different: none.
 ? 그래프에서 x → 1 일 때 좌극한과 우극한은? // Read the left and right limits as x → 1.
-@ gr; -1,3.5,-0.5,4.5; J-1,1|P1,1; J1,3.5|P-1,2; p1,2; o1,1
+@ gr; -1,3.5,-0.5,4.5; J-1,1|P1,1; J1,3.5|P-1,2; Y1; Y2; x1; y1; y2; p1,2; o1,1
 > 왼쪽에서 따라가면 높이 2 || following from the left: height 2
 > 오른쪽에서 따라가면 높이 1 || following from the right: height 1
 > 좌극한 2, 우극한 1 || left 2, right 1

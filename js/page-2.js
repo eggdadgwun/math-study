@@ -377,7 +377,7 @@ $ (6x^2 + 9x) ÷ 3x = {6x^2|3x} + {9x|3x} = 2x + 3
 > 2^2 + (-1)^2 = 4 + 1 = 5 :: 음수에는 괄호 // Brackets round the negative
 ^ 처음 식에 바로 넣어도 2 × 1 − (−1) × 3 = 2 + 3 = 5 // Straight into the original: 2 × 1 − (−1) × 3 = 2 + 3 = 5
 ? 윗변 a, 아랫변 a + 2b, 높이 4a인 사다리꼴의 넓이를 전개하세요. // Expand the area of a trapezium with parallel sides a and a + 2b and height 4a.
-@ qd; trap; a + 2b; ; ; ; 4a
+@ qd; trap; a + 2b; ; ; ; 4a; a
 > {1|2} × (a + a + 2b) × 4a :: (윗변 + 아랫변) × 높이 ÷ 2 // Sum of the parallel sides × height ÷ 2
 > {1|2} × (2a + 2b) × 4a = (a + b) × 4a :: {1|2} 을 먼저 곱한다 // Use the {1|2} first
 > 4a^2 + 4ab
