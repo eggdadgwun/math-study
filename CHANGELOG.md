@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.20.0 - 2026-12-27
+- 앱 로고와 브라우저 탭 아이콘을 안경 쓴 아기 너구리로 바꿈 / new app logo and tab icon: a baby raccoon in round glasses
+
 ## v1.19.3 - 2026-12-27
 - 모범 풀이의 D/4 계산을 캐나다 학교에서 쓰는 D = b² − 4ac로 바꿈 / model solutions now use D = b² − 4ac instead of the D/4 shortcut
 
