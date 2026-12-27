@@ -17,17 +17,27 @@
   const chicken = (x, y) => circ(x, y, 22, C.white, { stroke: C.ink, 'stroke-width': 2 }) + circ(x + 16, y - 20, 13, C.white, { stroke: C.ink, 'stroke-width': 2 }) + path('M' + (x + 28) + ' ' + (y - 21) + 'l10 3l-10 4z', C.orange, C.orange, 2) + circ(x + 19, y - 23, 2.4, C.ink) + path('M' + (x + 12) + ' ' + (y - 33) + 'q4 -8 8 0', C.red, C.red, 3) + path('M' + (x - 6) + ' ' + (y + 22) + 'v12m12 -12v12', C.orange, 'none', 3);
   const rabbit = (x, y) => '<ellipse cx="' + (x - 8) + '" cy="' + (y - 40) + '" rx="6" ry="20" fill="' + C.rose + '" stroke="' + C.ink + '" stroke-width="2"/><ellipse cx="' + (x + 8) + '" cy="' + (y - 40) + '" rx="6" ry="20" fill="' + C.rose + '" stroke="' + C.ink + '" stroke-width="2"/>' + circ(x, y - 12, 18, C.white, { stroke: C.ink, 'stroke-width': 2 }) + circ(x - 6, y - 15, 2.5, C.ink) + circ(x + 6, y - 15, 2.5, C.ink) + path('M' + (x - 3) + ' ' + (y - 7) + 'q3 3 6 0', C.pink) + '<ellipse cx="' + x + '" cy="' + (y + 16) + '" rx="22" ry="16" fill="' + C.white + '" stroke="' + C.ink + '" stroke-width="2"/>' + path('M' + (x - 16) + ' ' + (y + 32) + 'h8m16 0h8M' + (x - 10) + ' ' + (y + 26) + 'h4m12 0h4', C.ink, 'none', 4);
 
-  /* 부엉이 마스코트 '수리' / owl mascot */
-  const owl = (mood = 'happy', cls = 'owl') => {
-    const eye = x => mood === 'cheer' ? path('M' + (x - 9) + ' 52q9 -12 18 0') : circ(x, 50, 15, C.white, { stroke: C.ink, 'stroke-width': 2.5 }) + circ(x + (mood === 'think' ? 4 : 0), mood === 'sad' ? 54 : mood === 'think' ? 45 : 51, 6.5, C.ink) + circ(x + 2, 47, 2, C.white);
+  /* 안경 쓴 아기 너구리 마스코트. 머리는 img/logo.svg 와 같은 그림 / raccoon mascot, same head as the logo */
+  const raccoon = (mood = 'happy', cls = 'pal') => {
+    const F = '#768692', D = '#37424b', M = '#4db6ac', G = '#1e7f74', K = '#1c242a', W = '#fff';
+    const fill = (d, c) => '<path d="' + d + '" fill="' + c + '"/>', line = (d, c, w) => '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"/>';
+    const both = f => f(1) + '<g transform="translate(128 0) scale(-1 1)">' + f(-1) + '</g>';
+    const [dx, dy] = { think: [3, -4], sad: [0, 4] }[mood] || [1, 1];
+    const eye = side => mood === 'cheer' ? line('M34 73q8 -11 16 0', W, 4.5) : circ(44, 71, 9.5, W) + circ(44 + dx * side, 71 + dy, 6.5, K) + circ(44 + (dx + 2) * side, 68 + dy, 2.3, W);
+    const head = both(side => fill('M25 53C20 36 21 23 27 19C34 16 47 23 55 33Z', D) + fill('M31 45C28 35 28 29 31 27C35 26 42 30 47 35Z', M)) +
+      fill('M64 28C90 28 107 44 109 66L116 79L106 82L106 92L95 92C87 103 76 109 64 109C52 109 41 103 33 92L22 92L22 82L12 79L19 66C21 44 38 28 64 28Z', F) +
+      fill('M64 56C48 46 30 50 19 66L12 79L22 82L22 92L33 92C41 103 52 109 64 109C76 109 87 103 95 92L106 92L106 82L116 79L109 66C98 50 80 46 64 56Z', W) +
+      fill('M64 28C69 28 71 31 70 37L67 62L61 62L58 37C57 31 59 28 64 28Z', D) +
+      both(side => fill('M60 62C50 52 33 54 24 67C19 75 21 84 29 87C42 91 55 86 60 74Z', D) + line('M23 66L16 62', G, 5) + '<circle cx="42" cy="69" r="19" fill="' + M + '" fill-opacity=".35" stroke="' + G + '" stroke-width="5"/>' + eye(side)) +
+      line('M60 67Q64 62 68 67', G, 5) + line('M29 66L38 56M73 66L82 56', W, 3) + (mood === 'sad' ? line('M34 43L50 38M94 43L78 38', D, 4.5) : '') +
+      fill('M57 87Q64 83 71 87Q71 94 64 96Q57 94 57 87Z', K) +
+      (mood === 'cheer' ? fill('M55 98Q64 101 73 98Q71 107 64 107Q57 107 55 98Z', K) : line(mood === 'sad' ? 'M57 103Q64 97 71 103' : mood === 'think' ? 'M60 101H69' : 'M64 96V99M56 99Q60 104 64 99Q68 104 72 99', K, 2.5));
+    const arms = mood === 'cheer' ? line('M36 98L14 82M84 98L106 82', F, 11) + circ(13, 81, 6.5, D) + circ(107, 81, 6.5, D) : line('M37 98Q30 104 32 111M83 98Q90 104 88 111', F, 11) + circ(32, 112, 6, D) + circ(88, 112, 6, D);
     return svg(120, 130,
-      path('M26 34L22 8L48 24Z', C.purple, C.purple) + path('M94 34L98 8L72 24Z', C.purple, C.purple) +
-      '<ellipse cx="60" cy="72" rx="45" ry="50" fill="' + C.purple + '"/><ellipse cx="60" cy="90" rx="29" ry="28" fill="' + C.lav + '"/>' +
-      path('M46 84q5 6 10 0m8 0q5 6 10 0M52 98q5 6 10 0m2 0q5 6 8 0', C.purple, 'none', 2.5) +
-      eye(43) + eye(77) + path('M53 63L67 63L60 75Z', C.orange, C.orange) +
-      (mood === 'cheer' ? path('M17 74L2 46M103 74L118 46', C.purple, 'none', 12) + star(8, 24, 8) + star(112, 24, 8) : path('M18 70q-10 18 4 34M102 70q10 18 -4 34', C.purple, 'none', 11)) +
-      (mood === 'sad' ? path('M32 34l18 5M88 34l-18 5') : '') + (mood === 'think' ? text(108, 30, '?', 28, C.orange) : '') +
-      path('M44 122h12m8 0h12', C.orange, 'none', 6), cls);
+      line('M80 114Q104 118 108 98', F, 15) + line('M91 115L93 116M103 109L105 107', D, 15) + circ(108, 96, 7.5, D) +
+      '<ellipse cx="60" cy="102" rx="27" ry="24" fill="' + F + '"/><ellipse cx="60" cy="106" rx="17" ry="17" fill="' + W + '"/>' + arms + '<ellipse cx="47" cy="124" rx="10" ry="5" fill="' + D + '"/><ellipse cx="73" cy="124" rx="10" ry="5" fill="' + D + '"/>' +
+      '<g transform="translate(5.6 -11) scale(.85)">' + head + '</g>' +
+      (mood === 'cheer' ? star(9, 22, 8) + star(111, 22, 8) : '') + (mood === 'think' ? text(110, 24, '?', 28, C.orange) : ''), cls);
   };
 
   /* 학생 아바타 / avatars. 순서를 바꾸면 이미 고른 그림이 바뀌므로 새 동물은 뒤에 추가 */
@@ -80,5 +90,5 @@
 
   const trophy = stars => svg(220, 130, path('M80 24h60v22a30 30 0 0 1 -60 0z', C.ink, C.yellow) + path('M80 30H62q0 24 24 28M140 30h18q0 24 -24 28') + path('M110 76v20M86 108h48l-6 -12h-36z', C.ink, C.orange) + [0, 1, 2].map(i => star(44 + i * 66, i === 1 ? 14 : 92, 14, i < stars ? C.yellow : '#e3e7f0', { stroke: C.ink, 'stroke-width': 2 })).join(''), 'pic trophy');
 
-  Object.assign(MS, { art: { C, svg, rect, circ, path, text, badge, star, arrow, ball, die, chicken, rabbit, owl, avatar, AVATARS, icon, signs, trophy, axes } });
+  Object.assign(MS, { art: { C, svg, rect, circ, path, text, badge, star, arrow, ball, die, chicken, rabbit, raccoon, avatar, AVATARS, icon, signs, trophy, axes } });
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -108,7 +108,7 @@
 
   function header() {
     document.documentElement.lang = db.lang;
-    document.getElementById('brand').innerHTML = '<img class="logo" src="img/logo.svg" alt=""><span>' + T('수리 수학', 'Suri Math') + '</span>';
+    document.getElementById('brand').innerHTML = '<img class="logo" src="img/logo.svg" alt=""><span>OntaLab</span>';
     document.getElementById('nav').innerHTML = [['#/', '🏠', T('홈', 'Home')], ['#/mock', '📝', T('시험', 'Tests')], ['#/wrong', '🔁', T('오답노트', 'Review')], ['#/progress', '🏆', T('내 기록', 'My page')]]
       .map(([h, i, n]) => '<a href="' + h + '"' + ((location.hash || '#/') === h ? ' class="on"' : '') + '><i>' + i + '</i>' + n + '</a>').join('');
     document.getElementById('me').innerHTML = A.avatar(ava(db.cur));
@@ -136,7 +136,7 @@
   let gradeTab = 2;
   function home() {
     const d = me(), count = d.days[today()] || 0, x = xp(), lv = Math.floor(x / 200) + 1, pct = Math.min(100, count * 5);
-    app.innerHTML = '<section class="hero">' + A.owl(count >= 20 ? 'cheer' : 'happy') + '<div><div class="bubble">' + (count >= 20 ? T('오늘 목표 달성! 정말 멋져요 🎉', 'Goal reached today! 🎉') : count ? T('좋아요! ' + (20 - count) + '문제만 더 풀면 오늘 목표예요.', (20 - count) + ' more to reach today’s goal!') : T('안녕! 오늘은 어떤 모험을 해 볼까?', 'Hi! Which adventure today?')) + '</div>' +
+    app.innerHTML = '<section class="hero">' + A.raccoon(count >= 20 ? 'cheer' : 'happy') + '<div><div class="bubble">' + (count >= 20 ? T('오늘 목표 달성! 정말 멋져요 🎉', 'Goal reached today! 🎉') : count ? T('좋아요! ' + (20 - count) + '문제만 더 풀면 오늘 목표예요.', (20 - count) + ' more to reach today’s goal!') : T('안녕! 오늘은 어떤 모험을 해 볼까?', 'Hi! Which adventure today?')) + '</div>' +
       '<div class="chips"><span>⭐ Lv.' + lv + '</span><span>✨ ' + x + ' XP</span><span>🔥 ' + streak() + T('일', ' days') + '</span></div></div>' +
       '<div class="ring" style="--p:' + pct + '"><span>' + count + '<small>/20</small></span></div></section>' +
       gradeTabs() +
@@ -234,7 +234,7 @@
         (comic ? '<section class="card concept"><h4>🎬 ' + T('그림으로 따라 풀기', 'Follow the pictures') + '</h4><div class="comic">' + MS.comic[id].map((p, i) => '<figure style="animation-delay:' + i * 0.5 + 's"><b>' + (i + 1) + '</b><span>' + p[0] + '</span><div>' + fmt(p[1]) + '</div><figcaption>' + esc(T(p[2], p[3])) + '</figcaption></figure>').join('') + '</div></section>' :
         slide === n ? noteCore(note, id) : slide === n + 1 ? noteWhy(id) : slide === n + 2 ? noteEx(note, id) : slide === n + 4 ? noteCheck(note, id) :
         '<section class="card concept"><h4><span class="num">' + (slide + 1) + '</span>' + fmt(c.h) + '</h4>' + MS.conceptFig(id, slide, db.lang) +
-        '<div class="say">' + A.owl('happy') + '<div class="bubble">' + fmt(MS.L(...MS.easy[id][slide])) + '</div></div>' +
+        '<div class="say">' + A.raccoon('happy') + '<div class="bubble">' + fmt(MS.L(...MS.easy[id][slide])) + '</div></div>' +
         '<div class="rule"><b>📌 ' + T('시험에 쓰는 정리', 'What to write on a test') + '</b><p>' + fmt(c.p) + '</p>' + (c.ex ? '<div class="ex">' + fmt(c.ex) + '</div>' : '') + '</div><button data-slide="' + (n + 1) + '">🧩 ' + T('왜 그럴까? 유도 과정 보기', 'Why? See where it comes from') + '</button></section>') +
         (card !== null ? cardNav(slide === n ? note.topics.length : MS.why[id].length) : '<div class="actions">' + (slide ? '<button id="cprev">← ' + T('이전', 'Back') + '</button>' : '') + (last ? '<button class="primary grow" id="check">✅ ' + T('알겠어요! 확인 문제 3개', 'Got it! 3 quick questions') + '</button>' : '<button class="primary grow" id="cnext">' + T('다음', 'Next') + ' →</button>') + '</div>') + tocOf(id, parts, at, n);
     }
@@ -248,7 +248,7 @@
       return '<button class="card type l' + l + '" data-level="' + l + '"><span class="num">' + T('유형 0', 'Type 0') + (l + 1) + '</span><span class="diff">' + T(...LEVELS[l]) + ' ' + '●'.repeat(l + 1) + '○'.repeat(2 - l) + '</span><strong>' + esc(P(ty.name)) + (mastered(id + ':' + l) ? ' ⭐' : '') + '</strong><span class="tip">💡 ' + fmt(ty.tip) + '</span><small>' +
         (s ? T('정답률 ', 'Accuracy ') + Math.round(100 * s.right / s.total) + '%' : T('아직 안 풀었어요', 'Not started')) + (ai ? ' · AI ' + ai : '') + ' · 📚 ' + (me().solved[id + ':' + l] || []).length + '/100</small></button><div class="actions under"><button data-bank="' + l + '">📚 ' + T('100문제 문제은행', '100-question bank') + '</button></div>';
     }).join('');
-    if (unitTab === 'essay') body = '<section class="card center">' + A.owl('think') + '<h4>' + T('풀이 과정을 직접 써 보세요', 'Write out your solution') + '</h4><p>' + T('온타리오 학교의 과제처럼 한 상황을 (a) 계산하고 (b) 스스로 방법을 찾고 (c) 말로 설명해요. 다 쓰면 채점 기준을 보고 성취 수준 1~4를 매겨요.', 'Work through one situation like an Ontario school task: (a) apply, (b) choose your own strategy, (c) explain. Then mark it with the guide and Levels 1–4.') + '</p><p>' + about('essay', unitSpec(id, '').g) + '</p><div class="sets">' + forms(Object.assign(unitSpec(id, ''), { type: 'essay' })) + '</div></section>';
+    if (unitTab === 'essay') body = '<section class="card center">' + A.raccoon('think') + '<h4>' + T('풀이 과정을 직접 써 보세요', 'Write out your solution') + '</h4><p>' + T('온타리오 학교의 과제처럼 한 상황을 (a) 계산하고 (b) 스스로 방법을 찾고 (c) 말로 설명해요. 다 쓰면 채점 기준을 보고 성취 수준 1~4를 매겨요.', 'Work through one situation like an Ontario school task: (a) apply, (b) choose your own strategy, (c) explain. Then mark it with the guide and Levels 1–4.') + '</p><p>' + about('essay', unitSpec(id, '').g) + '</p><div class="sets">' + forms(Object.assign(unitSpec(id, ''), { type: 'essay' })) + '</div></section>';
     if (unitTab === 'final') body = '<section class="card center">' + A.trophy(info.best >= 90 ? 3 : info.best >= 75 ? 2 : info.best >= 60 ? 1 : 0) + '<h4>' + T('단원 마무리 평가', 'Unit test') + '</h4><p>' + T('학교 단원 시험처럼 풀어요. ', 'Just like a school unit test. ') + about('unit', unitSpec(id, '').g) + T(' · 인쇄 가능', ' · printable') + '</p>' + (info.best !== undefined ? '<p>' + T('최고 점수', 'Best score') + ': <b>' + info.best + '</b></p>' : '') + '<div class="sets">' + forms(unitSpec(id, '')) + '</div></section>';
 
     app.innerHTML = '<a href="#/" class="back">← ' + T('단원 목록', 'All units') + '</a><div class="unithead">' + A.icon(id) + '<div><small>' + (isOn() ? esc(MS.ontario.filter(c => (gradeTab > 7 ? c.g === gradeTab : c.g < 8) && c.units.some(x => x[0] === id)).map(c => c.code || P(c.name)).join(' → ')) : gname(u.grade) + ' · ' + esc(P(u.course))) + '</small><h2>' + esc(P(u.title)) + '</h2>' + caBadge(id, true) + '<span class="stars">' + stars(id) + '</span></div></div>' +
@@ -313,7 +313,7 @@
         let cls = pickd === k ? 'sel' : '';
         if (shown) cls = k === it.answer ? 'good' : pickd === k ? 'bad' : '';
         return '<button class="' + cls + '" data-k="' + k + '"' + (shown ? ' disabled' : '') + '><em>' + (k + 1) + '</em><span>' + fmt(c) + '</span></button>';
-      }).join('') + '</div>' + (shown ? '<div class="feedback ' + (good ? 'good' : 'bad') + '">' + A.owl(good ? 'cheer' : 'sad') + '<div><b>' + (good ? T('정답! +10 XP', 'Correct! +10 XP') + (combo > 1 ? ' 🔥' + combo + T('연속', ' in a row') : '') : T('아쉬워요. 다시 볼까요?', 'So close. Let’s look.')) + '</b><p>' + fmt(it.explain) + '</p>' + (good ? '' : '<p class="muted">💡 ' + fmt(tip) + '</p>') + '</div></div>' + (good ? '' : detail(it, pickd)) : '');
+      }).join('') + '</div>' + (shown ? '<div class="feedback ' + (good ? 'good' : 'bad') + '">' + A.raccoon(good ? 'cheer' : 'sad') + '<div><b>' + (good ? T('정답! +10 XP', 'Correct! +10 XP') + (combo > 1 ? ' 🔥' + combo + T('연속', ' in a row') : '') : T('아쉬워요. 다시 볼까요?', 'So close. Let’s look.')) + '</b><p>' + fmt(it.explain) + '</p>' + (good ? '' : '<p class="muted">💡 ' + fmt(tip) + '</p>') + '</div></div>' + (good ? '' : detail(it, pickd)) : '');
     const ready = test || shown;
     app.innerHTML = '<div class="top"><a href="' + s.back + '">✕</a><span>' + esc(P(s.title)) + ' · ' + (s.i + 1) + '/' + s.items.length + '</span>' + (test ? '<b id="clock"></b>' : '<span></span>') + '</div>' + dots +
       '<section class="card q"><span class="tag">' + T(...LEVELS[it.level]) + '</span>' + (it.ai ? ' <span class="tag">AI</span>' : '') + '<p>' + fmt(it.q) + '</p>' + pic(MS.qfig(it)) + '</section>' + mid +
@@ -361,7 +361,7 @@
 
   function result() {
     const s = session, r = score(s), pct = points(s);
-    app.innerHTML = '<section class="card center">' + A.trophy(pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 40 ? 1 : 0) + '<p class="score">' + pct + T('점', ' pts') + '</p><p>' + r + ' / ' + s.items.length + '</p>' + A.owl(pct >= 80 ? 'cheer' : pct >= 50 ? 'happy' : 'think') + '<p>' +
+    app.innerHTML = '<section class="card center">' + A.trophy(pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 40 ? 1 : 0) + '<p class="score">' + pct + T('점', ' pts') + '</p><p>' + r + ' / ' + s.items.length + '</p>' + A.raccoon(pct >= 80 ? 'cheer' : pct >= 50 ? 'happy' : 'think') + '<p>' +
       (pct >= 80 ? T('아주 잘했어요. 다음 단계에 도전!', 'Great work. Try the next step!') : pct >= 50 ? T('좋아요. 틀린 문제를 복습해 봅시다.', 'Good. Review the ones you missed.') : T('개념 그림을 다시 보고 도전해 봐요.', 'Look at the concept pictures and try again.')) +
       '</p><div class="actions mid">' + (r < s.items.length ? '<button class="warn" id="sim">👯 ' + T('틀린 ' + (s.items.length - r) + '문제와 비슷한 문제 풀기', 'Practise ' + (s.items.length - r) + ' similar questions') + '</button>' : '') + (s.again ? '<button class="primary" id="again">' + (s.exam ? T('같은 시험 다시 풀기', 'Retake this exam') : T('새 문제로 다시', 'New questions')) + '</button>' : '') + '<a class="btn" href="' + s.back + '">' + T('돌아가기', 'Back') + '</a></div></section>' +
       s.items.map((q, i) => '<details class="card ' + (s.picks[i] === q.answer ? 'good' : 'bad') + '"' + (s.picks[i] === q.answer ? '' : ' open') + '><summary>' + (s.picks[i] === q.answer ? '⭕' : '❌') + ' ' + (i + 1) + '. ' + fmt(q.q) + '</summary>' + pic(MS.qfig(q)) + '<p>' + T('내 답', 'Your answer') + ': ' + (s.picks[i] === null ? '—' : fmt(q.choices[s.picks[i]])) + '</p>' + '<p>' + T('정답', 'Answer') + ': <mark>' + fmt(q.choices[q.answer]) + '</mark></p><p class="muted">' + fmt(q.explain) + '</p>' + (s.picks[i] === q.answer ? '' : detail(q, s.picks[i])) + '</details>').join('');
@@ -539,7 +539,7 @@
   function mock() {
     const list = groups(gradeTab).map(c => { const ids = c.units.map(x => x.u.id), g = gradeTab === 7 ? 6 : gradeTab; return { c, ids, base: { ids, g, course: isOn() ? c.code || '' : '', code: (isOn() ? 'ON|' + (c.code || c.name.en) : gradeTab + '|' + c.name.ko), name: isOn() ? c.name : MS.L(gname(gradeTab) + ' ' + c.name.ko, 'Grade ' + (gradeTab + 6) + ' ' + c.name.en) } }; });
     const row = (i, spec, extra) => '<div class="xrow" data-spec="' + i + '|' + spec.type + '"><h5>' + ({ mid: '📝 ', final: '🎓 ' })[spec.type] + esc(P(typeName(spec))) + '</h5><small>' + extra + ' · ' + about(spec.type, spec.g, spec.course) + '</small><div class="sets">' + forms(spec) + '</div></div>';
-    app.innerHTML = '<section class="hero">' + A.owl('think') + '<div><div class="bubble">' + T('학교 시험처럼! 단원 시험 → 중간고사 → 기말고사', 'Like school: unit tests → midterm → final') + '</div></div></section>' + gradeTabs() +
+    app.innerHTML = '<section class="hero">' + A.raccoon('think') + '<div><div class="bubble">' + T('학교 시험처럼! 단원 시험 → 중간고사 → 기말고사', 'Like school: unit tests → midterm → final') + '</div></div></section>' + gradeTabs() +
       list.map((x, i) => { const n = x.ids.length, half = MS.examUnits('mid', x.ids).length;
         return '<section class="card"><h4 class="center">' + ['💯', '🌸', '🍁', '❄️'][i % 4] + ' ' + esc(P(x.c.name)) + '</h4><details class="xunits"><summary>📄 ' + T('단원 시험', 'Unit tests') + ' (' + n + ')</summary><small>' + about('unit', x.base.g) + '</small>' + x.c.units.map(({ u }) => '<div class="xunit" data-unit="' + u.id + '" data-course="' + x.base.course + '"><b>' + esc(P(u.title)) + '</b><div class="sets">' + forms(unitSpec(u.id, '', x.base.course)) + '</div></div>').join('') + '</details>' +
           row(i, Object.assign({ type: 'mid' }, x.base), T('앞의 단원 ' + half + '개', 'First ' + half + ' units')) + row(i, Object.assign({ type: 'final' }, x.base), T('전체 단원 ' + n + '개', 'All ' + n + ' units')) + (RULE(x.base.g) ? '<p class="muted small">' + RULE(x.base.g) + '</p>' : '') + '</section>'; }).join('');
@@ -550,7 +550,7 @@
 
   function wrong() {
     const w = me().wrong;
-    app.innerHTML = '<section class="hero">' + A.owl(w.length ? 'think' : 'cheer') + '<div><div class="bubble">' + (w.length ? T('틀린 문제 ' + w.length + '개! 비슷한 문제를 맞히면 사라져요.', w.length + ' to review. Solve a similar one to clear it.') : T('틀린 문제가 없어요. 최고!', 'Nothing to review. Amazing!')) + '</div>' + (w.length ? '<div class="actions"><button class="primary" id="like">👯 ' + T('비슷한 문제로 복습', 'Practise similar ones') + '</button><button id="retry">' + T('틀린 문제 그대로', 'Same questions') + '</button></div>' : '') + '</div></section>' +
+    app.innerHTML = '<section class="hero">' + A.raccoon(w.length ? 'think' : 'cheer') + '<div><div class="bubble">' + (w.length ? T('틀린 문제 ' + w.length + '개! 비슷한 문제를 맞히면 사라져요.', w.length + ' to review. Solve a similar one to clear it.') : T('틀린 문제가 없어요. 최고!', 'Nothing to review. Amazing!')) + '</div>' + (w.length ? '<div class="actions"><button class="primary" id="like">👯 ' + T('비슷한 문제로 복습', 'Practise similar ones') + '</button><button id="retry">' + T('틀린 문제 그대로', 'Same questions') + '</button></div>' : '') + '</div></section>' +
       w.map(q => '<section class="card row">' + A.icon(q.unit, 'icon small') + '<div><small>' + esc(P(unit(q.unit).title)) + ' · ' + T(...LEVELS[q.level]) + '</small><p>' + fmt(q.q) + '</p></div></section>').join('');
     const host = app.querySelector('#like') && app.querySelector('#like').parentNode;
     if (host) {

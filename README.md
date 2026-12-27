@@ -1,4 +1,4 @@
-# 수학 스터디 · Math Study
+# OntaLab · 수학 스터디 (Math Study)
 
 중1~고3 수학 학습 웹앱 (2022 개정 교육과정, 한국어/English)
 
