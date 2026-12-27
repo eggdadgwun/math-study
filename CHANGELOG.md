@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.19.0 - 2026-12-27
+- 중간고사와 기말고사를 온타리오 평가 방식으로 다시 짬: 갈래(strand)별로 묶고, 네 영역(지식·적용·사고·의사소통)의 비중을 고르게 하고, 한 상황을 (a) 계산 (b) 사고 (c) 설명으로 이어 푸는 과제를 넣음 / midterms and finals rebuilt around Ontario assessment practice: grouped by strand, balanced across the four categories, with multi-part problems
+- 중간고사와 기말고사를 4회에서 10회씩으로 늘림 / ten fixed forms each for midterms and finals, up from four
+- 9학년(MTH1W) 기말은 EQAO 평가 방식: 27문항씩 두 부분, 금융 이해력 포함 / the Grade 9 final now follows the EQAO style: two sessions of 27 questions, including financial literacy
+- 사고와 의사소통은 단계 점수 대신 성취 수준 1~4로 채점하고, 결과에 영역별·갈래별 수준을 보여 줌 / Thinking and Communication are marked with Levels 1-4, and results show levels by category and strand
+- 서술형 탭을 새로 만듦: 단원마다 여러 부분 과제와 채점 기준. 78개 단원에 과제 1개씩과 과목 전용 과제를 새로 씀 / the Written tab is now a full written task with a marking guide, with new multi-part tasks for all 78 units
+- 온타리오 순서로 볼 때는 그 과목에서 배우지 않는 문제를 시험에서 빼고, 모자란 유형의 문제를 새로 만듦 / in Ontario order, tests leave out content the course does not cover and add new question types
+
 ## v1.18.0 - 2026-12-26
 - 시험을 온타리오 학교 시험지 모양으로 바꿈: 단원 시험(2회 + 랜덤), 중간고사와 기말고사(4회씩 + 랜덤). 객관식, 단답형, 풀이, 의사소통, 사고력이 한 장에 나오고 지식·적용·사고·의사소통 영역별 점수와 성취 수준을 보여 줌 / tests now look like Ontario school papers: unit tests (2 forms plus random), midterms and finals (4 forms each plus random) with multiple choice, short answer, full solutions, communication and thinking, scored by K/A/T/C category and achievement level
 - 78개 단원마다 시험 전용 문제 3개(모두 234개)와 한 단계 1점짜리 채점 기준을 새로 씀 / 234 new test questions, 3 per unit, with step-by-step marking guides
