@@ -108,7 +108,7 @@
 
   function header() {
     document.documentElement.lang = db.lang;
-    document.getElementById('brand').innerHTML = '<img class="logo" src="img/logo.svg" alt=""><span>OntaLab</span>';
+    document.getElementById('brand').innerHTML = '<img class="logo" src="img/logo.svg" alt=""><span>OntaLab</span> <b class="subj">' + T('수학', 'Math') + '</b>';
     document.getElementById('nav').innerHTML = [['#/', '🏠', T('홈', 'Home')], ['#/mock', '📝', T('시험', 'Tests')], ['#/wrong', '🔁', T('오답노트', 'Review')], ['#/progress', '🏆', T('내 기록', 'My page')]]
       .map(([h, i, n]) => '<a href="' + h + '"' + ((location.hash || '#/') === h ? ' class="on"' : '') + '><i>' + i + '</i>' + n + '</a>').join('');
     document.getElementById('me').innerHTML = A.avatar(ava(db.cur));

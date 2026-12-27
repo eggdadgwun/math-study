@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.21.1 - 2026-12-27
+- 로고 옆 앱 이름 뒤에 과목명을 넣음: OntaLab 수학 / the subject now appears next to the app name: OntaLab Math
+
 ## v1.21.0 - 2026-12-27
 - 앱 이름을 OntaLab으로 바꾸고, 부엉이 마스코트를 모두 안경 쓴 아기 너구리로 바꿈 / the app is now called OntaLab, and the raccoon replaces the owl everywhere
 
