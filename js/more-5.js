@@ -82,7 +82,7 @@
 
   W.h2u2 = `
 # 일반각과 호도법
-+ 호의 길이가 반지름과 같은 각이 1라디안이에요. 그래서 180° = π. // One radian is the angle whose arc equals the radius, so 180° = π.
++ 호의 길이가 반지름과 같은 각이 1라디안이에요. 반 바퀴의 호는 πr, 곧 반지름의 π배라서 180° = π라디안. // One radian is the angle whose arc equals the radius. Half a turn has an arc of πr, which is π radii, so 180° = π radians.
 + 한 바퀴(2π)를 더하거나 빼도 같은 자리예요. // Adding or taking away a full turn (2π) lands in the same place.
 ? 60°를 라디안으로 나타내세요. // Write 60° in radians.
 > 60 × {π|180}

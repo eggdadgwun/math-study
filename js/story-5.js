@@ -69,7 +69,7 @@
 * 음악도 로그로 들려요. 소리의 진동수가 2배가 되면 귀는 "한 옥타브 위"라고 느끼죠. 우리 귀는 태어날 때부터 로그 계산기를 달고 있는 셈이에요! // Music too is heard in logs. Double the frequency and your ear says “one octave higher”. You were born with a logarithm calculator in your ears!`;
 
   W.h2u2 = `
-# 180° = π, l = rθ, S = {1|2}r²θ // 180° = π, l = rθ, S = {1|2}r²θ
+# 180° = π라디안, l = rθ, S = {1|2}r²θ // 180° = π radians, l = rθ, S = {1|2}r²θ
 @ con:0
 > θ = {l|r} :: 각을 "호가 반지름의 몇 배인가"로 잰다. 이것이 라디안 // Measure an angle by how many radii long its arc is: radians
 > 한 바퀴의 호 = 원의 둘레 = 2πr || arc of a full turn = circumference = 2πr :: 한 바퀴를 재 본다 // Measure a full turn

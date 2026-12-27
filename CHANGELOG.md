@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.21.2 - 2026-12-27
+- 라디안 그림과 설명을 고침: 반 바퀴의 호는 πr이고, 반지름으로 나눈 비율이 π라는 것을 보여 줌 / radian picture and notes now show that half a turn has arc πr, and the ratio arc ÷ radius is π
+
 ## v1.21.1 - 2026-12-27
 - 로고 옆 앱 이름 뒤에 과목명을 넣음: OntaLab 수학 / the subject now appears next to the app name: OntaLab Math
 

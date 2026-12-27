@@ -37,7 +37,7 @@ o y = ({1|2})^x 는 x가 커지면 작아진다. // y = ({1|2})^x decreases as x
 
   N.h2u2 = `
 # 일반각과 호도법 // General angles and radians
-한 바퀴는 360° = 2π 입니다. 도를 라디안으로 바꾸려면 {π|180} 를 곱합니다. // A full turn is 360° = 2π. Multiply degrees by {π|180} to get radians.
+라디안은 호의 길이를 반지름으로 나눈 비율입니다. 한 바퀴는 {2πr|r} = 2π 이므로 360° = 2π라디안입니다. 도를 라디안으로 바꾸려면 {π|180} 를 곱합니다. // A radian measure is the ratio arc ÷ radius. A full turn is {2πr|r} = 2π, so 360° = 2π radians. Multiply degrees by {π|180} to get radians.
 = 60° = {π|3},  90° = {π|2},  180° = π
 # 부채꼴 // Sectors
 라디안을 쓰면 공식이 간단해집니다. // Radians make the formulas short.

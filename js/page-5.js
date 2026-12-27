@@ -213,7 +213,9 @@ $ θ = 360° × n + α  (n은 정수) // θ = 360° × n + α  (n an integer)
 + 시계 반대 방향이 +, 시계 방향이 −예요. 한 바퀴를 더하거나 빼도 멈춘 자리는 같아요. // Anticlockwise is +, clockwise is −. Adding or removing full turns ends in the same place.
 = 라디안 // Radians
 @ sec; 57.3; r; 1; r :: 호의 길이가 반지름과 같을 때의 각이 1라디안 (약 57°) // Arc equal to the radius: the angle is 1 radian, about 57°
-$ 180° = π (라디안) // 180° = π (radians)
+$ θ = {l|r}  (호의 길이 ÷ 반지름) // θ = {l|r}  (arc ÷ radius)
+$ 180° = {πr|r} = π (라디안) // 180° = {πr|r} = π (radians)
++ 반 바퀴의 호는 πr이고, 호의 길이가 딱 π인 것은 반지름이 1일 때뿐이에요. 하지만 각은 길이가 아니라 비율이라서, r이 약분되어 어떤 원에서나 180° = π라디안이에요. // Half a turn has an arc of πr, so the arc itself equals π only when the radius is 1. But the angle is a ratio, not a length: r cancels, so 180° = π radians in every circle.
 % 도 ; 30° ; 45° ; 60° ; 90° ; 180° ; 270° ; 360° / 라디안 ; {π|6} ; {π|4} ; {π|3} ; {π|2} ; π ; {3π|2} ; 2π // degrees ; 30° ; 45° ; 60° ; 90° ; 180° ; 270° ; 360° / radians ; {π|6} ; {π|4} ; {π|3} ; {π|2} ; π ; {3π|2} ; 2π
 = 바꾸기 // Converting
 - 도 → 라디안: {π|180} 를 곱해요. // Degrees to radians: times {π|180}.
@@ -239,7 +241,7 @@ $ 180° = π (라디안) // 180° = π (radians)
 & 210°는 라디안으로? :: {7π|6} // 210° in radians? :: {7π|6}
 & {5π|6}는 몇 도? :: 150° // {5π|6} in degrees? :: 150°
 & −400°와 같은 자리의 가장 작은 양의 각은? :: 320° // Smallest positive angle with the place of −400°? :: 320°
-* 180° = π. 한 바퀴를 더하거나 빼도 같은 자리. // 180° = π. Whole turns do not change the place.
+* 180° = π라디안. 한 바퀴를 더하거나 빼도 같은 자리. // 180° = π radians. Whole turns do not change the place.
 # 부채꼴
 ~ 도로 재던 부채꼴 공식에는 {x|360} 이 귀찮게 붙어 있었죠. 라디안으로 바꾸는 순간, 그 꼬리표가 싹 사라져요! // Sector formulas in degrees always dragged {x|360} along. Switch to radians and that tag vanishes!
 = 짧아진 공식 // Shorter formulas
