@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.19.2 - 2026-12-27
+- 시험지를 인쇄하면 공식표를 접어 두어도 항상 나옴 / the formula sheet is now always printed, even when folded on screen
+
 ## v1.19.1 - 2026-12-27
 - 시험지를 인쇄하면 풀이 칸의 줄이 나오고, 풀이 칸이 두 쪽으로 갈라지지 않게 고침 / printed tests now show ruled answer lines and keep each answer space on one page
 - 판별식 단원의 헷갈리는 실수 예문을 숫자가 있는 예로 바꿈 / replaced an ambiguous discriminant mistake with a concrete one

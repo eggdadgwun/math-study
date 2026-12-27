@@ -598,6 +598,10 @@
   document.getElementById('lang').onclick = () => { db.lang = db.lang === 'ko' ? 'en' : 'ko'; save(); header(); if (location.hash === '#/play') play(); else route(); };
   gradeTab = db.users[db.cur].grade || 2;
   document.getElementById('user').onchange = e => { db.cur = +e.target.value; gradeTab = db.users[db.cur].grade || 2; save(); stop(); session = null; go('#/'); };
+  /* 공식표는 접어 두어도 인쇄에는 항상 나오게: 인쇄하는 동안만 펼침 */
+  let folded = [];
+  addEventListener('beforeprint', () => { folded = folded.concat([...document.querySelectorAll('.sheetf:not([open])')]); folded.forEach(d => { d.open = true; }); });
+  addEventListener('afterprint', () => { folded.forEach(d => { d.open = false; }); folded = []; });
   window.addEventListener('hashchange', route);
   /* 부모님 화면이나 다른 탭에서 바꾼 기록을 덮어쓰지 않게 다시 읽기 */
   window.addEventListener('storage', e => { if (e.key !== KEY || !e.newValue) return; try { const s = JSON.parse(e.newValue); if (s && s.users) db = Object.assign(s, { cur: db.cur, lang: db.lang }); } catch (x) { /* ignore */ } });
