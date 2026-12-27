@@ -282,7 +282,7 @@ $ b = 2b′ → {D|4} = b′^2 − ac
 > a = 2, b = 4
 ! 실근을 가지면 D > 0 :: 중근도 실근이므로 D ≥ 0 // Real roots mean D > 0 :: Include the double root: D ≥ 0
 ! x^2의 계수에 문자가 있어도 바로 D를 쓴다 :: 0이면 이차방정식이 아니다. 먼저 확인 // Use D at once even with a letter on x^2 :: If it is 0 it is not quadratic
-! {D|4} = b^2 − ac :: b가 아니라 절반인 b′ // {D|4} = b^2 − ac :: Use half of b, which is b′
+! x^2 + 6x + 2 = 0에서 {D|4} = 6^2 − 2 :: 6의 절반인 3을 쓴다: 3^2 − 2 = 7 // For x^2 + 6x + 2 = 0, {D|4} = 6^2 − 2 :: Use 3, half of 6: 3^2 − 2 = 7
 & x^2 + x + 1 = 0은? :: 두 허근 // x^2 + x + 1 = 0? :: Two complex roots
 & x^2 − 2x + k = 0이 허근을 가지면? :: k > 1 // x^2 − 2x + k = 0 has complex roots when? :: k > 1
 & a와 c의 부호가 다르면? :: 언제나 두 실근 // a and c have opposite signs? :: Always two real roots

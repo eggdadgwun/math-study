@@ -475,7 +475,7 @@
     const marks = n => '<span class="mk">[' + n + T('점', n === 1 ? ' mark' : ' marks') + ']</span>', cat = c => '<i class="cat" title="' + esc(P(MS.CATS[c])) + '">' + c + '</i>';
     const count = list => list.reduce((a, q) => a + (q.parts ? q.parts.reduce((b, x) => b + MS.partMarks(x), 0) : 1), 0);
     const head = (t, d, list) => '<h3 class="part">' + T('제' + (++part) + '부', 'Part ' + String.fromCharCode(64 + part)) + ': ' + t + ' ' + marks(count(list)) + '</h3><p class="dir">' + d + '</p>';
-    const area = (k, n) => '<textarea data-text="' + k + '" rows="' + n + '" aria-label="' + T('답', 'Answer') + '"' + (w ? '' : ' readonly') + '>' + esc(s.text[k] || '') + '</textarea>';
+    const area = (k, n) => '<div class="ta"><div class="rl" aria-hidden="true">' + '<i></i>'.repeat(n) + '</div><textarea data-text="' + k + '" rows="' + n + '" aria-label="' + T('답', 'Answer') + '"' + (w ? '' : ' readonly') + '>' + esc(s.text[k] || '') + '</textarea></div>';
     const own = f => within(home, f), figure = q => (q.fig ? '<div class="figbox">' + MS.moreFig(q.fig, db.lang) + '</div>' : '');
     /* 문제 생성기의 그림 가운데 푸는 데 필요한 것만. 단원 아이콘과 꾸밈 그림은 뺌 */
     const shot = q => { if (q.made) return ''; const f = MS.qfig(q); return /icon mini/.test(f) || (!q.pic && /^(g2u[12349]|g3u[123])$/.test(q.unit)) ? '' : '<div class="figbox">' + pic(f) + '</div>'; };
@@ -485,7 +485,7 @@
     }).join('')) : '';
     const saHtml = !p.sa.length ? '' : PL(() => head(T('단답형', 'Short Answer'), T('답만 쓰세요. 분수는 3/4, 제곱근은 √5 처럼 써도 됩니다.', 'Write only the final answer. You may type fractions as 3/4 and roots as √5.'), p.sa) + p.sa.map((q, i) => {
       no++;
-      return '<div class="pq"><p class="stem"><b>' + no + '.</b> ' + fmt(q.q) + ' ' + marks(1) + ' ' + cat(q.cat) + '</p>' + shot(q) + '<label class="sa">' + T('답', 'Answer') + ': <input data-text="s' + i + '" autocomplete="off" value="' + esc(s.text['s' + i] || '') + '"' + (w ? '' : ' readonly') + '></label>' + (w ? '' : own(() => '<div class="ans">' + T('정답', 'Answer') + ' <mark>' + fmt(q.choices[q.answer]) + '</mark> · ' + fmt(q.explain) + '<label class="pt"><input type="checkbox" data-sa="' + i + '"' + (s.sa[i] ? ' checked' : '') + (done ? ' disabled' : '') + '> ' + T('내 답이 맞았어요 (모양이 달라도 값이 같으면 정답)', 'My answer is correct (equal values count, even in another form)') + '</label></div>')) + '</div>';
+      return '<div class="pq"><p class="stem"><b>' + no + '.</b> ' + fmt(q.q) + ' <span class="nb">' + marks(1) + ' ' + cat(q.cat) + '</span></p>' + shot(q) + '<label class="sa">' + T('답', 'Answer') + ': <input data-text="s' + i + '" autocomplete="off" value="' + esc(s.text['s' + i] || '') + '"' + (w ? '' : ' readonly') + '></label>' + (w ? '' : own(() => '<div class="ans">' + T('정답', 'Answer') + ' <mark>' + fmt(q.choices[q.answer]) + '</mark> · ' + fmt(q.explain) + '<label class="pt"><input type="checkbox" data-sa="' + i + '"' + (s.sa[i] ? ' checked' : '') + (done ? ' disabled' : '') + '> ' + T('내 답이 맞았어요 (모양이 달라도 값이 같으면 정답)', 'My answer is correct (equal values count, even in another form)') + '</label></div>')) + '</div>';
     }).join(''));
     /* 풀이 문제 하나. 부분이 여럿이면 (a) (b) (c) */
     const guide = (x, k, q) => {
@@ -495,7 +495,7 @@
         (app1 ? '' : '<div class="lvs" data-lv="' + k + '"><b>' + T('수준', 'Level') + '</b>' + MS.LEVELS.map((v, i) => '<button data-to="' + i + '" class="' + (got === i ? 'on' : '') + '"' + (done ? ' disabled' : '') + '><b>' + (i || 'R') + '</b><span>' + esc(P(v)) + '</span></button>').join('') + '</div>') + (q.key ? MS.moreFig(q.key, db.lang) : '') + '</div>');
     };
     const longHtml = (list, t, d) => (list.length ? PL(() => head(t, d, list) + list.map(q => {
-      const one = q.parts.length === 1, mk1 = x => marks(MS.partMarks(x)) + ' ' + cat(x.cat); no++;
+      const one = q.parts.length === 1, mk1 = x => '<span class="nb">' + marks(MS.partMarks(x)) + ' ' + cat(x.cat) + '</span>'; no++;
       return '<div class="pq long"><p class="stem"><b>' + no + '.</b> ' + fmt(q.q) + (one ? ' ' + mk1(q.parts[0]) : '') + '</p>' + (q.said ? '<p class="said">' + fmt(q.said) + '</p>' : '') + figure(q) + q.parts.map((x, j) => {
         k++;
         return (one ? '' : '<div class="sub"><p class="stem"><b>(' + 'abc'[j] + ')</b> ' + fmt(x.q) + ' ' + mk1(x) + '</p>') + area('l' + k, x.cat === 'C' ? 4 : x.pts.length + 3) + (w ? '' : guide(x, k, q)) + (one ? '' : '</div>');
