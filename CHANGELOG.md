@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.23.0 - 2026-12-27
+- 핵심 정리 카드에 선생님 음성 설명 추가: 칠판에 식을 한 줄씩 쓰며 까닭을 말로 풀어 줌 (중2 9단원 47장) / Key idea cards now have a spoken lesson that writes each step on a board and explains why (all 47 cards of Grade 8)
+
 ## v1.22.0 - 2026-12-27
 - 내 기록을 모험 일지로 새로 그림: 내 동물이 걷는 길, 일주일 꽃밭, 발자국 달력, 메달, 트로피 / My page is now an adventure log with a trail for your animal, a week garden, a stamp calendar, medals and trophies
 - 위쪽 메뉴를 모던한 선 아이콘으로, 내 기록의 제목 아이콘을 직접 그린 그림으로 바꿈 / modern line icons in the top menu and hand-drawn title icons on My page

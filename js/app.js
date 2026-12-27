@@ -169,10 +169,12 @@
     if (card === null) return '<section class="card concept"><h4>📚 ' + T('핵심 정리', 'Key ideas') + '</h4><p class="muted">' + T('카드를 누르면 한 페이지로 자세히 펼쳐져요.', 'Tap a card to open its full page.') + '</p>' + bars(listOf(n.topics.map((t, i) => [t.h, MS.keyFig(id, i, db.lang), P1 && P1[i].sum ? fmt(P1[i].sum) : '']), T('자세히 읽기', 'Read the page'))) + '</section>';
     const i = card, t = n.topics[i], p = P1 && P1[i], m = MS.more[id][i], ex = p ? p.ex : m.ex;
     const head = '<section class="card concept page"><h4><span class="num">' + (i + 1) + '</span>' + fmt(t.h) + '</h4>';
+    if (!MS.talks) MS.talkLoad();
+    const talk = (MS.talks[id] || [])[i], voice = talk ? '<div class="talk"><button class="primary wide" id="talk">🎧 ' + T('선생님 설명 듣기', 'Listen to the lesson') + ' <small>' + T('약 ' + MS.talk.mins(talk, 'ko') + '분', 'about ' + MS.talk.mins(talk, 'en') + ' min') + '</small></button><div class="tbox" hidden></div></div>' : '';
     const words = t.body.map(b => (b.f ? '<div class="pf">' : '<p>') + fmt(b.t) + (b.f ? '</div>' : '</p>')).join('');
     const main = p ? '<div class="hook"><b>🤔 ' + T('생각 열기', 'Think first') + '</b>' + p.hook.map(x => '<p>' + fmt(x) + '</p>').join('') + '</div><h5 class="ph">' + T('한눈에 보기', 'At a glance') + '</h5>' + MS.keyFig(id, i, db.lang) + words + p.body.map(block).join('') :
       MS.keyFig(id, i, db.lang) + words + '<ul class="pts">' + m.pts.map(x => '<li>' + fmt(x) + '</li>').join('') + '</ul>';
-    return bars(head + main + '<h5 class="ph">✏️ ' + T('예제로 익히기', 'Worked examples') + '</h5><p class="muted">' + T('먼저 연습장에 풀어 보고 풀이를 열어요.', 'Try each one on paper before opening the solution.') + '</p>' + ex.map((e, k) => sample(e, k, ex.length)).join('') +
+    return bars(head + voice + main + '<h5 class="ph">✏️ ' + T('예제로 익히기', 'Worked examples') + '</h5><p class="muted">' + T('먼저 연습장에 풀어 보고 풀이를 열어요.', 'Try each one on paper before opening the solution.') + '</p>' + ex.map((e, k) => sample(e, k, ex.length)).join('') +
       (p ? '<h5 class="ph">⚠️ ' + T('이런 실수 조심!', 'Watch out!') + '</h5>' + p.bad.map(([x, o]) => '<div class="badok"><p>❌ ' + fmt(x) + '</p><p>⭕ ' + fmt(o) + '</p></div>').join('') + '<h5 class="ph">🙋 ' + T('스스로 확인', 'Check yourself') + '</h5>' + p.quiz.map(([q, a]) => '<details class="self"><summary>' + fmt(q) + '</summary><p>👉 ' + fmt(a) + '</p></details>').join('') + '<div class="sum">📌 ' + fmt(p.sum) + '</div>' : '') + '</section>');
   };
   const words = s => '<details><summary>' + T('말로 읽기', 'Read it in words') + '</summary>' + s + '</details>';
@@ -254,7 +256,7 @@
 
     app.innerHTML = '<a href="#/" class="back">← ' + T('단원 목록', 'All units') + '</a><div class="unithead">' + A.icon(id) + '<div><small>' + (isOn() ? esc(MS.ontario.filter(c => (gradeTab > 7 ? c.g === gradeTab : c.g < 8) && c.units.some(x => x[0] === id)).map(c => c.code || P(c.name)).join(' → ')) : gname(u.grade) + ' · ' + esc(P(u.course))) + '</small><h2>' + esc(P(u.title)) + '</h2>' + caBadge(id, true) + '<span class="stars">' + stars(id) + '</span></div></div>' +
       '<div class="tabs">' + tabs.map(([k, i, n]) => '<button data-tab="' + k + '" class="' + (k === unitTab ? 'on' : '') + '">' + i + ' ' + n + '</button>').join('') + '</div>' + body;
-    tocOn();
+    tocOn(); talkOn(id);
     app.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { unitTab = b.dataset.tab; bankLv = null; unitView(id); });
     const back = '#/unit/' + id, on = (e, f) => { const el = document.getElementById(e); if (el) el.onclick = f; };
     app.querySelectorAll('[data-level]').forEach(b => b.onclick = () => { const l = +b.dataset.level; start(makeSet(id, l, 6), { title: MS.types[id][l].name, back, again: () => makeSet(id, l, 6) }); });
@@ -590,8 +592,13 @@
     document.getElementById('reset').onclick = () => { if (confirm(T('정말 지울까요?', 'Delete all records?'))) { db.users[db.cur].data = fresh(); save(); route(); } };
   }
 
+  function talkOn(id) {
+    const b = document.getElementById('talk'); if (!b) return;
+    b.onclick = () => { const box = app.querySelector('.tbox'); b.hidden = true; box.hidden = false; MS.talk.open(box, MS.talks[id][card], MS.keyFig(id, card, db.lang), db.lang, T, x => bars(fmt(x))); };
+  }
   function route() {
     header();
+    MS.talk.stop();
     const [, page, arg] = (location.hash || '#/').split('/');
     if (page !== 'play') { stop(); session = null; }
     ({ unit: () => unitView(arg), mock, wrong, progress, play }[page] || home)();
