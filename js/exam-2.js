@@ -128,7 +128,7 @@ A 이차방정식 x^2 − 4x + 1 = 0 의 두 근을 α, β라 합니다. 근을 
 + {1|α} + {1|β} = {α + β|αβ} = 4
 T 모든 실수 x에 대하여 x^2 + 2kx + k + 6 > 0 이 되는 실수 k의 값의 범위를 구하세요. // Find all real k for which x^2 + 2kx + k + 6 > 0 for every real x.
 + 아래로 볼록하므로 x축과 만나지 않아야 한다 // The parabola opens up, so it must not touch the x-axis
-+ {D|4} = k^2 − (k + 6) < 0
++ D = (2k)^2 − 4(k + 6) = 4(k^2 − k − 6) < 0
 + (k − 3)(k + 2) < 0
 + −2 < k < 3
 @h1u3

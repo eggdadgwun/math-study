@@ -270,14 +270,14 @@ $ b = 2b′ → {D|4} = b′^2 − ac
 > D = 9 - 20 = -11
 > 서로 다른 두 허근 || two different complex roots
 ? x^2 + 4x + k = 0 이 실근을 가질 k의 범위는? // For which k has x^2 + 4x + k = 0 real roots?
-> {D|4} = 4 - k ≥ 0 :: 중근도 포함하므로 ≥ // ≥, as a double root counts
+> D = 4^2 - 4k = 16 - 4k ≥ 0 :: 중근도 포함하므로 ≥ // ≥, as a double root counts
 > k ≤ 4
 ? x^2 + 2kx + k + 2 = 0 이 중근을 갖는 k는? // For which k has x^2 + 2kx + k + 2 = 0 a double root?
-> {D|4} = k^2 - (k + 2) = 0
+> D = (2k)^2 - 4(k + 2) = 4(k^2 - k - 2) = 0
 > (k - 2)(k + 1) = 0
 > k = 2, -1
 ? 모든 실수 k에 대해 x^2 + 2(k + a)x + k^2 + 4k + b = 0 이 중근을 가질 때 a, b는? // x^2 + 2(k + a)x + k^2 + 4k + b = 0 has a double root for every real k. Find a and b.
-> {D|4} = (k + a)^2 - (k^2 + 4k + b) = 0
+> D = 4(k + a)^2 - 4(k^2 + 4k + b) = 0 :: 양변을 4로 나누고 정리하면 아래 식 // Divide by 4 and tidy up to get the next line
 > (2a - 4)k + a^2 - b = 0 :: 모든 k에서 참 → 항등식 // True for all k → an identity
 > a = 2, b = 4
 ! 실근을 가지면 D > 0 :: 중근도 실근이므로 D ≥ 0 // Real roots mean D > 0 :: Include the double root: D ≥ 0
@@ -338,7 +338,7 @@ $ x^2 − 1 = x + 1 → x^2 − x − 2 = 0
 > x = 2, -1
 > (2, 3), (-1, 0) :: 직선의 식에 넣는 것이 쉽다 // Easiest in the line
 ? y = x^2 + 2x + k 가 x축에 접할 때 k는? // y = x^2 + 2x + k touches the x-axis. Find k.
-> {D|4} = 1 - k = 0 :: 접하면 중근 // Tangent means a double root
+> D = 2^2 - 4k = 4 - 4k = 0 :: 접하면 중근 // Tangent means a double root
 > k = 1
 ? −1 ≤ x ≤ 3 에서 y = x^2 − 4x + 1 의 최댓값과 최솟값은? // Find the maximum and minimum of y = x^2 − 4x + 1 for −1 ≤ x ≤ 3.
 > y = (x - 2)^2 - 3 :: 꼭짓점 x = 2 는 범위 안 // The vertex x = 2 is inside
@@ -346,7 +346,7 @@ $ x^2 − 1 = x + 1 → x^2 − x − 2 = 0
 > 최댓값 6, 최솟값 -3 || maximum 6, minimum -3
 ? 직선 y = x + k 가 y = x^2 − 3x + 5 와 만나지 않는 k의 범위는? // For which k does y = x + k miss y = x^2 − 3x + 5?
 > x^2 - 4x + 5 - k = 0
-> {D|4} = 4 - (5 - k) = k - 1 < 0
+> D = (-4)^2 - 4(5 - k) = 4k - 4 < 0
 > k < 1
 ! 양 끝만 넣어 최솟값을 구한다 :: 꼭짓점이 범위 안이면 꼭 넣는다 // Check only the ends :: Include the vertex if it lies inside
 ! 교점을 x = 2, −1 로만 답한다 :: 점이므로 y좌표도 구한다 // Give only x = 2, −1 :: A point needs y too
@@ -374,7 +374,7 @@ $ x^2 − 1 = x + 1 → x^2 − x − 2 = 0
 > x ≤ 1 또는 x ≥ 3 || x ≤ 1 or x ≥ 3
 ? 모든 x에 대해 x^2 + 2x + k > 0 일 때 k의 범위는? // For which k is x^2 + 2x + k > 0 for all x?
 > 그래프가 x축 위에 떠 있다 → D < 0 || the graph floats above the axis → D < 0
-> {D|4} = 1 - k < 0
+> D = 2^2 - 4k = 4 - 4k < 0
 > k > 1
 ? x^2 + ax + b < 0 의 해가 −1 < x < 4 일 때 a, b는? // The solution of x^2 + ax + b < 0 is −1 < x < 4. Find a and b.
 > (x + 1)(x - 4) < 0 :: 해의 양 끝이 근 // The ends are the roots

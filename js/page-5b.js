@@ -350,7 +350,7 @@ $ f′ > 0 → 증가,  f′ < 0 → 감소 // f′ > 0 → increasing,  f′ < 
 > 앞뒤 모두 + → 아니다 || + on both sides → No
 ? f(x) = x^3 + ax^2 + 3x 가 항상 증가할 a의 범위는? // For which a is f(x) = x^3 + ax^2 + 3x always increasing?
 > 3x^2 + 2ax + 3 ≥ 0 (모든 x) || 3x^2 + 2ax + 3 ≥ 0 (all x)
-> {D|4} = a^2 - 9 ≤ 0
+> D = (2a)^2 - 4 × 3 × 3 = 4a^2 - 36 ≤ 0
 > -3 ≤ a ≤ 3
 ? 방정식 x^3 − 3x = k 가 서로 다른 세 실근을 가질 k의 범위는? // For which k has x^3 − 3x = k three different real roots?
 > y = x^3 − 3x 와 가로선 y = k 가 세 번 만나야 한다 || y = x^3 − 3x must meet the line y = k three times

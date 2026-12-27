@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.19.3 - 2026-12-27
+- 모범 풀이의 D/4 계산을 캐나다 학교에서 쓰는 D = b² − 4ac로 바꿈 / model solutions now use D = b² − 4ac instead of the D/4 shortcut
+
 ## v1.19.2 - 2026-12-27
 - 시험지를 인쇄하면 공식표를 접어 두어도 항상 나옴 / the formula sheet is now always printed, even when folded on screen
 
