@@ -387,8 +387,8 @@ $ 6 ÷ (−{2|3}) = 6 × (−{3|2}) = −9
 # 계산 순서와 분배법칙
 ~ 양말을 신고 신발을 신는 것과 신발을 신고 양말을 신는 것. 순서가 바뀌면 큰일 나지요? 계산도 마찬가지예요. 2 + 3 × 4 를 앞에서부터 하면 20이지만, 바른 답은 14예요. // Socks then shoes, or shoes then socks? Order matters! It is the same in calculations. Going left to right 2 + 3 × 4 gives 20, but the right answer is 14.
 = 모두가 지키는 순서 // The order everyone follows
-- 거듭제곱을 먼저 계산해요. // Powers first.
-- 괄호를 안쪽부터 풀어요. (소괄호 → 중괄호 → 대괄호) // Then brackets, from the inside out.
+- 괄호를 안쪽부터 풀어요. (소괄호 → 중괄호 → 대괄호) // Brackets first, from the inside out.
+- 거듭제곱을 계산해요. (1 + 2)^2 은 괄호를 먼저 풀어 3^2 = 9 예요. // Then powers. For (1 + 2)^2 do the bracket first: 3^2 = 9.
 - 곱셈과 나눗셈을 왼쪽부터 해요. // Then × and ÷, left to right.
 - 덧셈과 뺄셈을 왼쪽부터 해요. // Then + and −, left to right.
 + 왜 곱셈이 덧셈보다 먼저일까요? 2 + 3 × 4 는 "낱개 2개와 4개들이 3봉지"예요. 봉지를 먼저 풀어 12개로 만든 뒤 낱개를 더해야 맞지요. // Why × before +? 2 + 3 × 4 means “2 loose candies and 3 bags of 4”. Open the bags first to get 12, then add the loose ones.
@@ -424,7 +424,7 @@ $ 37 × 6 + 37 × 4 = 37 × (6 + 4) = 370
 & 6 + 12 ÷ 3 은? :: 6 + 4 = 10 // 6 + 12 ÷ 3? :: 6 + 4 = 10
 & 1.7 × 13 − 1.7 × 3 은? :: 1.7 × 10 = 17 // 1.7 × 13 − 1.7 × 3? :: 1.7 × 10 = 17
 & −(4 − 9) 는? :: −(−5) = 5 // −(4 − 9)? :: −(−5) = 5
-* 거듭제곱 → 괄호 → ×÷ → +−. 괄호 앞의 수는 모두에게 나누어 준다. // Powers → brackets → ×÷ → +−. The number in front of a bracket goes to everyone inside.`;
+* 괄호 → 거듭제곱 → ×÷ → +−. 괄호 앞의 수는 모두에게 나누어 준다. // Brackets → powers → ×÷ → +−. The number in front of a bracket goes to everyone inside.`;
 
   W.g1u3 = `
 # 곱셈·나눗셈 기호 생략

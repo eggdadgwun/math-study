@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.21.3 - 2026-12-27
+- 모든 단원의 개념·핵심 정리·유도·예제·실수·OX·문제 그림을 다시 확인하고, 식과 다르게 그려졌거나 글자가 빠진 그림을 고침 / checked the concept, key-idea, derivation, example, mistake, true/false and question pictures in every unit and fixed those that did not match their formula or missed a label
+- 계산 순서를 괄호 → 거듭제곱 → ×÷ → +− 로 바로잡음 / order of operations now starts with brackets, then powers
+
 ## v1.21.2 - 2026-12-27
 - 라디안 그림과 설명을 고침: 반 바퀴의 호는 πr이고, 반지름으로 나눈 비율이 π라는 것을 보여 줌 / radian picture and notes now show that half a turn has arc πr, and the ratio arc ÷ radius is π
 

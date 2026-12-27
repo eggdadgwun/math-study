@@ -127,7 +127,7 @@
 > −2^4 = −16 : 2만 4번 곱함 // −2^4 = −16: only the 2 is raised
 > 서로 다르다 // They are different
 # 계산 순서와 분배법칙
-+ 거듭제곱 → 괄호 → 곱셈·나눗셈 → 덧셈·뺄셈 순서로 해요. // Order: powers, brackets, × and ÷, then + and −.
++ 괄호 → 거듭제곱 → 곱셈·나눗셈 → 덧셈·뺄셈 순서로 해요. // Order: brackets, powers, × and ÷, then + and −.
 + 분배법칙을 쓰면 100에 가까운 수의 곱셈이 쉬워져요. // The distributive law makes multiplying numbers near 100 easy.
 ? 5 − 3 × (−2) 를 계산하세요. // Work out 5 − 3 × (−2).
 > 곱셈 먼저: 3 × (−2) = −6 // Multiply first: 3 × (−2) = −6

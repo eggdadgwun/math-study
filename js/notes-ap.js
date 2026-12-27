@@ -260,7 +260,7 @@ o x^3 의 계수가 2이면 f‴(0) = 12 이다. // If the x^3 coefficient is 2,
 
   Object.assign(MS.comic, {
     ap1: [['🎡', 'x^2 + y^2 = 25', '대관람차 위의 점 (3, 4).', 'A point (3, 4) on a big wheel.'], ['🏷️', '2x + 2y y′ = 0', 'y에는 y′ 스티커!', 'Each y gets a y′ sticker!'], ['🔧', 'y′ = −{x|y}', 'y′ 만 남겨요.', 'Leave y′ alone.'], ['🎉', 'y′ = −{3|4}', '그 자리의 기울기!', 'The slope right there!']],
-    ap2: [['🎈', 'A = πr^2', '동그란 풍선이 커져요.', 'A round balloon grows.'], ['⏱️', '{dA|dt} = 2πr {dr|dt}', '시간으로 미분!', 'Differentiate in time!'], ['📏', 'r = 5, {dr|dt} = 2', '이제 숫자를 넣어요.', 'Now put the numbers in.'], ['🎉', '20π', '넓이가 커지는 빠르기!', 'How fast the area grows!']],
+    ap2: [['🌊', 'A = πr^2', '동그란 물결이 커져요.', 'A round ripple grows.'], ['⏱️', '{dA|dt} = 2πr {dr|dt}', '시간으로 미분!', 'Differentiate in time!'], ['📏', 'r = 5, {dr|dt} = 2', '이제 숫자를 넣어요.', 'Now put the numbers in.'], ['🎉', '20π', '넓이가 커지는 빠르기!', 'How fast the area grows!']],
     ap3: [['🐰', 'y′ = ky', '많을수록 빨리 늘어요.', 'More rabbits, faster growth.'], ['🧺', '{1|y} dy = k dt', 'y는 y끼리, t는 t끼리.', 'y with y, t with t.'], ['∫', 'ln y = kt + C', '양쪽을 적분!', 'Integrate both sides!'], ['🎉', 'y = Ae^(kt)', '언제나 e의 거듭제곱!', 'Always a power of e!']],
     ap4: [['🏺', 'y = √(x)', '물레에 곡선을 올려요.', 'Put a curve on the wheel.'], ['🌀', 'r = √(x)', '빙글 돌리면 둥근 단면!', 'Spin: every slice is a circle!'], ['🪙', 'πr^2 = πx', '얇은 동전 하나의 넓이.', 'Area of one thin coin.'], ['🎉', 'π ∫[0, 4] x dx = 8π', '동전을 모두 쌓아요!', 'Stack all the coins!']],
     ap5: [['🧱', '{1|x(x + 1)}', '붙어 있는 레고.', 'Two Lego pieces stuck together.'], ['✂️', '{1|x} − {1|x + 1}', '두 조각으로 톡!', 'Snap them apart!'], ['∫', 'ln x − ln (x + 1)', '각각 적분해요.', 'Integrate each one.'], ['🎉', 'ln {x|x + 1} + C', '빼기는 나누기로!', 'Subtracting becomes dividing!']],

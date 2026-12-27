@@ -50,14 +50,14 @@ x 1은 소수이다. → 약수가 1개뿐입니다. // 1 is prime. → It has o
 음수가 짝수 개면 곱은 +, 홀수 개면 −입니다. 나눗셈은 역수를 곱합니다. // An even number of negatives gives +, an odd number gives −. To divide, multiply by the reciprocal.
 = (-2) × (-3) × (-4) = -24, 6 ÷ (-{2|3}) = 6 × (-{3|2}) = -9
 # 계산 순서와 분배법칙 // Order and the distributive law
-거듭제곱 → 괄호 → 곱셈·나눗셈 → 덧셈·뺄셈 순서입니다. 분배법칙을 쓰면 계산이 쉬워질 때가 많습니다. // Powers → brackets → × ÷ → + −. The distributive law often makes the work easier.
+괄호 → 거듭제곱 → 곱셈·나눗셈 → 덧셈·뺄셈 순서입니다. 분배법칙을 쓰면 계산이 쉬워질 때가 많습니다. // Brackets → powers → × ÷ → + −. The distributive law often makes the work easier.
 = a × (b + c) = a × b + a × c
 ? 계산하세요: {1|2} - {2|3} + {1|4} // Calculate {1|2} - {2|3} + {1|4}
 > 분모 2, 3, 4의 최소공배수 12로 통분합니다. // The common denominator of 2, 3, 4 is 12.
 > {6|12} - {8|12} + {3|12} = {1|12}
 ? 계산하세요: (-3)^2 - 12 ÷ (2 - 5) // Calculate (-3)^2 - 12 ÷ (2 - 5)
-> 거듭제곱 먼저: (-3)^2 = 9 // Power first: (-3)^2 = 9
-> 괄호: 2 - 5 = -3 // Bracket: 2 - 5 = -3
+> 괄호 먼저: 2 - 5 = -3 // Bracket first: 2 - 5 = -3
+> 거듭제곱: (-3)^2 = 9 // Power: (-3)^2 = 9
 > 9 - 12 ÷ (-3) = 9 + 4 = 13
 ! -3^2 을 9로 계산하기 → 3만 제곱하므로 -9 입니다. (-3)^2 이 9입니다. // Taking -3^2 as 9. Only the 3 is squared, so it is -9; (-3)^2 is 9.
 ! 나눗셈에서 순서 바꾸기 → 12 ÷ 3 과 3 ÷ 12 는 다릅니다. // Swapping a division. 12 ÷ 3 is not 3 ÷ 12.

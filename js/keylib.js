@@ -5,11 +5,11 @@
   let en = false, boxes = [];
   const n1 = v => (+v).toFixed(1), say = s => { const p = String(s).split('//'); return (en && p[1] !== undefined ? p[1] : p[0]).trim(); };
   const xml = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-  const cw = ch => (ch >= '\u0300' && ch < '\u0370' ? 0 : ch > '\u2fff' ? 0.92 : /[\u{1F000}-\u{1FFFF}⭕❌]/u.test(ch) ? 1.25 : /[→←↔⇒∞Σ∫]/.test(ch) ? 0.95 : /[ ]/.test(ch) ? 0.27 : /[ijl.,:;|!'()[\]·∣′]/.test(ch) ? 0.33 : /[ftr1]/.test(ch) ? 0.45 : /[mwMW]/.test(ch) ? 0.88 : /[A-Z+−=×÷<>≤≥≠±△∠⊂∪∩∈%]/.test(ch) ? 0.68 : 0.58);
+  const cw = ch => (ch >= '\u0300' && ch < '\u0370' ? 0 : ch > '\u2fff' ? 0.92 : /[\u{1F000}-\u{1FFFF}⭕❌]/u.test(ch) ? 1.25 : /[→←↔⇒∞Σ∫]/.test(ch) ? 0.95 : /[ ]/.test(ch) ? 0.27 : /[ijl.,:;|!'()[\]·∣′]/.test(ch) ? 0.33 : /[ftr1]/.test(ch) ? 0.45 : /[MW]/.test(ch) ? 0.96 : /[mw]/.test(ch) ? 0.88 : /[HNQOGDU]/.test(ch) ? 0.77 : /[A-Z+−=×÷<>≤≥≠±△∠⊂∪∩∈%]/.test(ch) ? 0.68 : 0.58);
   /* 수식 배치: 글자 폭을 어림한 뒤 textLength 로 맞추므로 글꼴이 달라도 겹치지 않음 */
   const lay = (s, z) => {
     const out = []; let w = 0, up = z * 0.8, dn = z * 0.25;
-    const run = (str, dy, k) => { const L = [...str].reduce((a, c) => a + cw(c), 0) * z * k; out.push([w, (x, y, col) => '<text x="' + n1(x) + '" y="' + n1(y + dy) + '" font-size="' + n1(z * k) + '" fill="' + col + '"' + (str.trim().length > 1 ? ' textLength="' + n1(L) + '" lengthAdjust="spacingAndGlyphs"' : '') + ' xml:space="preserve">' + xml(str.replace(/∣/g, '|')) + '</text>']); w += L; };
+    const run = (str, dy, k) => { const L = [...str].reduce((a, c) => a + cw(c), 0) * z * k; out.push([w, (x, y, col) => '<text x="' + n1(x) + '" y="' + n1(y + dy) + '" font-size="' + n1(z * k) + '" fill="' + col + '"' + (str.trim().length > 1 || /[A-HJ-Z]/.test(str) ? ' textLength="' + n1(L) + '" lengthAdjust="spacingAndGlyphs"' : '') + ' xml:space="preserve">' + xml(str.replace(/∣/g, '|')) + '</text>']); w += L; };
     const put = (g, dx, dy) => out.push([w + dx, (x, y, col) => g.draw(x, y + dy, col)]);
     for (const m of s.replace(/(^|[^\w)])-(?=[\d\w√({])/g, '$1−').replace(/ - /g, ' − ').matchAll(/\^\(([^()]*)\)|\^([-−]?\d+|[a-zA-Z′])|_\(([^()]*)\)|_([a-zA-Z0-9])|\{([^{}|]+)\|([^{}|]+)\}|√\(((?:[^()]|\([^()]*\))*)\)|[^\^_{√]+|./gu)) {
       if (m[1] || m[2]) { run(m[1] || m[2], -z * 0.4, 0.68); up = Math.max(up, z * 0.95); }
