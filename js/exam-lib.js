@@ -2,21 +2,21 @@
    문제 글(EXAM_TEXT, exam-1.js ~, task-1.js ~): @단원 (또는 "@단원 묶음이름" = 그 과목 전용, exam-gen.js 의 examTag)
      A 적용   T 사고   C 의사소통   R 여러 부분 과제의 상황   ?A ?T ?C 그 과제의 (a) (b) (c)   ~ 그림(more-lib.js 의 그림 말)   + 풀이 한 단계 또는 살펴볼 점
    문제와 풀이는 "한국어 // English". 두 말이 같으면 한 번만 씀.
+   서술형 연습(WRITE_TEXT, write-*.js)은 단원마다 10문제. 문제마다 첫 줄에 = 제목. 시험지에는 섞지 않음
    채점: 객관식·단답형 1점, 적용은 단계마다 1점, 사고와 의사소통은 성취 수준 1~4 (온타리오 성취도 표)
    근거: 2026년 9월 Growing Success 개정(10~12학년 수학은 필답 기말고사, 9학년은 EQAO 평가), 성취도 네 영역을 고르게 묻기, 갈래별로 묶기 */
 (function (G) {
   const MS = G.MS, L = MS.L, unit = id => MS.units.find(u => u.id === id);
   const two = s => { const p = s.split(' // '); return L(p[0].trim(), (p[1] === undefined ? p[0] : p[1]).trim()); };
 
-  let own = null;
-  const load = () => {
-    if (own) return own;
-    own = {}; let u, id, q, at;
-    (G.EXAM_TEXT || []).join('\n').split('\n').forEach(line => {
+  const read = (text, solo) => {
+    const own = {}; let u, id, q, at, name;
+    (text || []).join('\n').split('\n').forEach(line => {
       line = line.trim(); if (!line) return;
       const c = line[0], r = line.slice(1).trim();
       if (c === '@') { id = r.split(' ')[0]; if (!unit(id)) throw new Error('exam: no unit ' + r); u = r; own[u] = own[u] || []; }
-      else if ('ATCR'.includes(c)) { q = { id: u.replace(' ', '-') + (c === 'R' ? ':r' : ':e') + own[u].length, unit: id, cat: c, q: two(r), fig: '', parts: [] }; at = null; if (c !== 'R') q.parts.push(at = { cat: c, pts: [] }); own[u].push(q); }
+      else if (c === '=' && solo) name = two(r);
+      else if ('ATCR'.includes(c)) { q = { id: u.replace(' ', '-') + (solo ? ':w' : c === 'R' ? ':r' : ':e') + own[u].length, unit: id, cat: c, q: two(r), fig: '', parts: [] }; at = null; if (solo) q.name = name; if (c !== 'R') q.parts.push(at = { cat: c, pts: [] }); own[u].push(q); }
       else if (c === '?') q.parts.push(at = { cat: r[0], q: two(r.slice(1)), pts: [] });
       else if (c === '~') q.fig = r;
       else if (c === '+') at.pts.push(two(r));
@@ -24,7 +24,13 @@
     });
     return own;
   };
+  let own = null, solo = null;
+  const load = () => own || (own = read(G.EXAM_TEXT));
   MS.examTasks = id => load()[id] || [];
+  /* 서술형 연습 10문제. 과목에서 안 배우는 내용이면 far */
+  MS.written = id => (solo || (solo = read(G.WRITE_TEXT, true)))[id] || [];
+  MS.writtenFar = (course, q) => MS.examOut(course, q.unit, asks(q));
+  const MIN = { A: 8, C: 8, T: 10, R: 20 };
   const asks = q => [q.q, ...q.parts.map(p => p.q)].filter(Boolean).map(v => v.en).join(' ') + (q.said ? ' ' + q.said.en + ' ' + q.topic : '');
   /* 과목에 맞는 과제: 그 과목 전용 묶음이 먼저, 과목에서 안 배우는 것은 뺌 */
   const fits = (course, id) => {
@@ -72,7 +78,7 @@
   /* 9학년(MTH1W) 기말고사는 EQAO 평가처럼: 27문항씩 두 부분, 모두 고르는 문제, 지식·적용·사고만 */
   const EQAO = { eqao: true, minutes: 120, mc: [54, 0], sa: [0, 0], A: 0, C: 0, T: 0, R: 0 }, HALF = [[9, 1], [8, 1], [7, 1]];
   const band = g => (g <= 2 ? 0 : g <= 4 ? 1 : 2);
-  MS.examPlan = (type, g, course) => (type === 'final' && course === 'MTH1W' ? EQAO : PLAN[type][band(g)]);
+  MS.examPlan = (type, g, course) => (type === 'solo' ? {} : type === 'final' && course === 'MTH1W' ? EQAO : PLAN[type][band(g)]);
   /* 중간고사는 과목의 앞쪽 절반, 기말고사는 전체 */
   MS.examUnits = (type, ids) => (type === 'mid' ? ids.slice(0, Math.max(1, Math.ceil(ids.length / 2))) : ids);
 
@@ -125,7 +131,10 @@
   };
   const cache = {}, hash = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 2147483000, 17) + 1;
   MS.PAPERS = { unit: 2, essay: 2, mid: 10, final: 10 };
+  /* 서술형 연습: n 번째 문제 하나. n 이 10 이면 열 문제 모두 (인쇄용) */
+  const soloPaper = spec => { const all = MS.written(spec.code), list = JSON.parse(JSON.stringify(spec.n < all.length ? [all[spec.n]] : all)); list.forEach(q => { q.strand = MS.examStrand(spec.course || '', q); }); return { minutes: list.reduce((s, q) => s + MIN[q.cat], 0), mc: [], sa: [], long: list }; };
   MS.examPaper = spec => {
+    if (spec.type === 'solo') return soloPaper(spec);
     if (spec.n === undefined || spec.n === null) return JSON.parse(JSON.stringify(make(spec, new Set())));
     const key = spec.type + '|' + spec.code + '|' + (spec.course || '');
     if (!cache[key]) {

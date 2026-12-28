@@ -267,7 +267,7 @@
       return '<button class="card type l' + l + '" data-level="' + l + '"><span class="num">' + T('유형 0', 'Type 0') + (l + 1) + '</span><span class="diff">' + T(...LEVELS[l]) + ' ' + '●'.repeat(l + 1) + '○'.repeat(2 - l) + '</span><strong>' + esc(P(ty.name)) + (mastered(id + ':' + l) ? ' ⭐' : '') + '</strong><span class="tip">💡 ' + fmt(ty.tip) + '</span><small>' +
         (s ? T('정답률 ', 'Accuracy ') + Math.round(100 * s.right / s.total) + '%' : T('아직 안 풀었어요', 'Not started')) + (ai ? ' · AI ' + ai : '') + ' · 📚 ' + (me().solved[id + ':' + l] || []).length + '/100</small></button><div class="actions under"><button data-bank="' + l + '">📚 ' + T('100문제 문제은행', '100-question bank') + '</button></div>';
     }).join('');
-    if (unitTab === 'essay') body = '<section class="card center">' + A.raccoon('think') + '<h4>' + T('풀이 과정을 직접 써 보세요', 'Write out your solution') + '</h4><p>' + T('온타리오 학교의 과제처럼 한 상황을 (a) 계산하고 (b) 스스로 방법을 찾고 (c) 말로 설명해요. 다 쓰면 채점 기준을 보고 성취 수준 1~4를 매겨요.', 'Work through one situation like an Ontario school task: (a) apply, (b) choose your own strategy, (c) explain. Then mark it with the guide and Levels 1–4.') + '</p><p>' + about('essay', unitSpec(id, '').g) + '</p><div class="sets">' + forms(Object.assign(unitSpec(id, ''), { type: 'essay' })) + '</div></section>';
+    if (unitTab === 'essay') body = soloList(id) + '<section class="card center">' + A.raccoon('think') + '<h4>' + T('시간을 재고 푸는 서술형 시험', 'Timed written task') + '</h4><p>' + T('온타리오 학교의 과제처럼 한 상황을 (a) 계산하고 (b) 스스로 방법을 찾고 (c) 말로 설명해요. 다 쓰면 채점 기준을 보고 성취 수준 1~4를 매겨요.', 'Work through one situation like an Ontario school task: (a) apply, (b) choose your own strategy, (c) explain. Then mark it with the guide and Levels 1–4.') + '</p><p>' + about('essay', unitSpec(id, '').g) + '</p><div class="sets">' + forms(Object.assign(unitSpec(id, ''), { type: 'essay' })) + '</div></section>';
     if (unitTab === 'final') body = '<section class="card center">' + A.trophy(info.best >= 90 ? 3 : info.best >= 75 ? 2 : info.best >= 60 ? 1 : 0) + '<h4>' + T('단원 마무리 평가', 'Unit test') + '</h4><p>' + T('학교 단원 시험처럼 풀어요. ', 'Just like a school unit test. ') + about('unit', unitSpec(id, '').g) + T(' · 인쇄 가능', ' · printable') + '</p>' + (info.best !== undefined ? '<p>' + T('최고 점수', 'Best score') + ': <b>' + info.best + '</b></p>' : '') + '<div class="sets">' + forms(unitSpec(id, '')) + '</div></section>';
 
     app.innerHTML = '<a href="#/" class="back">← ' + T('단원 목록', 'All units') + '</a><div class="unithead">' + A.icon(id) + '<div><small>' + (isOn() ? esc(MS.ontario.filter(c => (gradeTab > 7 ? c.g === gradeTab : c.g < 8) && c.units.some(x => x[0] === id)).map(c => c.code || P(c.name)).join(' → ')) : gname(u.grade) + ' · ' + esc(P(u.course))) + '</small><h2>' + esc(P(u.title)) + '</h2>' + caBadge(id, true) + '<span class="stars">' + stars(id) + '</span></div></div>' +
@@ -297,6 +297,7 @@
     });
     on('check', () => { mark(id, 'c', 1); start(makeSet(id, 0, 3), { title: MS.L('개념 확인', 'Quick check'), back, again: () => makeSet(id, 0, 3) }); });
     app.querySelectorAll('[data-paper]').forEach(b => b.onclick = () => startPaper(Object.assign(unitSpec(id, b.dataset.paper), { type: unitTab === 'essay' ? 'essay' : 'unit' }), back));
+    app.querySelectorAll('[data-solo]').forEach(b => b.onclick = () => startPaper(Object.assign(unitSpec(id, b.dataset.solo), { type: 'solo' }), back));
     if (unitTab === 'final' || unitTab === 'essay') resumeBox(back);
   }
 
@@ -392,7 +393,7 @@
   }
 
   /* ---------- 시험지: 단원 시험, 중간고사, 기말고사 / unit tests, midterms, finals ---------- */
-  const ABCD = ['A', 'B', 'C', 'D'], KATC = ['K', 'A', 'T', 'C'], TYPE = { unit: MS.L('단원 시험', 'Unit Test'), essay: MS.L('서술형', 'Written Task'), eqao: MS.L('기말 (EQAO 평가 방식)', 'Final (EQAO style)'), mid: MS.L('중간고사', 'Midterm Exam'), final: MS.L('기말고사', 'Final Exam') };
+  const ABCD = ['A', 'B', 'C', 'D'], KATC = ['K', 'A', 'T', 'C'], TYPE = { unit: MS.L('단원 시험', 'Unit Test'), essay: MS.L('서술형', 'Written Task'), solo: MS.L('서술형 연습', 'Written Practice'), eqao: MS.L('기말 (EQAO 평가 방식)', 'Final (EQAO style)'), mid: MS.L('중간고사', 'Midterm Exam'), final: MS.L('기말고사', 'Final Exam') };
   /* 시험지는 앱의 말과 따로 고름. f 를 그 말로 실행 */
   const within = (lang, f) => { const was = db.lang; db.lang = lang || was; try { return f(); } finally { db.lang = was; } };
   const total = p => Object.values(MS.paperMarks(p)).reduce((a, b) => a + b, 0);
@@ -407,6 +408,14 @@
   };
   const mk = (s, n, label) => { const b = n === '' ? undefined : bestOf(Object.assign({}, s, { n: +n })); return '<button data-paper="' + n + '"' + (b >= 80 ? ' class="full"' : '') + '><b>' + label + '</b><small>' + (n === '' ? T('랜덤', 'Random') : b === undefined ? T('도전!', 'Try it!') : (b >= 80 ? '⭐ ' : '') + T('최고 ', 'Best ') + b + '%') + '</small></button>'; };
   const forms = s => Array.from({ length: MS.PAPERS[s.type] }, (_, n) => mk(s, String(n), T((n + 1) + '회', 'Form ' + 'ABCDEFGHIJ'[n]))).join('') + mk(s, '', '🎲');
+  /* 서술형 연습 10문제: 하나씩 골라 풀고 채점 */
+  const soloList = id => {
+    const all = MS.written(id); if (!all.length) return '';
+    const s = Object.assign(unitSpec(id, 0), { type: 'solo' }), done = all.filter((_, n) => bestOf(Object.assign({}, s, { n })) >= 80).length;
+    return '<section class="card solo"><h4>📝 ' + T('서술형 연습 10문제', '10 written problems') + ' <small>⭐ ' + done + ' / ' + all.length + '</small></h4><p class="muted">' + T('하나씩 골라 풀이를 모두 쓰고, 모범 풀이를 보며 스스로 채점해요. 뒤로 갈수록 어려워요.', 'Pick one, write a full solution, then mark it with the model answer. They get harder as you go.') + '</p>' +
+      '<div class="list">' + all.map((q, n) => { const b = bestOf(Object.assign({}, s, { n })); return '<button data-solo="' + n + '"' + (b >= 80 ? ' class="full"' : '') + '><b>' + (n + 1) + '</b><span>' + esc(P(q.name)) + '<small>' + (q.cat === 'R' ? T('여러 부분 과제', 'Multi-part') : esc(P(MS.CATS[q.cat]))) + (s.course && MS.writtenFar(s.course, q) ? ' · ' + T('과목 밖 도전', 'beyond this course') : '') + '</small></span><em>' + (b === undefined ? '→' : (b >= 80 ? '⭐ ' : '') + b + '%') + '</em></button>'; }).join('') + '</div>' +
+      '<button data-solo="10"><b>🖨️</b><span>' + T('10문제 한꺼번에', 'All 10 at once') + '<small>' + T('인쇄해서 종이에 풀 때', 'to print and work on paper') + '</small></span><em>→</em></button></section>';
+  };
   const about = (type, g, course) => {
     const P = MS.examPlan(type, g, course), mc = P.mc[0] + P.mc[1], sa = P.sa[0] + P.sa[1], long = P.A + P.T + P.C, x = [T(P.minutes + '분', P.minutes + ' min')];
     if (P.eqao) return T(P.minutes + '분 · 27문항씩 두 부분 · 모두 고르는 문제', P.minutes + ' min · 2 sessions of 27 questions · all multiple choice');
@@ -447,7 +456,7 @@
   function startPaper(spec, back) {
     if (draft() && !confirm(T('풀던 시험이 있어요. 새로 시작하면 그 답은 지워져요. 새로 시작할까요?', 'You have an unfinished test. Starting a new one deletes it. Start anyway?'))) return;
     stop();
-    const p = MS.examPaper(spec), form = spec.n === null ? MS.L(' (랜덤)', ' (Random)') : MS.L(' ' + (spec.n + 1) + '회', ' – Form ' + 'ABCDEFGHIJ'[spec.n]);
+    const p = MS.examPaper(spec), form = spec.type === 'solo' ? (p.long.length > 1 ? MS.L(' 10문제', ' (10 problems)') : MS.L(' ' + (spec.n + 1) + '번', ' ' + (spec.n + 1))) : spec.n === null ? MS.L(' (랜덤)', ' (Random)') : MS.L(' ' + (spec.n + 1) + '회', ' – Form ' + 'ABCDEFGHIJ'[spec.n]);
     const parts = MS.paperParts(p), kind = typeName(spec);
     session = { spec, back, paper: p, state: 'write', title: MS.L(kind.ko + form.ko + ' · ' + spec.name.ko, kind.en + form.en + ': ' + spec.name.en), mc: p.mc.map(() => null), text: {}, sa: p.sa.map(() => false), pts: parts.map(x => x.pts.map(() => false)), lvl: parts.map(() => null), lang: db.paper || 'en', end: Date.now() + p.minutes * 60000 };
     runClock(); saveDraft(); go('#/play');
@@ -482,7 +491,7 @@
     /* 시험에서만 나오는 유형(made)은 비슷한 문제가 없어 오답노트에 넣지 않음 */
     p.mc.forEach((q, i) => { if (!q.made) record(q, s.mc[i] === q.answer); });
     p.sa.forEach((q, i) => { if (!q.made) record(q, s.sa[i]); });
-    if (s.spec.type === 'essay') mark(s.spec.ids[0], 'e', 1);
+    if (s.spec.type === 'essay' || s.spec.type === 'solo') mark(s.spec.ids[0], 'e', 1);
     if (s.spec.type === 'unit') mark(s.spec.ids[0], 'best', Math.max(pct, (me().unit[s.spec.ids[0]] || {}).best || 0));
     me().tests.unshift({ date: today(), right: got, total: all, name: s.title });
     if (s.spec.n !== null) me().exams[paperKey(s.spec)] = Math.max(pct, bestOf(s.spec) || 0);
@@ -531,7 +540,7 @@
     const lvOf = (g, a) => LEVEL(100 * g / a) || 'R', rowOf = (name, g, a) => '<tr><td>' + esc(P(name)) + '</td><td>' + g + ' / ' + a + '</td><td><b>' + lvOf(g, a) + '</b></td></tr>', st = done ? strands(s) : [];
     const report = !done ? '' : '<table class="lvt"><tr><th>' + T('영역', 'Category') + '</th><th>' + T('점수', 'Marks') + '</th><th>' + T('수준', 'Level') + '</th></tr>' + used.map(c => rowOf(MS.CATS[c], now[c][0], all[c])).join('') + (st.length > 1 ? '<tr><th colspan="3">' + T('갈래별', 'By strand') + '</th></tr>' + st.map(x => rowOf(x[0], x[1], x[2])).join('') : '') + '</table><p class="muted small">' + T('3 = 온타리오 기준 · R = 아직 수준 1 아래', '3 = provincial standard · R = below Level 1') + '</p>';
     const weak = done ? used.map(c => [MS.CATS[c], now[c][0] / all[c]]).concat(st.length > 1 ? st.map(x => [x[0], x[1] / x[2]]) : []).filter(x => x[1] < 0.7).map(x => x[0]) : [];
-    const banner = w ? '' : s.state === 'mark' ? '<section class="card explain"><b>✍️ ' + T('이제 풀이를 스스로 채점해요', 'Now mark your written work') + '</b><p>' + (p.eqao ? T('모두 자동으로 채점했어요. 틀린 문제의 풀이를 보고 맨 아래 “채점 끝내기”를 누르세요.', 'Everything is already marked. Read the solutions, then press “Finish marking” at the bottom.') : T('객관식은 벌써 채점했어요. 단답형은 자동 채점을 확인하고, 풀이 문제는 채점 기준에 표시한 뒤 맨 아래 “채점 끝내기”를 누르세요. 사고와 의사소통은 수준 1~4로 매겨요. 부모님이 채점해 주셔도 좋아요.', 'Multiple choice is already marked. Check the automatic marks for short answers, tick the marking guide under each solution, then press “Finish marking” at the bottom. Thinking and Communication are marked with Levels 1–4. A parent can mark it too.')) + '</p></section>' :
+    const banner = w ? '' : s.state === 'mark' ? '<section class="card explain"><b>✍️ ' + T('이제 풀이를 스스로 채점해요', 'Now mark your written work') + '</b><p>' + (p.eqao ? T('모두 자동으로 채점했어요. 틀린 문제의 풀이를 보고 맨 아래 “채점 끝내기”를 누르세요.', 'Everything is already marked. Read the solutions, then press “Finish marking” at the bottom.') : !p.mc.length ? T('모범 풀이와 견주어 내 답에 있는 것을 채점 기준에 표시하고, 맨 아래 “채점 끝내기”를 누르세요. 사고와 의사소통은 수준 1~4로 매겨요. 부모님이 채점해 주셔도 좋아요.', 'Compare with the model solution, tick what your answer shows, then press “Finish marking” at the bottom. Thinking and Communication are marked with Levels 1–4. A parent can mark it too.') : T('객관식은 벌써 채점했어요. 단답형은 자동 채점을 확인하고, 풀이 문제는 채점 기준에 표시한 뒤 맨 아래 “채점 끝내기”를 누르세요. 사고와 의사소통은 수준 1~4로 매겨요. 부모님이 채점해 주셔도 좋아요.', 'Multiple choice is already marked. Check the automatic marks for short answers, tick the marking guide under each solution, then press “Finish marking” at the bottom. Thinking and Communication are marked with Levels 1–4. A parent can mark it too.')) + '</p></section>' :
       '<section class="card center">' + A.trophy(pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 40 ? 1 : 0) + '<p class="score">' + pct + '%</p><p>' + sums(now)[0] + ' / ' + sum + ' · ' + (lv ? T('온타리오 성취 수준 ', 'Ontario achievement level ') + '<b>' + lv + '</b>' + (lv === 3 ? T(' (주 기준)', ' (provincial standard)') : '') : T('아직 수준 1(50%)에 닿지 못했어요. 개념을 다시 보고 도전해 봐요.', 'Below Level 1 (50%) for now. Review the ideas and try again.')) + '</p>' + (weak.length ? '<p class="muted">' + T('더 연습할 영역', 'Practise more') + ': ' + weak.map(c => esc(P(c))).join(', ') + '</p>' : '') + report + '<div class="actions mid"><button class="primary" id="pagain">' + (s.spec.n === null ? T('새 문제로 다시', 'New questions') : T('같은 시험 다시 풀기', 'Retake this test')) + '</button><a class="btn" href="' + s.back + '">' + T('돌아가기', 'Back') + '</a></div></section>';
     app.innerHTML = '<div class="top ptop"><button id="pquit" aria-label="' + T('나가기', 'Quit') + '">✕</button><button id="plang">🌐 ' + (s.lang === 'en' ? '한국어' : 'English') + '</button><button id="pprint">🖨️ ' + T('인쇄', 'Print') + '</button>' + (w ? '<b id="clock">' + clock(s) + '</b>' : '<span></span>') + '</div>' + banner +
       '<article class="paper' + (w ? '' : ' marked') + '" lang="' + s.lang + '">' + PL(() => '<div class="xh"><div><h2>' + esc(P(s.title)) + '</h2><p>' + T('시간', 'Time') + ': ' + p.minutes + T('분', ' minutes') + ' · ' + T('전체 ', 'Total: ') + sum + T('점', ' marks') + '</p></div><div class="nm"><p>' + T('이름', 'Name') + ': <u>' + esc(db.users[db.cur].name) + '</u></p><p>' + T('날짜', 'Date') + ': <u>' + today() + '</u></p></div></div>') + table +

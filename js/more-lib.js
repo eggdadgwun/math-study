@@ -29,12 +29,12 @@
   F.nl = (p, q, step, ...it) => { p = num(p); q = num(q); const g = nl(46, p, q, { step: num(step) || 1 }); return S(84, g.s + it.map(s => { const m = s[0], v = s.slice(1).split(/[,:]/); const x = num(v[0]); return m === 'r' ? a(g.X(x), 46, 350, 46, R, 5) : m === 'l' ? a(g.X(x), 46, 10, 46, R, 5) : m === 's' ? g.bar(x, num(v[1]), R) : m === 't' ? t(g.X(x), 26, v[1], 16, B) : ''; }).join('') + it.map(s => (/^[co]/.test(s) ? g.dot(num(s.slice(1)), C.red, s[0] === 'o') : '')).join('')); };
   /* 그래프 gr; x0,x1,y0,y1; 곡선…  P계수(높은 차수부터) H k,p,q  E a,b,c(c·a^x+b)  L a,p,q  S a,b,c(sin) C(cos) R a,p,q(√) A a,p,q(절댓값)
      V x세로 점선  Y y가로 점선  G x1,y1,x2,y2 선분  O cx,cy,a,b 타원  B a,b 쌍곡선  T p (y²=4px)  F x1,x2|계수 넓이  D x1,x2|곡선|곡선 두 곡선(또는 축) 사이 넓이  J x1,x2|곡선 구간만  N 종 모양  p x,y,이름 점  o x,y 빈 점
-     = 가로세로 같은 눈금 (수직, 거울, 거리)  Q r 사분원  x값 y값 축의 눈금  t x,y,글 */
+     ! 축 없이 (도형)  = 가로세로 같은 눈금 (수직, 거울, 거리)  Q r 사분원  x값 y값 축의 눈금  t x,y,글 */
   const poly = c => x => c.reduce((s, v) => s * x + v, 0);
   F.gr = (r, ...it) => { r = nums(r); const eq = it.some(s => /^[O=]/.test(s)), v = V(50, 8, 260, 150, r, eq); let n = 0; const col = () => [B, R, GR, O][n++ % 4], ax = v.ax();
-    const FN = { P: c => poly(c), H: ([k1, p = 0, q = 0]) => x => (Math.abs(x - p) < (r[1] - r[0]) / 160 ? NaN : k1 / (x - p) + q), E: ([m, u = 0, c = 1]) => x => c * m ** x + u, L: ([m, p = 0, q = 0]) => x => (x > p ? Math.log(x - p) / Math.log(m) + q : NaN), S: ([m, u = 1, c = 0]) => x => m * Math.sin(u * x) + c, C: ([m, u = 1, c = 0]) => x => m * Math.cos(u * x) + c, R: ([m, p = 0, q = 0]) => x => (m > 0 && x < p ? NaN : Math.sqrt(Math.abs(x - p)) * m + q), A: ([m, p = 0, q = 0]) => x => m * Math.abs(x - p) + q, I: ([m, p = 1]) => x => m / x ** p, N: () => x => Math.exp(-x * x / 2) }, fn = c => FN[c[0]](nums(c.slice(1)));
+    const FN = { P: c => poly(c), H: ([k1, p = 0, q = 0]) => x => (Math.abs(x - p) < (r[1] - r[0]) / 160 ? NaN : k1 / (x - p) + q), E: ([m, u = 0, c = 1]) => x => c * m ** x + u, L: ([m, p = 0, q = 0]) => x => (x > p ? Math.log(x - p) / Math.log(m) + q : NaN), S: ([m, u = 1, c = 0, d = 0]) => x => m * Math.sin(u * x + d) + c, C: ([m, u = 1, c = 0]) => x => m * Math.cos(u * x) + c, R: ([m, p = 0, q = 0]) => x => (m > 0 && x < p ? NaN : Math.sqrt(Math.abs(x - p)) * m + q), A: ([m, p = 0, q = 0]) => x => m * Math.abs(x - p) + q, I: ([m, p = 1]) => x => m / x ** p, N: () => x => Math.exp(-x * x / 2), W: ([m, u, w = 1]) => x => m / (1 + u * Math.exp(-w * x)), K: () => x => (x > 0 ? x * Math.log(x) : NaN) }, fn = c => FN[c[0]](nums(c.slice(1)));
     const back = [], mid = [], top = [];
-    it.forEach(s => { const m = s[0], u = s.slice(1); if (m === '=') return;
+    it.forEach(s => { const m = s[0], u = s.slice(1); if (m === '=' || m === '!') return;
       if (m === 'D') { const [x, c, g] = u.split('|'), [p, q] = nums(x); back.push(v.area(fn(c), p, q, C.yellow, g ? fn(g) : undefined)); }
       else if (m === 'J') { const [x, c] = u.split('|'), [p, q] = nums(x); n = n || 1; mid.push(v.f(fn(c), B, p, q)); }
       else if (m === 'F') { const [x, c] = u.split('|'), [p, q] = nums(x); back.push(v.area(poly(nums(c)), p, q)); }
@@ -42,15 +42,17 @@
       else if (m === 'x') top.push(v.ln([num(u), 0], [num(u), 0], I, 7) + v.tx([num(u), 0], u, 0, 19, 14));
       else if (m === 'y') top.push(v.ln([0, num(u)], [0, num(u)], I, 7) + v.tx([0, num(u)], u, -9, 5, 14, I, 'e'));
       else if (m === 't') { const w = u.split(','); top.push(halo(v.tx([num(w[0]), num(w[1])], w.slice(2).join(', '), 9, 5, 16, R, 's'))); }
+      else if (m === 'b') { const [x, y, x2, y2] = nums(u); back.push(v.pl([[x, y], [x2, y], [x2, y2], [x, y2]], sk)); } /* 네모 칸 b x0,y0,x1,y1 */
+      else if (m === 's' || m === 'd') { const c = nums(u); for (let i = 2; i < c.length; i += 2) mid.push(v.ln([c[i - 2], c[i - 1]], [c[i], c[i + 1]], I, 2.5, m === 'd')); } /* 꺾은선 s x,y,x,y,… (d 는 점선) */
       else if (m === 'Q') { const c = num(u); mid.push(v.f(x => Math.sqrt(Math.max(0, c * c - x * x)), col(), 0, c)); }
       else { const c = nums(u); if (FN[m]) mid.push(v.f(FN[m](c), col()));
         else if (m === 'V') mid.push(v.ln([c[0], r[2]], [c[0], r[3]], C.grey, 2, 1)); else if (m === 'Y') mid.push(v.ln([r[0], c[0]], [r[1], c[0]], C.grey, 2, 1)); else if (m === 'G') mid.push(v.ln([c[0], c[1]], [c[2], c[3]], col()));
         else if (m === 'O') mid.push(v.ci([c[0], c[1]], 1, 'none', 'none') + el(v.X(c[0]), v.Y(c[1]), Math.abs(v.X(c[2]) - v.X(0)), Math.abs(v.Y(c[3]) - v.Y(0)), 'none', col(), 3.5));
         else if (m === 'B') { const f = x => (x * x >= c[0] * c[0] ? c[1] * Math.sqrt(x * x / c[0] / c[0] - 1) : NaN), w = col(); [[c[0], r[1]], [r[0], -c[0]]].forEach(([p, q]) => mid.push(v.f(f, w, p, q) + v.f(x => -f(x), w, p, q))); }
         else if (m === 'T') { const f = x => (x * c[0] >= 0 ? 2 * Math.sqrt(x * c[0]) : NaN), w = col(), e = c[0] > 0 ? [0, r[1]] : [r[0], 0]; mid.push(v.f(f, w, ...e) + v.f(x => -f(x), w, ...e)); } } });
-    return S(176, back, ax, mid, top); };
-  /* 직사각형 rc; 가로; 세로; 안쪽 글 */
-  F.rc = (w, h, s = '') => { const u = num(w) || 5, v = w === h ? u : num(h) || 3, z = Math.min(200 / u, 100 / v), x = u * z, y = Math.max(34, v * z); return S(y + 48, k(180 - x / 2, 12, x, y, sk, I, 2), t(180, y + 35, w, 17, B), t(188 + x / 2, 18 + y / 2, h, 17, B, 's'), fit(180, 18 + y / 2, s, 18, x - 10, R)); };
+    return S(176, back, it.includes('!') ? '' : ax, mid, top); };
+  /* 직사각형 rc; 가로; 세로; 안쪽 글; 그릴 비율 (식으로 된 변일 때) 10,5 */
+  F.rc = (w, h, s = '', r = '') => { const [ru, rv] = nums(r), u = ru || num(w) || 5, v = rv || (w === h ? u : num(h) || 3), z = Math.min(200 / u, 100 / v), x = u * z, y = Math.max(34, v * z); return S(y + 48, k(180 - x / 2, 12, x, y, sk, I, 2), t(180, y + 35, w, 17, B), t(188 + x / 2, 18 + y / 2, h, 17, B, 's'), fit(180, 18 + y / 2, s, 18, x - 10, R)); };
   /* 사각형 qd; par|lpar(왼쪽으로 기움)|rho|rec|trap; 밑변; 옆변; 왼아래 각; 오른아래 각; 높이; 윗변; 꼭짓점 이름(왼아래부터 시계 반대로); 대각선 두 꼭짓점 번호 */
   F.qd = (kd, p = '', q = '', x = '', y = '', h = '', top = '', names = '', diag = '') => {
     const d = val(x), z = (d || 67) * RAD, w = { rho: 3, trap: 5 }[kd] || 4, s = val(p) && val(q) ? w * val(q) / val(p) : kd === 'rho' ? 3 : 2.6, u = s * Math.cos(z), g = s * Math.sin(z);
@@ -81,7 +83,7 @@
   /* 막대 비율 bar; 값:이름; … */
   F.bar = (...p) => { p = p.map(s => { const i = s.indexOf(':'); return [num(s), i < 0 ? s : s.slice(i + 1)]; }); const sum = p.reduce((m, q) => m + q[0], 0); let x = 20; return S(68, p.map(([v, s], i) => { const w = 320 * v / sum, r = k(x, 12, w, 44, pal[i % 6], I, 0) + fit(x + w / 2, 41, s, 17, w - 6); x += w; return r; })); };
   /* 표 tb; 가,나,다/라,마,바   첫 줄 노랑, 첫 칸이 비면 첫 열도 노랑 */
-  F.tb = s => { const r = s.replace(/\/\//g, '\u0001').split('/').map(x => x.replace(/\u0001/g, '//').split(',').map(y => y.trim())), n = r[0].length, u = Math.min(n > 5 ? 46 : 78, 336 / n), f = { r0: yl, z: 15 }; if (r.length > 1) f.c0 = yl; r.forEach((q, i) => q.forEach((c, j) => { if (c === '?') f[i + ',' + j] = ye; })); const h = /\{/.test(s) ? 46 : 34; return S(r.length * h + 16, tb(180 - n * u / 2, 8, r[0].map(() => u), h, r, f)); };
+  F.tb = s => { const r = s.replace(/\/\//g, '\u0001').split('/').map(x => x.replace(/\u0001/g, '//').split(',').map(y => y.trim())), n = r[0].length, u = Math.min(n > 5 ? 46 : 78, 336 / n), f = { r0: yl, z: 15 }; if (r.length > 1) f.c0 = yl; r.forEach((q, i) => q.forEach((c, j) => { if (c === '?') f[i + ',' + j] = ye; })); const h = /\{/.test(s) ? 46 : 34; const u0 = Math.min(110, Math.max(u, ...r.map(q => wide(q[0], 15) + 14))), ws = r[0].map((_, i) => (i ? Math.min(u, (336 - u0) / Math.max(1, n - 1)) : u0)); return S(r.length * h + 16, tb(180 - ws.reduce((x, y) => x + y) / 2, 8, ws, h, r, f)); };
   /* 칸 한 줄 ce; 1,2,?,4 ; 아래 화살표 글 */
   F.ce = (s, s2) => { const r = s.split(',').map(x => x.trim()), u = Math.min(56, 336 / r.length), X = i => 180 - r.length * u / 2 + (i + 0.5) * u; return S(s2 ? 96 : 60, r.map((v, i) => k(X(i) - u / 2 + 3, 9, u - 6, 40, v === '?' ? ye : sk, I, 8) + fit(X(i), 35, v, 18, u - 10)), s2 ? r.slice(1).map((_, i) => st('M' + X(i) + ' 54Q' + (X(i) + u / 2) + ' 76 ' + X(i + 1) + ' 54', R, 'none', 2.5) + fit(X(i) + u / 2, 86, s2, 15, u, R)) : ''); };
   /* 종 모양 be; 칠할 왼끝; 오른끝 (표준편차 단위, 끝없으면 -4 4); x표시:이름… */

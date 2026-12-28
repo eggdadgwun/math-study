@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.26.0 - 2026-12-28
+- "응용" 단계를 모든 단원으로 넓힘: 중1부터 고3, AP, IB까지 78단원 234장, 음성 설명 포함 / The "Apply it" step now covers all 78 units, Grade 7 to AP and IB: 234 cards with spoken lessons
+- 단원마다 서술형 연습 10문제 추가: 중1부터 고3까지 48단원 480문제, 풀이 단계와 스스로 채점 포함 (AP·IB는 다음 버전) / 10 written-practice problems per unit with step-by-step solutions and self-marking: 480 problems in 48 units, Grades 7 to 12 (AP and IB come next)
+- 시간을 재는 서술형 시험은 그대로 두고 이름을 바꿈 / The timed written task stays, with a clearer name
+
 ## v1.25.0 - 2026-12-28
 - 개념에 "응용" 단계 추가: 배운 개념을 생활 속 문제에 쓰는 카드와 음성 설명. 먼저 중2 9단원 27장 / New "Apply it" step in Concepts: real-life problem cards with spoken lessons, starting with 27 cards for the 9 Grade 8 units
 
