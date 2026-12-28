@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.27.0 - 2026-12-28
+- AP와 IB 30단원에도 서술형 연습을 10문제씩 추가했어요 (300문제). 이제 78단원 모두 780문제예요 / Added 10 written problems to each of the 30 AP and IB units (300 problems). All 78 units now have them, 780 in all
+- 그래프 이론, 보로노이, 복소평면, 극좌표 그림을 새로 그렸어요 / New pictures for graph theory, Voronoi diagrams, the complex plane and polar curves
+
 ## v1.26.0 - 2026-12-28
 - "응용" 단계를 모든 단원으로 넓힘: 중1부터 고3, AP, IB까지 78단원 234장, 음성 설명 포함 / The "Apply it" step now covers all 78 units, Grade 7 to AP and IB: 234 cards with spoken lessons
 - 단원마다 서술형 연습 10문제 추가: 중1부터 고3까지 48단원 480문제, 풀이 단계와 스스로 채점 포함 (AP·IB는 다음 버전) / 10 written-practice problems per unit with step-by-step solutions and self-marking: 480 problems in 48 units, Grades 7 to 12 (AP and IB come next)

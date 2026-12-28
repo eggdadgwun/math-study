@@ -37,10 +37,12 @@
     it.forEach(s => { const m = s[0], u = s.slice(1); if (m === '=' || m === '!') return;
       if (m === 'D') { const [x, c, g] = u.split('|'), [p, q] = nums(x); back.push(v.area(fn(c), p, q, C.yellow, g ? fn(g) : undefined)); }
       else if (m === 'J') { const [x, c] = u.split('|'), [p, q] = nums(x); n = n || 1; mid.push(v.f(fn(c), B, p, q)); }
+      else if (m === 'j') { const [x, c] = u.split('|'), [p, q] = nums(x); mid.push(v.f(fn(c), col(), p, q)); } /* J 와 같지만 다음 색으로 */
       else if (m === 'F') { const [x, c] = u.split('|'), [p, q] = nums(x); back.push(v.area(poly(nums(c)), p, q)); }
       else if (m === 'p' || m === 'o') { const w = u.split(','), p = [num(w[0]), num(w[1])], s2 = w.slice(2).join(', '), up = p[1] >= 0; top.push(m === 'o' ? v.op(p) : v.dt(p, '')); if (s2) top.push(v.tx(p, s2, p[0] > (r[0] + 3 * r[1]) / 4 ? -9 : 10, up ? -8 : 20, 15, I, p[0] > (r[0] + 3 * r[1]) / 4 ? 'e' : 's').replace(/<text /g, '<text paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round" ')); }
       else if (m === 'x') top.push(v.ln([num(u), 0], [num(u), 0], I, 7) + v.tx([num(u), 0], u, 0, 19, 14));
       else if (m === 'y') top.push(v.ln([0, num(u)], [0, num(u)], I, 7) + v.tx([0, num(u)], u, -9, 5, 14, I, 'e'));
+      else if (m === 'n' || m === 'c') { const w = u.split(','); top.push(halo(v.tx([num(w[0]), num(w[1])], w.slice(2).join(', '), 0, 6, 16, m === 'n' ? I : R, 'm'))); } /* 가운데 맞춘 이름 n (검정) · 수 c (빨강) */
       else if (m === 't') { const w = u.split(','); top.push(halo(v.tx([num(w[0]), num(w[1])], w.slice(2).join(', '), 9, 5, 16, R, 's'))); }
       else if (m === 'b') { const [x, y, x2, y2] = nums(u); back.push(v.pl([[x, y], [x2, y], [x2, y2], [x, y2]], sk)); } /* 네모 칸 b x0,y0,x1,y1 */
       else if (m === 's' || m === 'd') { const c = nums(u); for (let i = 2; i < c.length; i += 2) mid.push(v.ln([c[i - 2], c[i - 1]], [c[i], c[i + 1]], I, 2.5, m === 'd')); } /* 꺾은선 s x,y,x,y,… (d 는 점선) */
