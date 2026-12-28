@@ -32,7 +32,7 @@
     let s = esc(plain(v));
     s = s.replace(/√\(((?:[^()]|\([^()]*\))*)\)/g, '√<span class="ov">$1</span>');
     s = s.replace(/\^\(([^()]*)\)/g, '<sup>$1</sup>').replace(/\^(-?\d+|[a-z])/g, '<sup>$1</sup>').replace(/log_(\d+|[a-z])/g, 'log<sub>$1</sub>');
-    s = s.replace(/\bs_([xy])/g, 's<sub>$1</sub>');
+    s = s.replace(/\bs_([xy])/g, 's<sub>$1</sub>').replace(/_\(([^()]*)\)/g, '<sub>$1</sub>').replace(/\b([acRS])_([nk\d])/g, '$1<sub>$2</sub>');
     s = s.replace(/⟦([^⟧]*)⟧/g, (_, m) => '<span class="mat">' + m.split(';').map(r => '<span>' + r.split(',').map(x => '<i>' + x + '</i>').join('') + '</span>').join('') + '</span>');
     s = s.replace(/\{([^{}|]+)\|([^{}|]+)\}/g, '<span class="fr"><span>$1</span><span>$2</span></span>');
     return integrals(s.replace(/(^|[\s(=,|>±])-(?=[\d\w√(<])/g, '$1−').replace(/ - /g, ' − ').replace(/\n/g, '<br>'));

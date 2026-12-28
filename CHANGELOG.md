@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.24.0 - 2026-12-27
+- 선생님 음성 설명을 모든 단원으로 넓힘: 중1부터 고3, AP, IB까지 78단원 405장 / The spoken lessons now cover every unit: Grade 7 to Grade 12, AP and IB, 405 cards in all
+- 칠판에서 a_(ij) 같은 아래 글자를 작게 표시 / subscripts such as a_(ij) are now drawn small on the board
+
 ## v1.23.0 - 2026-12-27
 - 핵심 정리 카드에 선생님 음성 설명 추가: 칠판에 식을 한 줄씩 쓰며 까닭을 말로 풀어 줌 (중2 9단원 47장) / Key idea cards now have a spoken lesson that writes each step on a board and explains why (all 47 cards of Grade 8)
 

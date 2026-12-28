@@ -91,7 +91,7 @@ details.good{background:var(--good)}details.bad{background:var(--bad)}summary{cu
 
 .say{display:flex;gap:8px;align-items:center}.say .pal{width:64px;height:70px}.say .bubble{flex:1;background:#eef1ff;font-size:1.08em;line-height:1.7;margin:0}
 .rule{border:2px dashed #ffc83d;border-radius:16px;padding:8px 14px;margin-top:8px}.rule p{margin:4px 0}
-.mat{display:inline-flex;flex-direction:column;vertical-align:middle;border-left:2px solid;border-right:2px solid;border-radius:8px;padding:0 6px;margin:0 3px}.mat>span{display:flex}.mat i{font-style:normal;min-width:1.8em;text-align:center}
+.mat{display:inline-table;vertical-align:middle;border-left:2px solid;border-right:2px solid;border-radius:8px;padding:0 6px;margin:0 3px}.mat>span{display:table-row}.mat i{display:table-cell;padding:0 .3em;font-style:normal;min-width:1.4em;text-align:center}
 
 .comic{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .comic figure{margin:0;position:relative;text-align:center;border:3px solid var(--ink);border-radius:18px;padding:12px 8px;background:#fffdf5;animation:pop .4s both}

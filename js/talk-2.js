@@ -73,22 +73,22 @@ $ (2x)^3 = 8x^3 :: 그래서 2x의 세제곱은 2x³이 아니라 8x³이에요.
 : 또 하나. 밑이 다르면 지수법칙을 쓸 수 없어요. a의 제곱 곱하기 b의 세제곱은 더 줄일 수 없습니다. 세는 대상이 다르니까요. // One more thing. If the bases are different, these laws do not apply. A squared times B cubed cannot be combined, because we are counting different things.
 : 헷갈릴 때는 언제든지 풀어서 세어 보세요. 곱하면 더하고, 나누면 빼고, 거듭제곱의 거듭제곱은 곱한다. 이 말이 저절로 나올 거예요. // Whenever you are unsure, write it out and count. Multiply means add, divide means subtract, a power of a power means multiply. You will find the rules again by yourself.
 # 단항식의 곱셈과 나눗셈
-: 단항식은 3x²처럼 숫자와 문자를 곱해서 만든 한 덩어리예요. 단항식끼리 곱하는 건 장 본 물건을 정리하는 것과 비슷해요. 숫자는 숫자끼리, x는 x끼리 모으면 됩니다. // A monomial is one chunk made by multiplying numbers and letters, like three x squared. Multiplying them is like sorting groceries: put numbers with numbers and x's with x's.
+: 단항식은 3x 제곱처럼 숫자와 문자를 곱해서 만든 한 덩어리예요. 단항식끼리 곱하는 건 장 본 물건을 정리하는 것과 비슷해요. 숫자는 숫자끼리, x는 x끼리 모으면 됩니다. // A monomial is one chunk made by multiplying numbers and letters, like three x squared. Multiplying them is like sorting groceries: put numbers with numbers and x's with x's.
 $ 3x^2 × 4x^3 y = (3 × 4) × (x^2 × x^3) × y :: 곱셈은 순서를 바꾸어도 되니까 끼리끼리 모아요. 숫자는 3과 4, x는 제곱과 세제곱, y는 혼자 있네요. // The order does not matter in multiplication, so gather like with like. Numbers three and four, x squared with x cubed, and y all by itself.
 $ = 12x^5 y :: 3 곱하기 4는 12. x는 두 개와 세 개니까 다섯 개. y는 그대로 데려옵니다. 숫자는 곱하는데 지수는 더한다는 점, 섞이지 않게 하세요. // Three times four is twelve. Two x's and three x's make five. The y just comes along. Notice that the numbers are multiplied while the exponents are added. Do not mix those up.
 $ 12x^3 y ÷ 4x = {12x^3 y|4x} :: 나눗셈은 분수로 바꾸면 쉬워요. 나누는 식 4x 전체가 분모로 갑니다. x만 위에 남겨 두면 안 돼요. // Division becomes easy as a fraction. The whole divisor, four x, goes to the bottom. Do not leave its x on top.
-$ = 3x^2 y :: 숫자는 12 나누기 4로 3. x는 세 개 중 하나가 약분되어 두 개. 그래서 3x²y입니다. // Twelve divided by four is three. One of the three x's cancels, leaving two. So we get three x squared y.
+$ = 3x^2 y :: 숫자는 12 나누기 4로 3. x는 세 개 중 하나가 약분되어 두 개. 그래서 3x 제곱 y입니다. // Twelve divided by four is three. One of the three x's cancels, leaving two. So we get three x squared y.
 : 나누는 식에 분수가 있을 때는 역수를 곱해요. 그런데 역수를 만들 때 조심할 것이 있습니다. // When the divisor contains a fraction, multiply by its reciprocal. But take care in making that reciprocal.
 $ {2|3}x = {2x|3}  →  {3|2x} :: 3분의 2 x는 사실 3분의 2x예요. x가 분자에 붙어 있죠. 그래서 뒤집으면 2x분의 3, x도 함께 아래로 내려갑니다. // Two thirds x really means two x over three; the x belongs to the top. So when we flip it, we get three over two x. The x goes down as well.
-? 6x²을 3분의 2 x로 나누면 얼마일까요? // What is six x squared divided by two thirds x?
-$ 6x^2 × {3|2x} = {18x^2|2x} = 9x :: 뒤집어서 곱하면 위는 18x², 아래는 2x. 숫자는 9, x는 하나 남아서 9x예요. // Flip and multiply: eighteen x squared over two x. The numbers give nine, and one x remains. The answer is nine x.
+? 6x 제곱을 3분의 2 x로 나누면 얼마일까요? // What is six x squared divided by two thirds x?
+$ 6x^2 × {3|2x} = {18x^2|2x} = 9x :: 뒤집어서 곱하면 위는 18x 제곱, 아래는 2x. 숫자는 9, x는 하나 남아서 9x예요. // Flip and multiply: eighteen x squared over two x. The numbers give nine, and one x remains. The answer is nine x.
 : 곱셈과 나눗셈이 섞여 있으면 왼쪽부터 차례대로 하고, 나누기 바로 뒤에 있는 식만 뒤집어요. 그 뒤에 있는 곱하기까지 뒤집으면 안 됩니다. // If multiplication and division are mixed, go from left to right, and flip only the expression right after the division sign. Do not flip the ones after a multiplication sign.
 : 정리하면, 끼리끼리 모으고, 나눗셈은 분수로. 이 두 가지면 충분해요. // To sum up: sort like with like, and turn division into a fraction. That is all you need.
 # 다항식의 덧셈과 뺄셈
 : 사과 두 개와 귤 세 개에, 사과 네 개를 더하면 사과 여섯 개와 귤 세 개죠. 사과와 귤을 합쳐서 아홉 사귤이라고 하지는 않아요. 다항식도 똑같습니다. // Two apples and three oranges, plus four more apples, is six apples and three oranges. Nobody says nine apple-oranges. Polynomials work the same way.
 $ (2x + 3y) + (4x − y) :: x는 사과, y는 귤이라고 생각해 봐요. 더하기 괄호는 그냥 열어도 됩니다. 더 가져온 물건을 풀어 놓는 것뿐이니까요. // Think of x as apples and y as oranges. A bracket after a plus sign can simply be opened. You are just unpacking what was added.
 $ = 2x + 4x + 3y − y = 6x + 2y :: x끼리 모으면 2 더하기 4는 6. y끼리 모으면 3에서 1을 빼서 2. 문자와 차수가 모두 같은 항, 그것을 동류항이라고 해요. // Gather the x's: two plus four is six. Gather the y's: three take away one is two. Terms with the same letter and the same power are called like terms.
-: x와 x²은 어떨까요? 글자는 같지만 차수가 달라요. 길이와 넓이가 다르듯이 종류가 다르니 합칠 수 없습니다. // What about x and x squared? Same letter, but different powers. They are as different as a length and an area, so they cannot be combined.
+: x와 x 제곱은 어떨까요? 글자는 같지만 차수가 달라요. 길이와 넓이가 다르듯이 종류가 다르니 합칠 수 없습니다. // What about x and x squared? Same letter, but different powers. They are as different as a length and an area, so they cannot be combined.
 $ (5x + 2) − (x − 3) :: 이제 중요한 뺄셈이에요. 괄호 앞의 빼기는 괄호 안 전체를 뺀다는 뜻입니다. // Now the important one, subtraction. A minus in front of a bracket means take away everything inside it.
 : 지갑에서 만 원을 내야 하는데 3천 원 할인 쿠폰이 있다고 해 봐요. 내야 할 돈에서 3천 원을 뺀 만큼만 나가죠. 결국 만 원을 빼고 3천 원은 돌려받는 셈이에요. 빼기의 빼기는 더하기가 됩니다. // Say you owe ten dollars but have a coupon for three dollars off. You pay ten and get three back. Taking away a take-away turns into adding.
 $ = 5x + 2 − x + 3 :: 그래서 괄호를 풀 때 안의 부호를 모두 바꿔요. x는 빼기 x로, 빼기 3은 더하기 3으로. 첫 번째 것만 바꾸면 안 돼요. // So when we open it, every sign inside changes. The x becomes minus x, and the minus three becomes plus three. Changing only the first one is not enough.
@@ -101,10 +101,10 @@ $ = 3x − (2x − x + 4) = 3x − (x + 4) = 2x − 4 :: 안쪽을 풀면 2x 빼
 : 친구 세 명에게 각각 연필 한 자루와 지우개 두 개를 주려면 무엇이 몇 개 필요할까요? 연필도 세 배, 지우개도 세 배가 필요하죠. 이것이 분배법칙이에요. // If each of three friends gets one pencil and two erasers, what do you need? Three times the pencils and three times the erasers. That is the distributive law.
 $ 3(x + 2) = 3x + 6 :: 밖에 있는 3은 안에 있는 모두와 한 번씩 만나야 해요. x도 세 배, 2도 세 배. 3x 더하기 2가 아니에요. 그러면 지우개를 한 명만 받은 셈이죠. // The three outside must meet everyone inside. Three times x and three times two. It is not three x plus two; that would give erasers to only one friend.
 $ 2x(3x − 5) = 2x × 3x − 2x × 5 :: 밖에 문자가 있어도 똑같아요. 2x가 3x와 한 번, 5와 한 번 만납니다. 화살표 두 개를 그린다고 생각하세요. // It is the same with a letter outside. Two x meets three x, and then meets five. Imagine drawing two arrows.
-$ = 6x^2 − 10x :: 2x 곱하기 3x는 6x². x가 두 개니까 제곱이 되죠. 2x 곱하기 5는 10x. 6x²과 10x는 동류항이 아니니까 여기서 끝이에요. // Two x times three x is six x squared, since there are now two x's. Two x times five is ten x. These are not like terms, so we stop here.
+$ = 6x^2 − 10x :: 2x 곱하기 3x는 6x 제곱. x가 두 개니까 제곱이 되죠. 2x 곱하기 5는 10x. 6x 제곱과 10x는 동류항이 아니니까 여기서 끝이에요. // Two x times three x is six x squared, since there are now two x's. Two x times five is ten x. These are not like terms, so we stop here.
 : 직사각형으로 생각해도 좋아요. 세로가 2x, 가로가 3x인 땅에서 가로를 5만큼 잘라 낸 넓이입니다. 전체 넓이에서 잘라 낸 넓이를 빼는 거예요. // You can picture a rectangle too. Its height is two x and its width is three x, with a strip five wide cut off. Take the area of the strip from the whole.
 $ (6x^2 + 9x) ÷ 3x = {6x^2|3x} + {9x|3x} :: 나눗셈도 공평해야 해요. 분자에 있는 두 항을 모두 3x로 나눕니다. // Division must be fair as well. Both terms on top are divided by three x.
-$ = 2x + 3 :: 6x²을 3x로 나누면 2x, 9x를 3x로 나누면 3. 앞의 항만 나누고 뒤의 9x를 그대로 두는 실수를 조심하세요. // Six x squared over three x is two x, and nine x over three x is three. Watch out for dividing only the first term and leaving the nine x alone.
+$ = 2x + 3 :: 6x 제곱을 3x로 나누면 2x, 9x를 3x로 나누면 3. 앞의 항만 나누고 뒤의 9x를 그대로 두는 실수를 조심하세요. // Six x squared over three x is two x, and nine x over three x is three. Watch out for dividing only the first term and leaving the nine x alone.
 ? 빼기 x에 x 빼기 4를 곱하면 어떻게 될까요? // What is negative x times the bracket x minus four?
 $ −x(x − 4) = −x^2 + 4x :: 밖에 빼기가 있으면 안의 부호가 모두 바뀌어요. 빼기 x 곱하기 빼기 4는 더하기 4x입니다. // With a negative outside, every sign changes. Negative x times negative four is positive four x.
 : 답이 맞는지 확인하는 쉬운 방법이 있어요. x에 2 같은 작은 수를 넣어서 처음 식과 마지막 식의 값을 비교하세요. 여기서는 양쪽 모두 4가 나옵니다. // Here is an easy check. Put a small number such as two in for x and compare the first and last expressions. Here, both sides give four.
