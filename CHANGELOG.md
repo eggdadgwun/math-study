@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.25.0 - 2026-12-28
+- 개념에 "응용" 단계 추가: 배운 개념을 생활 속 문제에 쓰는 카드와 음성 설명. 먼저 중2 9단원 27장 / New "Apply it" step in Concepts: real-life problem cards with spoken lessons, starting with 27 cards for the 9 Grade 8 units
+
 ## v1.24.0 - 2026-12-27
 - 선생님 음성 설명을 모든 단원으로 넓힘: 중1부터 고3, AP, IB까지 78단원 405장 / The spoken lessons now cover every unit: Grade 7 to Grade 12, AP and IB, 405 cards in all
 - 칠판에서 a_(ij) 같은 아래 글자를 작게 표시 / subscripts such as a_(ij) are now drawn small on the board

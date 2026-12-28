@@ -6,7 +6,8 @@
   const two = s => { const p = s.split(' // '); return L(p[0].trim(), (p[1] === undefined ? p[0] : p[1]).trim()); };
   const pair = s => { const [k, e] = s.split(' // ').map(x => x.split(' :: ').map(y => y.trim())), f = e || k; return [L(k[0], f[0]), L(k[1], f[1])]; };
   /* MS.pages[단원][번호] = {name, hook, body: [{k, …}], ex: [{q, fig, steps, chk}], bad, quiz, sum} */
-  MS.pageLoad = () => { MS.pages = {}; Object.keys(W).forEach(id => { const out = MS.pages[id] = []; W[id].trim().split('\n').forEach(line => {
+  MS.pageLoad = () => { MS.pages = {}; Object.keys(W).forEach(id => { MS.pages[id] = MS.pageParse(W[id], id); }); };
+  MS.pageParse = (text, id) => { const out = []; text.trim().split('\n').forEach(line => {
     const c = line[0], s = line.slice(2).trim(), p = out[out.length - 1], e = p && p.ex[p.ex.length - 1];
     if (c === '#') out.push({ name: s, hook: [], body: [], ex: [], bad: [], quiz: [], sum: null });
     else if (c === '~') p.hook.push(two(s));
@@ -23,5 +24,5 @@
     else if (c === '&') p.quiz.push(pair(s));
     else if (c === '*') p.sum = two(s);
     else throw new Error(id + ' bad line: ' + line);
-  }); }); };
+  }); return out; };
 })(typeof window !== 'undefined' ? window : globalThis);

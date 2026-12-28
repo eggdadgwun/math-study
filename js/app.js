@@ -160,9 +160,25 @@
   const listOf = (cards, open) => '<div class="kcards">' + cards.map(([h, fig, sub], i) => '<button class="kcard" data-card="' + i + '"><span class="kh"><span class="num">' + (i + 1) + '</span>' + fmt(h) + '</span>' + fig + (sub ? '<span class="ksum">' + sub + '</span>' : '') + '<span class="kgo">' + open + ' →</span></button>').join('') + '</div>';
   const stepList = L => '<ol class="steps-why">' + L.map(s => '<li>' + (s.t ? '<small>' + fmt(s.t) + '</small>' : '') + '<div>' + fmt(s.f || s) + '</div></li>').join('') + '</ol>';
   const figure = (f, cap) => '<figure class="pfig">' + MS.moreFig(f, db.lang) + (cap ? '<figcaption>' + fmt(cap) + '</figcaption>' : '') + '</figure>';
-  const sample = (e, k, n) => { const lv = n < 3 || k === 0 ? 0 : k === n - 1 ? 2 : 1; return '<div class="mini"><p class="ask"><span class="num">' + T('예제 ', 'Ex. ') + (k + 1) + '</span><span class="lv l' + lv + '">' + T(...[['기본', 'Basic'], ['응용', 'Apply'], ['도전', 'Challenge']][lv]) + '</span></p><p class="ask">' + fmt(e.q) + '</p>' + (e.fig ? MS.moreFig(e.fig, db.lang) : '') + '<details class="sol"><summary>👀 ' + T('한 줄씩 풀이 보기', 'Show the solution line by line') + '</summary>' + stepList(e.steps) + (e.chk ? '<p class="chk">🔎 ' + fmt(e.chk) + '</p>' : '') + '</details></div>'; };
+  const sample = (e, k, n, step) => { const lv = step || (n < 3 || k === 0 ? 0 : k === n - 1 ? 2 : 1); return '<div class="mini"><p class="ask"><span class="num">' + T('예제 ', 'Ex. ') + (k + 1) + '</span><span class="lv l' + lv + '">' + T(...[['기본', 'Basic'], ['응용', 'Apply'], ['도전', 'Challenge']][lv]) + '</span></p><p class="ask">' + fmt(e.q) + '</p>' + (e.fig ? MS.moreFig(e.fig, db.lang) : '') + '<details class="sol"><summary>👀 ' + T('한 줄씩 풀이 보기', 'Show the solution line by line') + '</summary>' + stepList(e.steps) + (e.chk ? '<p class="chk">🔎 ' + fmt(e.chk) + '</p>' : '') + '</details></div>'; };
   const block = b => (b.k === 'h' ? '<h5 class="ph">' + fmt(b.t) + '</h5>' : b.k === 'p' ? '<p>' + fmt(b.t) + '</p>' : b.k === 'f' ? '<div class="pf">' + fmt(b.t) + '</div>' : b.k === 'ol' ? '<ol class="how">' + b.li.map(x => '<li>' + fmt(x) + '</li>').join('') + '</ol>' : b.k === 'g' ? figure(b.fig, b.cap) :
     '<div class="ptab"><table>' + b.rows.map((r, i) => '<tr>' + r.map(c => (i ? '<td>' : '<th>') + fmt(c) + (i ? '</td>' : '</th>')).join('') + '</tr>').join('') + '</table></div>');
+  const voiceOf = talk => '<div class="talk"><button class="primary wide" id="talk">🎧 ' + T('선생님 설명 듣기', 'Listen to the lesson') + ' <small>' + T('약 ' + MS.talk.mins(talk, 'ko') + '분', 'about ' + MS.talk.mins(talk, 'en') + ' min') + '</small></button><div class="tbox" hidden></div></div>';
+  /* 응용: 개념을 새로운 상황에 써 보기. 상황 → 계획 → 풀이 → 바꿔 풀기. 글은 apply-*.js */
+  const applyOf = id => { if (!MS.apply) MS.applyLoad(); return MS.apply[id] || []; };
+  const noteApply = (n, id) => {
+    const L = applyOf(id);
+    if (card === null) return '<section class="card concept"><h4>🚀 ' + T('응용', 'Apply it') + '</h4><p class="muted">' + T('배운 개념을 생활 속 문제에 써 봐요. 카드를 누르면 펼쳐져요.', 'Use what you learned on real situations. Tap a card to open it.') + '</p>' + bars(listOf(L.map(p => [p.name, MS.moreFig(p.fig, db.lang), fmt(p.sum)]), T('도전하기', 'Take it on'))) + '</section>';
+    const p = L[card], e = p.ex[0];
+    return bars('<section class="card concept page"><h4><span class="num">' + (card + 1) + '</span>' + fmt(p.name) + '</h4>' + voiceOf(p.talk) +
+      '<div class="hook"><b>🌍 ' + T('이런 상황이에요', 'The situation') + '</b>' + p.hook.map(x => '<p>' + fmt(x) + '</p>').join('') + '</div>' + figure(p.fig, p.cap) +
+      '<h5 class="ph">🎯 ' + T('문제', 'The problem') + '</h5><div class="pf goal">' + fmt(e.q) + '</div>' +
+      '<div class="uses"><b>🧰 ' + T('쓰는 개념', 'Ideas you need') + '</b>' + p.use.map(k => '<button data-jump="' + k + '">📚 ' + fmt(n.topics[k].h) + '</button>').join('') + '</div>' +
+      '<h5 class="ph">🧭 ' + T('계획 세우기', 'Make a plan') + '</h5><ol class="how">' + p.plan.map(x => '<li>' + fmt(x) + '</li>').join('') + '</ol>' +
+      '<h5 class="ph">✏️ ' + T('계획대로 풀기', 'Carry it out') + '</h5><p class="muted">' + T('먼저 연습장에 풀어 보고 풀이를 열어요.', 'Try it on paper before opening the solution.') + '</p><details class="sol"><summary>👀 ' + T('한 줄씩 풀이 보기', 'Show the solution line by line') + '</summary>' + stepList(e.steps) + '<p class="chk">🔎 ' + fmt(e.chk) + '</p></details>' +
+      '<h5 class="ph">🔁 ' + T('상황을 바꿔 풀기', 'Change the situation') + '</h5>' + p.ex.slice(1).map((x, k, a) => sample(x, k, a.length, k === a.length - 1 ? 2 : 1)).join('') +
+      '<h5 class="ph">⚠️ ' + T('이런 실수 조심!', 'Watch out!') + '</h5>' + p.bad.map(([x, o]) => '<div class="badok"><p>❌ ' + fmt(x) + '</p><p>⭕ ' + fmt(o) + '</p></div>').join('') + '<div class="sum">📌 ' + fmt(p.sum) + '</div></section>');
+  };
   const noteCore = (n, id) => {
     if (!MS.more) MS.moreLoad(); if (!MS.pages) MS.pageLoad();
     const P1 = MS.pages[id];
@@ -170,7 +186,7 @@
     const i = card, t = n.topics[i], p = P1 && P1[i], m = MS.more[id][i], ex = p ? p.ex : m.ex;
     const head = '<section class="card concept page"><h4><span class="num">' + (i + 1) + '</span>' + fmt(t.h) + '</h4>';
     if (!MS.talks) MS.talkLoad();
-    const talk = (MS.talks[id] || [])[i], voice = talk ? '<div class="talk"><button class="primary wide" id="talk">🎧 ' + T('선생님 설명 듣기', 'Listen to the lesson') + ' <small>' + T('약 ' + MS.talk.mins(talk, 'ko') + '분', 'about ' + MS.talk.mins(talk, 'en') + ' min') + '</small></button><div class="tbox" hidden></div></div>' : '';
+    const talk = (MS.talks[id] || [])[i], voice = talk ? voiceOf(talk) : '';
     const words = t.body.map(b => (b.f ? '<div class="pf">' : '<p>') + fmt(b.t) + (b.f ? '</div>' : '</p>')).join('');
     const main = p ? '<div class="hook"><b>🤔 ' + T('생각 열기', 'Think first') + '</b>' + p.hook.map(x => '<p>' + fmt(x) + '</p>').join('') + '</div><h5 class="ph">' + T('한눈에 보기', 'At a glance') + '</h5>' + MS.keyFig(id, i, db.lang) + words + p.body.map(block).join('') :
       MS.keyFig(id, i, db.lang) + words + '<ul class="pts">' + m.pts.map(x => '<li>' + fmt(x) + '</li>').join('') + '</ul>';
@@ -195,7 +211,7 @@
   /* 페이지 목차: 넓은 화면은 오른쪽에 늘 보이고, 좁은 화면은 📑 단추로 엶. 지금 보는 부분만 펼치고, 그 안의 소제목은 그려진 화면에서 읽음 */
   const tocOf = (id, parts, at, n) => {
     const u = unit(id), note = MS.notes[id];
-    const subs = [u.concept.map((c, i) => [c.h, 'data-slide="' + i + '"', slide === i]), note.topics.map((t, i) => [t.h, 'data-card="' + i + '"', card === i]), MS.why[id].map((w, i) => [w.h, 'data-card="' + i + '"', card === i])][at] || [];
+    const subs = [u.concept.map((c, i) => [c.h, 'data-slide="' + i + '"', slide === i]), note.topics.map((t, i) => [t.h, 'data-card="' + i + '"', card === i]), MS.why[id].map((w, i) => [w.h, 'data-card="' + i + '"', card === i]), null, null, applyOf(id).map((p, i) => [p.name, 'data-card="' + i + '"', card === i])][at] || [];
     return '<aside class="toc"><button class="tocbtn" aria-expanded="false">📑 ' + T('목차', 'Index') + '</button><nav class="tocbox" aria-label="' + T('페이지 목차', 'Page index') + '"><b class="tt">📑 ' + T('목차', 'Index') + '</b>' +
       parts.map(([s, i, t], k) => '<button class="t1' + (k === at ? ' now' : '') + '" data-slide="' + s + '">' + i + ' ' + t + '</button>' + (k === at ? '<div class="tsub">' + subs.map(([h, d, on], j) => '<button class="t2' + (on ? ' now' : '') + '" ' + d + (on ? ' aria-current="page"' : '') + '><i>' + (j + 1) + '</i><span>' + bars(fmt(h)) + '</span></button>' + (on ? '<div class="tin"></div>' : '')).join('') + (subs.length ? '' : '<div class="tin"></div>') + '</div>' : '')).join('') +
       '<button class="t1 top" data-top>⬆️ ' + T('맨 위로', 'Back to top') + '</button></nav></aside>';
@@ -229,17 +245,17 @@
     const tabs = [['concept', '📖', T('개념', 'Concepts')], ['types', '🎯', T('유형', 'Types')], ['essay', '✍️', T('서술형', 'Written')], ['final', '🏁', T('마무리', 'Unit test')]];
     let body = '';
     if (unitTab === 'concept') {
-      /* 순서: 그림 개념들 → 핵심 정리 → 유도·기원 → 예제 → 그림으로 따라 풀기 → 실수·OX */
-      const n = u.concept.length, total = n + 5, comic = slide === n + 3, c = u.concept[slide], last = slide === total - 1, note = MS.notes[id];
-      const parts = [[0, '🖼️', T('그림 개념', 'Pictures')], [n, '📚', T('핵심 정리', 'Key ideas')], [n + 1, '🧩', T('유도·기원', 'Why?')], [n + 2, '✏️', T('예제', 'Examples')], [n + 4, '⚠️', T('실수·OX', 'Mistakes')]];
+      /* 순서: 그림 개념들 → 핵심 정리 → 유도·기원 → 예제 → 그림으로 따라 풀기 → 실수·OX → 응용 */
+      const n = u.concept.length, total = n + (applyOf(id).length ? 6 : 5), comic = slide === n + 3, c = u.concept[slide], last = slide === total - 1, note = MS.notes[id];
+      const parts = [[0, '🖼️', T('그림 개념', 'Pictures')], [n, '📚', T('핵심 정리', 'Key ideas')], [n + 1, '🧩', T('유도·기원', 'Why?')], [n + 2, '✏️', T('예제', 'Examples')], [n + 4, '⚠️', T('실수·OX', 'Mistakes')], [n + 5, '🚀', T('응용', 'Apply it')]].filter(p => p[0] < total);
       const at = parts.filter(p => p[0] <= slide).length - 1;
       body = '<div class="tabs parts">' + parts.map(([s, i, t], k) => '<button data-slide="' + s + '" class="' + (k === at ? 'on' : '') + '">' + i + ' ' + t + '</button>').join('') + '</div><div class="dots">' + Array.from({ length: total }, (_, i) => '<i class="' + (i <= slide ? 'sel' : '') + '"></i>').join('') + '</div>' +
         (comic ? '<section class="card concept"><h4>🎬 ' + T('그림으로 따라 풀기', 'Follow the pictures') + '</h4><div class="comic">' + MS.comic[id].map((p, i) => '<figure style="animation-delay:' + i * 0.5 + 's"><b>' + (i + 1) + '</b><span>' + p[0] + '</span><div>' + fmt(p[1]) + '</div><figcaption>' + esc(T(p[2], p[3])) + '</figcaption></figure>').join('') + '</div></section>' :
-        slide === n ? noteCore(note, id) : slide === n + 1 ? noteWhy(id) : slide === n + 2 ? noteEx(note, id) : slide === n + 4 ? noteCheck(note, id) :
+        slide === n ? noteCore(note, id) : slide === n + 1 ? noteWhy(id) : slide === n + 2 ? noteEx(note, id) : slide === n + 4 ? noteCheck(note, id) : slide === n + 5 ? noteApply(note, id) :
         '<section class="card concept"><h4><span class="num">' + (slide + 1) + '</span>' + fmt(c.h) + '</h4>' + MS.conceptFig(id, slide, db.lang) +
         '<div class="say">' + A.raccoon('happy') + '<div class="bubble">' + fmt(MS.L(...MS.easy[id][slide])) + '</div></div>' +
         '<div class="rule"><b>📌 ' + T('시험에 쓰는 정리', 'What to write on a test') + '</b><p>' + fmt(c.p) + '</p>' + (c.ex ? '<div class="ex">' + fmt(c.ex) + '</div>' : '') + '</div><button data-slide="' + (n + 1) + '">🧩 ' + T('왜 그럴까? 유도 과정 보기', 'Why? See where it comes from') + '</button></section>') +
-        (card !== null ? cardNav(slide === n ? note.topics.length : MS.why[id].length) : '<div class="actions">' + (slide ? '<button id="cprev">← ' + T('이전', 'Back') + '</button>' : '') + (last ? '<button class="primary grow" id="check">✅ ' + T('알겠어요! 확인 문제 3개', 'Got it! 3 quick questions') + '</button>' : '<button class="primary grow" id="cnext">' + T('다음', 'Next') + ' →</button>') + '</div>') + tocOf(id, parts, at, n);
+        (card !== null ? cardNav(slide === n ? note.topics.length : slide === n + 5 ? applyOf(id).length : MS.why[id].length) : '<div class="actions">' + (slide ? '<button id="cprev">← ' + T('이전', 'Back') + '</button>' : '') + (last ? '<button class="primary grow" id="check">✅ ' + T('알겠어요! 확인 문제 3개', 'Got it! 3 quick questions') + '</button>' : '<button class="primary grow" id="cnext">' + T('다음', 'Next') + ' →</button>') + '</div>') + tocOf(id, parts, at, n);
     }
     if (unitTab === 'types' && bankLv !== null) {
       const all = MS.bankOf(id, bankLv), got = me().solved[id + ':' + bankLv] || [];
@@ -270,6 +286,7 @@
     const toText = () => { const el = app.querySelector('.concept'); if (el) el.scrollIntoView({ block: 'start' }); spy(); };
     const turn = s => { slide = s; card = null; unitView(id); toText(); };
     app.querySelectorAll('[data-card]').forEach(b => b.onclick = () => { const from = card; card = b.dataset.card === '' ? null : +b.dataset.card; unitView(id); const at = card === null && app.querySelector('.kcard[data-card="' + from + '"]'); if (at) at.scrollIntoView({ block: 'center' }); else toText(); });
+    app.querySelectorAll('[data-jump]').forEach(b => b.onclick = () => { slide = u.concept.length; card = +b.dataset.jump; unitView(id); toText(); });
     on('cnext', () => turn(slide + 1));
     on('cprev', () => turn(slide - 1));
     app.querySelectorAll('[data-slide]').forEach(b => b.onclick = () => turn(+b.dataset.slide));
@@ -594,7 +611,7 @@
 
   function talkOn(id) {
     const b = document.getElementById('talk'); if (!b) return;
-    b.onclick = () => { const box = app.querySelector('.tbox'); b.hidden = true; box.hidden = false; MS.talk.open(box, MS.talks[id][card], MS.keyFig(id, card, db.lang), db.lang, T, x => bars(fmt(x))); };
+    b.onclick = () => { const box = app.querySelector('.tbox'); b.hidden = true; box.hidden = false; const p = slide > unit(id).concept.length ? applyOf(id)[card] : null; MS.talk.open(box, p ? p.talk : MS.talks[id][card], p ? MS.moreFig(p.fig, db.lang) : MS.keyFig(id, card, db.lang), db.lang, T, x => bars(fmt(x))); };
   }
   function route() {
     header();

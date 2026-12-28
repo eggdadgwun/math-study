@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 const ctx = vm.createContext({});
-for (const f of ['js/core.js', 'js/talk.js', 'js/talk-1.js', 'js/talk-1b.js', 'js/talk-2.js', 'js/talk-2b.js', 'js/talk-3.js', 'js/talk-4.js', 'js/talk-5.js', 'js/talk-6.js', 'js/talk-6b.js', 'js/talk-ap.js', 'js/talk-pc.js', 'js/talk-st.js', 'js/talk-ib.js', 'js/units-g2.js', 'js/units-g3.js', 'js/art.js', 'js/figures.js', 'js/book.js', 'js/easy.js', 'js/high.js', 'js/units-g1.js', 'js/units-h1.js', 'js/units-h2.js', 'js/units-h3.js', 'js/keylib.js', 'js/units-ap.js', 'js/units-pc.js', 'js/units-st.js', 'js/units-ib.js', 'js/units-ib2.js', 'js/extra.js', 'js/geo.js', 'js/pics.js', 'js/comic.js', 'js/canada.js', 'js/apib.js', 'js/english.js', 'js/notes-1.js', 'js/notes-2.js', 'js/notes-3.js', 'js/notes-ap.js', 'js/notes-pc.js', 'js/notes-st.js', 'js/notes-ib.js', 'js/concepts.js', 'js/key-1.js', 'js/key-2.js', 'js/key-3.js', 'js/exlib.js', 'js/ex-1.js', 'js/ex-2.js', 'js/ex-3.js', 'js/art-ap.js', 'js/art-pc.js', 'js/art-st.js', 'js/art-ib.js', 'js/story-1.js', 'js/story-2.js', 'js/story-3.js', 'js/story-4.js', 'js/story-5.js', 'js/story-6.js', 'js/story-7.js', 'js/story-8.js', 'js/story-9.js', 'js/why-art.js', 'js/notes.js', 'js/more-lib.js', 'js/more-1.js', 'js/more-2.js', 'js/more-3.js', 'js/more-4.js', 'js/more-5.js', 'js/more-6.js', 'js/more-7.js', 'js/more-8.js', 'js/page-lib.js', 'js/page-1.js', 'js/page-1b.js', 'js/page-2.js', 'js/page-2b.js', 'js/page-2c.js', 'js/page-2d.js', 'js/page-3.js', 'js/page-3b.js', 'js/page-3c.js', 'js/page-4.js', 'js/page-4b.js', 'js/page-5.js', 'js/page-5b.js', 'js/page-6.js', 'js/page-6b.js', 'js/page-6c.js', 'js/page-7.js', 'js/page-7b.js', 'js/page-8.js', 'js/page-9.js', 'js/page-10.js', 'js/page-11.js', 'js/exam-1.js', 'js/exam-2.js', 'js/exam-3.js', 'js/exam-4.js', 'js/task-1.js', 'js/task-2.js', 'js/task-3.js', 'js/exam-gen.js', 'js/exam-lib.js']) vm.runInContext(readFileSync(new URL('../' + f, import.meta.url), 'utf8'), ctx);
+for (const f of ['js/core.js', 'js/talk.js', 'js/talk-1.js', 'js/talk-1b.js', 'js/talk-2.js', 'js/talk-2b.js', 'js/talk-3.js', 'js/talk-4.js', 'js/talk-5.js', 'js/talk-6.js', 'js/talk-6b.js', 'js/talk-ap.js', 'js/talk-pc.js', 'js/talk-st.js', 'js/talk-ib.js', 'js/units-g2.js', 'js/units-g3.js', 'js/art.js', 'js/figures.js', 'js/book.js', 'js/easy.js', 'js/high.js', 'js/units-g1.js', 'js/units-h1.js', 'js/units-h2.js', 'js/units-h3.js', 'js/keylib.js', 'js/units-ap.js', 'js/units-pc.js', 'js/units-st.js', 'js/units-ib.js', 'js/units-ib2.js', 'js/extra.js', 'js/geo.js', 'js/pics.js', 'js/comic.js', 'js/canada.js', 'js/apib.js', 'js/english.js', 'js/notes-1.js', 'js/notes-2.js', 'js/notes-3.js', 'js/notes-ap.js', 'js/notes-pc.js', 'js/notes-st.js', 'js/notes-ib.js', 'js/concepts.js', 'js/key-1.js', 'js/key-2.js', 'js/key-3.js', 'js/exlib.js', 'js/ex-1.js', 'js/ex-2.js', 'js/ex-3.js', 'js/art-ap.js', 'js/art-pc.js', 'js/art-st.js', 'js/art-ib.js', 'js/story-1.js', 'js/story-2.js', 'js/story-3.js', 'js/story-4.js', 'js/story-5.js', 'js/story-6.js', 'js/story-7.js', 'js/story-8.js', 'js/story-9.js', 'js/why-art.js', 'js/notes.js', 'js/more-lib.js', 'js/more-1.js', 'js/more-2.js', 'js/more-3.js', 'js/more-4.js', 'js/more-5.js', 'js/more-6.js', 'js/more-7.js', 'js/more-8.js', 'js/page-lib.js', 'js/page-1.js', 'js/page-1b.js', 'js/page-2.js', 'js/page-2b.js', 'js/page-2c.js', 'js/page-2d.js', 'js/page-3.js', 'js/page-3b.js', 'js/page-3c.js', 'js/page-4.js', 'js/page-4b.js', 'js/page-5.js', 'js/page-5b.js', 'js/page-6.js', 'js/page-6b.js', 'js/page-6c.js', 'js/page-7.js', 'js/page-7b.js', 'js/page-8.js', 'js/page-9.js', 'js/page-10.js', 'js/page-11.js', 'js/apply-lib.js', 'js/apply-art.js', 'js/apply-2.js', 'js/apply-2b.js', 'js/exam-1.js', 'js/exam-2.js', 'js/exam-3.js', 'js/exam-4.js', 'js/task-1.js', 'js/task-2.js', 'js/task-3.js', 'js/exam-gen.js', 'js/exam-lib.js']) vm.runInContext(readFileSync(new URL('../' + f, import.meta.url), 'utf8'), ctx);
 let n = 0, bad = [];
 for (const u of ctx.MS.units) u.levels.forEach((gen, lv) => {
   for (let i = 0; i < 2000; i++) {
@@ -315,3 +315,22 @@ for (const id in M.pages) {
 for (const id in M.why) M.why[id].forEach((x, i) => { if (!x.tale) return; tales++; const w = `${id} story ${i + 1}`; both(x.tale, w); if (x.from.ko.split('\n').length !== x.from.en.split('\n').length) pg.push(w + ' paragraphs'); });
 console.log(`${pages} key idea pages, ${pfig} pictures, ${tales} stories, ${pg.length} failures`);
 if (pg.length) { console.log(pg.join('\n')); process.exit(1); }
+
+// 응용 카드: 단원마다 3장, 쓰는 개념 번호, 상황·계획·풀이·바꿔 풀기 2개, 그림, 음성 대본
+M.applyLoad(); const ap = []; let apn = 0, apl = 0; pg.length = 0;
+for (const id in M.apply) {
+  const N = M.notes[id].topics; if (M.apply[id].length !== 3) ap.push(id + ' apply count');
+  M.apply[id].forEach((p, i) => {
+    apn++; const w = `${id} apply ${i + 1}`; both(p.name, w); both(p.sum, w); drawn2(p.fig, w); if (p.cap) both(p.cap, w); else ap.push(w + ' no caption');
+    if (!p.use.length || p.use.some(k => !N[k])) ap.push(w + ' uses: ' + p.use);
+    if (!p.hook.length || p.plan.length < 2 || p.ex.length < 3 || !p.bad.length || !p.ex[0].chk) ap.push(w + ' too short');
+    p.hook.concat(p.plan).forEach(x => both(x, w)); p.bad.forEach(x => x.forEach(y => both(y, w)));
+    p.ex.forEach(e => { both(e.q, w); if (!e.steps.length) ap.push(w + ' no steps'); e.steps.forEach(x => { both(x.f, w); if (x.t) both(x.t, w); }); if (e.chk) both(e.chk, w); if (e.fig) drawn2(e.fig, w); });
+    const T = p.talk.lines; if (T.length < 8 || !T.some(x => x.ask) || !T.some(x => x.f)) ap.push(w + ' talk too short');
+    T.forEach(x => { apl++; if (/[가-힣]/.test(x.say.en) || !/[가-힣]/.test(x.say.ko) || /[{}|^_×÷≤≥√→²]|\/\/|::/.test(x.say.ko + x.say.en)) ap.push(`${w} speech: ${x.say.ko} / ${x.say.en}`);
+      if (x.f) for (const g of ['ko', 'en']) if (/[{}]/.test(x.f[g].replace(/\{[^{}|]+(\|[^{}|]+)?\}/g, '')) || (g === 'en' && /[가-힣]/.test(x.f.en))) ap.push(`${w} board: ${x.f[g]}`); });
+  });
+}
+ap.push(...pg);
+console.log(`${apn} application cards, ${apl} spoken lines, ${ap.length} failures`);
+if (ap.length) { console.log(ap.join('\n')); process.exit(1); }

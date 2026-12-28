@@ -102,6 +102,7 @@
   F.tr = (p, q, ...r) => { /* 확률나무: 첫 가지 p, q ; 둘째 가지 네 값 */ const pt = [[34, 98], [140, 50], [140, 146], [310, 22], [310, 76], [310, 120], [310, 174]], ln = (i, j, s) => l(...pt[i], ...pt[j], GY, 2.5) + (s ? (() => { const r = i ? 0.76 : 0.5, x = pt[i][0] + r * (pt[j][0] - pt[i][0]), y = pt[i][1] + r * (pt[j][1] - pt[i][1]), f = /\{/.test(s), w = Math.max(34, f ? 0 : wide(say(s), 15) + 8); return k(x - w / 2, y - (f ? 21 : 12), w, f ? 42 : 24, '#fff', 'none', 8) + t(x, y + 5, s, 15, B); })() : ''); return S(196, ln(0, 1, p, -9), ln(0, 2, q, 20), ln(1, 3, r[0] || '', -7), ln(1, 4, r[1] || '', 19), ln(2, 5, r[2] || '', -7), ln(2, 6, r[3] || '', 19), pt.map((c, i) => o(...c, 6, i ? [sk, pk, sk, pk, sk, pk][i - 1] : '#fff', I, 2))); };
   /* 산점도 sp; 1,2/2,3/… ; a,b (직선 y = a + bx) */
   F.sp = (s, ln1) => { const p = s.split('/').map(nums), xs = p.map(q => q[0]), ys = p.map(q => q[1]), mx = Math.max(...xs) * 1.12, my = Math.max(...ys) * 1.15, v = V(60, 8, 240, 130, [-mx * 0.08, mx, -my * 0.1, my]); const c = ln1 ? nums(ln1) : null; return S(156, v.ax(), c ? v.f(x => c[0] + c[1] * x, B, 0, mx) : '', p.map(q => v.dt(q, ''))); };
+  MS.figKinds = F;
   MS.moreFig = (spec, lang) => { const p = spec.split(';').map(s => s.trim()), f = F[p[0]]; if (!f) throw new Error('no picture kind ' + p[0]); return MS.keyRun(() => f(...p.slice(1)), lang); };
   const two = s => { const p = s.split(' // '); return MS.L(p[0].trim(), (p[1] || p[0]).trim()); };
   /* MS.more[단원] = [{pts, ex: [{q, fig, steps}]}] 주제 순서대로 */

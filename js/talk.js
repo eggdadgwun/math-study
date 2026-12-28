@@ -3,14 +3,15 @@
 (function (G) {
   const MS = G.MS, W = MS.talkText = MS.talkText || {}, L = MS.L;
   const two = s => { const p = s.split(' // '); if (p.length !== 2) throw new Error('talk: ' + s); return L(p[0].trim(), p[1].trim()); };
-  MS.talkLoad = () => { MS.talks = {}; Object.keys(W).forEach(id => { const out = MS.talks[id] = []; W[id].trim().split('\n').forEach(line => {
+  MS.talkLoad = () => { MS.talks = {}; Object.keys(W).forEach(id => { MS.talks[id] = MS.talkParse(W[id], id); }); };
+  MS.talkParse = (text, id) => { const out = []; text.trim().split('\n').forEach(line => {
     const c = line[0], s = line.slice(2).trim(), p = out[out.length - 1];
     if (c === '#') out.push({ name: s, lines: [] });
     else if (c === ':') p.lines.push({ say: two(s) });
     else if (c === '?') p.lines.push({ say: two(s), ask: true });
     else if (c === '$') { const k = s.indexOf(' :: '), f = s.slice(0, k).split(' || '); if (k < 0) throw new Error('talk: ' + s); p.lines.push({ f: L(f[0].trim(), (f[1] || f[0]).trim()), say: two(s.slice(k + 4)) }); }
     else throw new Error(id + ' bad talk line: ' + line);
-  }); }); };
+  }); return out; };
   if (typeof document === 'undefined') return;
 
   const synth = G.speechSynthesis, KEY = 'mathstudy.voice';
