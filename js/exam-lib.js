@@ -2,6 +2,7 @@
    문제 글(EXAM_TEXT, exam-1.js ~, task-1.js ~): @단원 (또는 "@단원 묶음이름" = 그 과목 전용, exam-gen.js 의 examTag)
      A 적용   T 사고   C 의사소통   R 여러 부분 과제의 상황   ?A ?T ?C 그 과제의 (a) (b) (c)   ~ 그림(more-lib.js 의 그림 말)   + 풀이 한 단계 또는 살펴볼 점
    문제와 풀이는 "한국어 // English". 두 말이 같으면 한 번만 씀.
+   단원 시험 새 문제(TEST_TEXT, test-*.js)는 단원마다 8문제. 단원 시험 3회부터 10회까지 한 문제씩 들어감
    서술형 연습(WRITE_TEXT, write-*.js)은 단원마다 10문제. 문제마다 첫 줄에 = 제목. 시험지에는 섞지 않음
    채점: 객관식·단답형 1점, 적용은 단계마다 1점, 사고와 의사소통은 성취 수준 1~4 (온타리오 성취도 표)
    근거: 2026년 9월 Growing Success 개정(10~12학년 수학은 필답 기말고사, 9학년은 EQAO 평가), 성취도 네 영역을 고르게 묻기, 갈래별로 묶기 */
@@ -16,7 +17,7 @@
       const c = line[0], r = line.slice(1).trim();
       if (c === '@') { id = r.split(' ')[0]; if (!unit(id)) throw new Error('exam: no unit ' + r); u = r; own[u] = own[u] || []; }
       else if (c === '=' && solo) name = two(r);
-      else if ('ATCR'.includes(c)) { q = { id: u.replace(' ', '-') + (solo ? ':w' : c === 'R' ? ':r' : ':e') + own[u].length, unit: id, cat: c, q: two(r), fig: '', parts: [] }; at = null; if (solo) q.name = name; if (c !== 'R') q.parts.push(at = { cat: c, pts: [] }); own[u].push(q); }
+      else if ('ATCR'.includes(c)) { q = { id: u.replace(' ', '-') + (solo === 't' ? ':t' : solo ? ':w' : c === 'R' ? ':r' : ':e') + own[u].length, unit: id, cat: c, q: two(r), fig: '', parts: [] }; at = null; if (name) q.name = name; if (c !== 'R') q.parts.push(at = { cat: c, pts: [] }); own[u].push(q); }
       else if (c === '?') q.parts.push(at = { cat: r[0], q: two(r.slice(1)), pts: [] });
       else if (c === '~') q.fig = r;
       else if (c === '+') at.pts.push(two(r));
@@ -30,6 +31,10 @@
   /* 서술형 연습 10문제. 과목에서 안 배우는 내용이면 far */
   MS.written = id => (solo || (solo = read(G.WRITE_TEXT, true)))[id] || [];
   MS.writtenFar = (course, q) => MS.examOut(course, q.unit, asks(q));
+  /* 단원 시험 3~10회의 사고 문제. 이 문제가 있는 단원만 10회까지 있음 */
+  let fresh = null;
+  const newOnes = id => (fresh || (fresh = read(G.TEST_TEXT, 't')))[id] || [];
+  MS.testTasks = newOnes;
   const MIN = { A: 8, C: 8, T: 10, R: 20 };
   const asks = q => [q.q, ...q.parts.map(p => p.q)].filter(Boolean).map(v => v.en).join(' ') + (q.said ? ' ' + q.said.en + ' ' + q.topic : '');
   /* 과목에 맞는 과제: 그 과목 전용 묶음이 먼저, 과목에서 안 배우는 것은 뺌 */
@@ -84,8 +89,8 @@
 
   /* 보기 없이 물어도 되는 문제인지 */
   const open = q => { const a = q.choices[q.answer].en; return !/which|following|choose|true|statement|name|what (kind|type)/i.test(q.q.en) && !/[A-Za-z]{3,}/.test(a.replace(/sin|cos|tan|log|cm|km/g, '')) && a.length < 26; };
-  const gen = (course, us, at, lv, ok, seen) => {
-    for (let t = 0; t < 400; t++) {
+  const gen = (course, us, at, lv, ok, seen, tries = 400) => {
+    for (let t = 0; t < tries; t++) {
       const id = us[(at + (t >= 60 ? Math.floor(t / 60) : 0)) % us.length], q = MS.examAsk(course, id, lv); if (!q) { t += 29; continue; }
       const kind = id + lv + '.' + q.v;
       if (seen.has(q.q.ko) || /\bwon\b/.test(q.q.en + q.choices[0].en) || (!q.made && t % 60 < 30 && seen.has(kind)) || !ok(q)) continue;
@@ -104,14 +109,19 @@
   const make = (spec, seen) => {
     const course = spec.course || '', P = MS.examPlan(spec.type, spec.g, course), half = MS.examUnits(spec.type, spec.ids), us = MS.shuffle(half), fixed = spec.n !== undefined && spec.n !== null, n = fixed ? spec.n : 0;
     let at = MS.int(0, us.length - 1);
-    const one = (lv, ok) => { for (const l of [lv, 1, 0, 2]) { const q = gen(course, us, at++, l, ok, seen); if (q) return q; } return null; };
+    const mine = new Set(), kinds = {}, kindOf = q => q.q.en.replace(/[^A-Za-z]/g, '').slice(0, 40), more = spec.type === 'unit' && fixed && n > 1;
+    const ask = (ls, ok, set, cap) => { for (const l of ls) { const q = gen(course, us, at++, l, cap ? x => ok(x) && (kinds[kindOf(x)] || 0) < cap : ok, set, cap ? 45 : 400); if (q) { mine.add(q.q.ko); seen.add(q.q.ko); kinds[kindOf(q)] = (kinds[kindOf(q)] || 0) + 1; return q; } } return null; };
+    /* 단원 시험 3회부터: 같은 꼴의 문제는 한 시험지에 두세 개까지. 새 문제가 모자라면 이 시험지에 없는 문제를 다시 씀 */
+    const one = (lv, ok) => { const all = [lv, 1, 0, 2]; return (more && (ask([lv], ok, seen, 2) || ask(all, ok, seen, 2) || ask([lv], ok, mine, 2) || ask(all, ok, mine, 2) || ask(all, ok, seen, 3) || ask(all, ok, mine, 3))) || ask(all, ok, seen) || (more ? ask(all, ok, mine) : null); };
     const strand = q => Object.assign(q, { strand: MS.examStrand(course, q) }), any = () => true;
     if (P.eqao) {
       const mc = [0, 1].flatMap(() => HALF.flatMap(([k, fin], lv) => [...Array.from({ length: k }, () => one(lv, any)), ...Array.from({ length: fin }, () => money(lv, seen))].map(q => strand(Object.assign(q, { cat: CAT[lv] })))));
       return { eqao: true, minutes: P.minutes, mc, sa: [], long: [] };
     }
+    /* 단원 시험 7회부터는 어려운 문제를 더 많이 */
+    const late = more, hard = late && n > 5, steep = p => (hard ? [p[0] - 2, p[1] + 2] : p);
     const row = (plan, base, ok) => plan.flatMap((k, i) => Array.from({ length: k }, () => one(base + i, ok))).filter(Boolean);
-    const mc = row(P.mc, 0, any), sa = row(P.sa, 1, open);
+    const mc = row(steep(P.mc), 0, any), sa = row(hard ? [P.sa[0] - 1, P.sa[1] + 1] : P.sa, 1, open);
     /* 7·8학년 기말에는 금융 이해력 한 문제 */
     if (spec.type === 'final' && /^Grade [78]/.test(course)) mc[mc.length - 1] = money(1, seen);
     mc.forEach(q => { q.cat = 'K'; }); sa.forEach(q => { q.cat = q.level > 1 ? 'A' : 'K'; });
@@ -120,8 +130,15 @@
     const by = {}; (spec.type === 'final' ? half.slice().reverse() : half).forEach(id => { const k = MS.examStrand(course, { unit: id }).en; (by[k] = by[k] || []).push(id); });
     const order = spread(Object.values(by)), start = { A: 0, C: 1, T: 2, R: 1 };
     const from = c => { const s = start[c] % order.length, ids = order.slice(s).concat(order.slice(0, s)); return spread(ids.map(id => fits(course, id).filter(q => q.cat === c))).concat(c === 'R' ? [] : spread(ids.map(id => pages(id)[c]))); };
+    /* 3회부터: 사고는 새 문제를 한 회에 하나씩, 적용과 의사소통은 앞 회에서 안 쓴 것부터 차례로 */
+    const later = c => {
+      const id = half[0], old = from(c), list = c === 'T' ? newOnes(id).filter(q => !MS.examOut(course, id, asks(q))) : old, use = list.length ? list : old, k = P[c], at = c === 'T' && list.length ? n - 2 : n * k;
+      return Array.from({ length: Math.min(k, use.length) }, (_, i) => use[(at + i) % use.length]).sort((x, y) => x.parts[0].pts.length - y.parts[0].pts.length);
+    };
     /* 문제가 모자란 단원은 두 회가 겹치지 않게 나눔 */
-    const got = c => { const list = from(c), a = part(list, n, spec.type === 'unit' ? Math.min(P[c], Math.max(1, Math.floor(list.length / MS.PAPERS.unit))) : P[c], !fixed); return a.slice().sort((x, y) => x.parts[0].pts.length - y.parts[0].pts.length); };
+    const got = c => {
+      if (late) return later(c);
+      const list = from(c), a = part(list, n, spec.type === 'unit' ? Math.min(P[c], Math.max(1, Math.floor(list.length / 2))) : P[c], !fixed); return a.slice().sort((x, y) => x.parts[0].pts.length - y.parts[0].pts.length); };
     /* 단원 시험의 여러 부분 과제는 1회에만 들어가고, 그만큼 사고·의사소통 문제를 뺌 */
     const rich = spec.type === 'unit' && (fixed ? n === 0 : MS.int(0, 1) === 0) ? from('R').slice(0, 1) : [];
     const A = got('A'), C = rich.length ? [] : got('C'), T = rich.length ? [] : got('T'), R = rich.length ? rich : got('R');
@@ -130,7 +147,9 @@
     return { minutes: P.minutes, mc: mc.map(strand), sa: sa.map(strand), long: long.concat(R.map(q => strand(JSON.parse(JSON.stringify(q))))) };
   };
   const cache = {}, hash = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 2147483000, 17) + 1;
-  MS.PAPERS = { unit: 2, essay: 2, mid: 10, final: 10 };
+  MS.PAPERS = { unit: 10, essay: 2, mid: 10, final: 10 };
+  /* 새 문제가 없는 단원(AP·IB)의 단원 시험은 2회까지 */
+  MS.paperCount = (type, code) => (type === 'unit' && !newOnes(code).length ? 2 : MS.PAPERS[type]);
   /* 서술형 연습: n 번째 문제 하나. n 이 10 이면 열 문제 모두 (인쇄용) */
   const soloPaper = spec => { const all = MS.written(spec.code), list = JSON.parse(JSON.stringify(spec.n < all.length ? [all[spec.n]] : all)); list.forEach(q => { q.strand = MS.examStrand(spec.course || '', q); }); return { minutes: list.reduce((s, q) => s + MIN[q.cat], 0), mc: [], sa: [], long: list }; };
   MS.examPaper = spec => {
@@ -140,7 +159,7 @@
     if (!cache[key]) {
       const seen = new Set();
       MS.setSeed(hash(key));
-      try { cache[key] = Array.from({ length: MS.PAPERS[spec.type] }, (_, n) => make(Object.assign({}, spec, { n }), seen)); } finally { MS.setSeed(null); }
+      try { cache[key] = Array.from({ length: MS.paperCount(spec.type, spec.code) }, (_, n) => make(Object.assign({}, spec, { n }), seen)); } finally { MS.setSeed(null); }
     }
     return JSON.parse(JSON.stringify(cache[key][spec.n]));
   };

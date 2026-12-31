@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.28.0 - 2026-12-31
+- 개념에 "심화" 단계 추가: 중1부터 고3까지 48단원에 2장씩 96장. 그림, 단계별 풀이, 더 풀어 볼 문제 2개, 선생님 음성 설명 포함 / New "Go deeper" step in Concepts: 2 cards for each of the 48 units from Grade 7 to 12, 96 in all, with a picture, worked steps, 2 more problems and a spoken lesson
+- 단원 시험을 2회에서 10회로 늘림 (중1부터 고3까지). 3회부터는 새로 만든 사고 문제가 한 회에 하나씩 들어가고(모두 384문제), 7회부터는 어려운 문제가 더 많아요. 1회와 2회는 그대로예요 / Unit tests now have 10 forms instead of 2 for Grades 7 to 12. Each form from the 3rd on has a newly written thinking problem (384 in all), and forms 7 to 10 are harder. Forms 1 and 2 are unchanged
+
 ## v1.27.0 - 2026-12-28
 - AP와 IB 30단원에도 서술형 연습을 10문제씩 추가했어요 (300문제). 이제 78단원 모두 780문제예요 / Added 10 written problems to each of the 30 AP and IB units (300 problems). All 78 units now have them, 780 in all
 - 그래프 이론, 보로노이, 복소평면, 극좌표 그림을 새로 그렸어요 / New pictures for graph theory, Voronoi diagrams, the complex plane and polar curves
