@@ -290,6 +290,14 @@ const app = /APP_VERSION = '(\d+\.\d+\.\d+)'/.exec(read('js/version.js'))?.[1], 
 console.log(`version ${app}`);
 if (!app || app !== log) { console.log(`js/version.js ${app} != CHANGELOG ${log}`); process.exit(1); }
 
+// 앱 설치: 아이콘 크기가 적힌 것과 같고, sw.js 가 저장할 파일이 모두 있는지 (하나라도 없으면 설치가 안 됨)
+const man = JSON.parse(read('manifest.webmanifest')), pwa = [];
+for (const i of man.icons) { const b = readFileSync(new URL('../' + i.src, import.meta.url)); if (b.readUInt32BE(16) + 'x' + b.readUInt32BE(20) !== i.sizes) pwa.push(i.src + ' size'); }
+const keep = [...read('index.html').matchAll(/<(?:script|link)[^>]+(?:src|href)="([^"]+)"/g)].map(m => m[1]).concat(/EXTRA = \[(.*?)\]/.exec(read('sw.js'))[1].match(/[^', ]+/g));
+for (const f of keep) try { read(f); } catch (e) { pwa.push(f + ' missing'); }
+console.log(`installable app: ${keep.length} files, ${pwa.length} failures`);
+if (pwa.length) { console.log(pwa.join('\n')); process.exit(1); }
+
 // 부모용 화면: 아이 화면은 AI 주소에 접속할 수 없고, 부모용 화면은 키를 저장하지 않는지
 const child = read('index.html'), parentJs = read('tools/parent.js');
 const leaks = [/googleapis/.test(child + read('js/app.js')) && '아이 화면이 AI 주소를 씀', !read('js/app.js').includes('href="tools/parent.html"') && '부모용 화면 링크 없음', /setItem\((?!KEY, JSON\.stringify\(d\)\))/.test(parentJs) && '부모용 화면이 기록 말고 다른 것을 저장함'].filter(Boolean);
