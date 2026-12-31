@@ -3,6 +3,7 @@
      A 적용   T 사고   C 의사소통   R 여러 부분 과제의 상황   ?A ?T ?C 그 과제의 (a) (b) (c)   ~ 그림(more-lib.js 의 그림 말)   + 풀이 한 단계 또는 살펴볼 점
    문제와 풀이는 "한국어 // English". 두 말이 같으면 한 번만 씀.
    단원 시험 새 문제(TEST_TEXT, test-*.js)는 단원마다 8문제. 단원 시험 3회부터 10회까지 한 문제씩 들어감
+   중간·기말고사의 응용·심화 문제(TERM_TEXT, term-*.js)는 단원마다 A 2개와 T 2개. 한 회에 응용 1~2문제, 심화 1문제
    서술형 연습(WRITE_TEXT, write-*.js)은 단원마다 10문제. 문제마다 첫 줄에 = 제목. 시험지에는 섞지 않음
    채점: 객관식·단답형 1점, 적용은 단계마다 1점, 사고와 의사소통은 성취 수준 1~4 (온타리오 성취도 표)
    근거: 2026년 9월 Growing Success 개정(10~12학년 수학은 필답 기말고사, 9학년은 EQAO 평가), 성취도 네 영역을 고르게 묻기, 갈래별로 묶기 */
@@ -17,7 +18,7 @@
       const c = line[0], r = line.slice(1).trim();
       if (c === '@') { id = r.split(' ')[0]; if (!unit(id)) throw new Error('exam: no unit ' + r); u = r; own[u] = own[u] || []; }
       else if (c === '=' && solo) name = two(r);
-      else if ('ATCR'.includes(c)) { q = { id: u.replace(' ', '-') + (solo === 't' ? ':t' : solo ? ':w' : c === 'R' ? ':r' : ':e') + own[u].length, unit: id, cat: c, q: two(r), fig: '', parts: [] }; at = null; if (name) q.name = name; if (c !== 'R') q.parts.push(at = { cat: c, pts: [] }); own[u].push(q); }
+      else if ('ATCR'.includes(c)) { q = { id: u.replace(' ', '-') + (typeof solo === 'string' ? ':' + solo : solo ? ':w' : c === 'R' ? ':r' : ':e') + own[u].length, unit: id, cat: c, q: two(r), fig: '', parts: [] }; at = null; if (name) q.name = name; if (c !== 'R') q.parts.push(at = { cat: c, pts: [] }); own[u].push(q); }
       else if (c === '?') q.parts.push(at = { cat: r[0], q: two(r.slice(1)), pts: [] });
       else if (c === '~') q.fig = r;
       else if (c === '+') at.pts.push(two(r));
@@ -35,6 +36,10 @@
   let fresh = null;
   const newOnes = id => (fresh || (fresh = read(G.TEST_TEXT, 't')))[id] || [];
   MS.testTasks = newOnes;
+  /* 중간·기말고사의 응용(A)·심화(T) 문제. 단원마다 A 2개, T 2개 */
+  let term = null;
+  const termOnes = id => (term || (term = read(G.TERM_TEXT, 'm')))[id] || [];
+  MS.termTasks = termOnes;
   const MIN = { A: 8, C: 8, T: 10, R: 20 };
   const asks = q => [q.q, ...q.parts.map(p => p.q)].filter(Boolean).map(v => v.en).join(' ') + (q.said ? ' ' + q.said.en + ' ' + q.topic : '');
   /* 과목에 맞는 과제: 그 과목 전용 묶음이 먼저, 과목에서 안 배우는 것은 뺌 */
@@ -139,11 +144,20 @@
     const got = c => {
       if (late) return later(c);
       const list = from(c), a = part(list, n, spec.type === 'unit' ? Math.min(P[c], Math.max(1, Math.floor(list.length / 2))) : P[c], !fixed); return a.slice().sort((x, y) => x.parts[0].pts.length - y.parts[0].pts.length); };
+    /* 중간·기말: 적용 한두 문제는 응용, 사고 한 문제는 심화로. 심화가 모자라면 단원 시험의 새 사고 문제에서.
+       기말은 중간과 덜 겹치게 단원의 둘째 문제부터 */
+    const big = spec.type === 'mid' || spec.type === 'final';
+    const special = c => {
+      const s = (start[c] + 1) % order.length, ids = order.slice(s).concat(order.slice(0, s)), mine = f => ids.map(id => f(id).filter(q => q.cat === c && !MS.examOut(course, id, asks(q))));
+      const pool = spread(mine(termOnes).map(l => (spec.type === 'final' ? l.slice().reverse() : l))).concat(c === 'T' ? spread(mine(newOnes)) : []), k = Math.min(P[c], pool.length, c === 'A' && spec.type === 'final' && pool.length >= 14 ? 2 : 1);
+      return part(pool, n, k, !fixed);
+    };
+    const swap = c => { if (!big) return got(c); const s = special(c); return got(c).slice(0, P[c] - s.length).concat(s).sort((x, y) => x.parts[0].pts.length - y.parts[0].pts.length); };
     /* 단원 시험의 여러 부분 과제는 1회에만 들어가고, 그만큼 사고·의사소통 문제를 뺌 */
     const rich = spec.type === 'unit' && (fixed ? n === 0 : MS.int(0, 1) === 0) ? from('R').slice(0, 1) : [];
-    const A = got('A'), C = rich.length ? [] : got('C'), T = rich.length ? [] : got('T'), R = rich.length ? rich : got('R');
+    const A = swap('A'), C = rich.length ? [] : got('C'), T = rich.length ? [] : swap('T'), R = rich.length ? rich : got('R');
     let long = A.concat(C, T).map(q => strand(JSON.parse(JSON.stringify(q))));
-    if (spec.type === 'mid' || spec.type === 'final') { const names = [...new Set(half.map(id => MS.examStrand(course, { unit: id }).en))]; long = names.flatMap(s => long.filter(q => q.strand.en === s)); }
+    if (big) { const names = [...new Set(half.map(id => MS.examStrand(course, { unit: id }).en))]; long = names.flatMap(s => long.filter(q => q.strand.en === s)); }
     return { minutes: P.minutes, mc: mc.map(strand), sa: sa.map(strand), long: long.concat(R.map(q => strand(JSON.parse(JSON.stringify(q))))) };
   };
   const cache = {}, hash = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 2147483000, 17) + 1;

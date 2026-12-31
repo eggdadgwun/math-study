@@ -1,9 +1,9 @@
 // 모든 문제 생성기를 반복 실행해 형식을 검사합니다.
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
-import { answers } from './answers.mjs';
+import { answers, term } from './answers.mjs';
 const ctx = vm.createContext({});
-for (const f of ['js/core.js', 'js/talk.js', 'js/talk-1.js', 'js/talk-1b.js', 'js/talk-2.js', 'js/talk-2b.js', 'js/talk-3.js', 'js/talk-4.js', 'js/talk-5.js', 'js/talk-6.js', 'js/talk-6b.js', 'js/talk-ap.js', 'js/talk-pc.js', 'js/talk-st.js', 'js/talk-ib.js', 'js/units-g2.js', 'js/units-g3.js', 'js/art.js', 'js/figures.js', 'js/book.js', 'js/easy.js', 'js/high.js', 'js/units-g1.js', 'js/units-h1.js', 'js/units-h2.js', 'js/units-h3.js', 'js/keylib.js', 'js/units-ap.js', 'js/units-pc.js', 'js/units-st.js', 'js/units-ib.js', 'js/units-ib2.js', 'js/extra.js', 'js/geo.js', 'js/pics.js', 'js/comic.js', 'js/canada.js', 'js/apib.js', 'js/english.js', 'js/notes-1.js', 'js/notes-2.js', 'js/notes-3.js', 'js/notes-ap.js', 'js/notes-pc.js', 'js/notes-st.js', 'js/notes-ib.js', 'js/concepts.js', 'js/key-1.js', 'js/key-2.js', 'js/key-3.js', 'js/exlib.js', 'js/ex-1.js', 'js/ex-2.js', 'js/ex-3.js', 'js/art-ap.js', 'js/art-pc.js', 'js/art-st.js', 'js/art-ib.js', 'js/story-1.js', 'js/story-2.js', 'js/story-3.js', 'js/story-4.js', 'js/story-5.js', 'js/story-6.js', 'js/story-7.js', 'js/story-8.js', 'js/story-9.js', 'js/why-art.js', 'js/notes.js', 'js/more-lib.js', 'js/more-1.js', 'js/more-2.js', 'js/more-3.js', 'js/more-4.js', 'js/more-5.js', 'js/more-6.js', 'js/more-7.js', 'js/more-8.js', 'js/page-lib.js', 'js/page-1.js', 'js/page-1b.js', 'js/page-2.js', 'js/page-2b.js', 'js/page-2c.js', 'js/page-2d.js', 'js/page-3.js', 'js/page-3b.js', 'js/page-3c.js', 'js/page-4.js', 'js/page-4b.js', 'js/page-5.js', 'js/page-5b.js', 'js/page-6.js', 'js/page-6b.js', 'js/page-6c.js', 'js/page-7.js', 'js/page-7b.js', 'js/page-8.js', 'js/page-9.js', 'js/page-10.js', 'js/page-11.js', 'js/apply-lib.js', 'js/apply-art.js', 'js/apply-2.js', 'js/apply-2b.js', 'js/apply-1.js', 'js/apply-1b.js', 'js/apply-3.js', 'js/apply-4.js', 'js/apply-5.js', 'js/apply-6.js', 'js/apply-6b.js', 'js/apply-7.js', 'js/apply-8.js', 'js/apply-9.js', 'js/apply-10.js', 'js/deep-g1.js', 'js/deep-g2.js', 'js/deep-g3.js', 'js/deep-h1.js', 'js/deep-h2.js', 'js/deep-h3.js', 'js/write-1.js', 'js/write-1b.js', 'js/write-2.js', 'js/write-2b.js', 'js/write-3.js', 'js/write-3b.js', 'js/write-4.js', 'js/write-5.js', 'js/write-6.js', 'js/write-6b.js', 'js/write-7.js', 'js/write-7b.js', 'js/write-8.js', 'js/write-9.js', 'js/write-10.js', 'js/write-10b.js', 'js/exam-1.js', 'js/exam-2.js', 'js/exam-3.js', 'js/exam-4.js', 'js/task-1.js', 'js/task-2.js', 'js/task-3.js', 'js/test-g1.js', 'js/test-g2.js', 'js/test-g3.js', 'js/test-h1.js', 'js/test-h2.js', 'js/test-h3.js', 'js/exam-gen.js', 'js/exam-lib.js']) vm.runInContext(readFileSync(new URL('../' + f, import.meta.url), 'utf8'), ctx);
+for (const f of ['js/core.js', 'js/talk.js', 'js/talk-1.js', 'js/talk-1b.js', 'js/talk-2.js', 'js/talk-2b.js', 'js/talk-3.js', 'js/talk-4.js', 'js/talk-5.js', 'js/talk-6.js', 'js/talk-6b.js', 'js/talk-ap.js', 'js/talk-pc.js', 'js/talk-st.js', 'js/talk-ib.js', 'js/units-g2.js', 'js/units-g3.js', 'js/art.js', 'js/figures.js', 'js/book.js', 'js/easy.js', 'js/high.js', 'js/units-g1.js', 'js/units-h1.js', 'js/units-h2.js', 'js/units-h3.js', 'js/keylib.js', 'js/units-ap.js', 'js/units-pc.js', 'js/units-st.js', 'js/units-ib.js', 'js/units-ib2.js', 'js/extra.js', 'js/geo.js', 'js/pics.js', 'js/comic.js', 'js/canada.js', 'js/apib.js', 'js/english.js', 'js/notes-1.js', 'js/notes-2.js', 'js/notes-3.js', 'js/notes-ap.js', 'js/notes-pc.js', 'js/notes-st.js', 'js/notes-ib.js', 'js/concepts.js', 'js/key-1.js', 'js/key-2.js', 'js/key-3.js', 'js/exlib.js', 'js/ex-1.js', 'js/ex-2.js', 'js/ex-3.js', 'js/art-ap.js', 'js/art-pc.js', 'js/art-st.js', 'js/art-ib.js', 'js/story-1.js', 'js/story-2.js', 'js/story-3.js', 'js/story-4.js', 'js/story-5.js', 'js/story-6.js', 'js/story-7.js', 'js/story-8.js', 'js/story-9.js', 'js/why-art.js', 'js/notes.js', 'js/more-lib.js', 'js/more-1.js', 'js/more-2.js', 'js/more-3.js', 'js/more-4.js', 'js/more-5.js', 'js/more-6.js', 'js/more-7.js', 'js/more-8.js', 'js/page-lib.js', 'js/page-1.js', 'js/page-1b.js', 'js/page-2.js', 'js/page-2b.js', 'js/page-2c.js', 'js/page-2d.js', 'js/page-3.js', 'js/page-3b.js', 'js/page-3c.js', 'js/page-4.js', 'js/page-4b.js', 'js/page-5.js', 'js/page-5b.js', 'js/page-6.js', 'js/page-6b.js', 'js/page-6c.js', 'js/page-7.js', 'js/page-7b.js', 'js/page-8.js', 'js/page-9.js', 'js/page-10.js', 'js/page-11.js', 'js/apply-lib.js', 'js/apply-art.js', 'js/apply-2.js', 'js/apply-2b.js', 'js/apply-1.js', 'js/apply-1b.js', 'js/apply-3.js', 'js/apply-4.js', 'js/apply-5.js', 'js/apply-6.js', 'js/apply-6b.js', 'js/apply-7.js', 'js/apply-8.js', 'js/apply-9.js', 'js/apply-10.js', 'js/deep-g1.js', 'js/deep-g2.js', 'js/deep-g3.js', 'js/deep-h1.js', 'js/deep-h2.js', 'js/deep-h3.js', 'js/write-1.js', 'js/write-1b.js', 'js/write-2.js', 'js/write-2b.js', 'js/write-3.js', 'js/write-3b.js', 'js/write-4.js', 'js/write-5.js', 'js/write-6.js', 'js/write-6b.js', 'js/write-7.js', 'js/write-7b.js', 'js/write-8.js', 'js/write-9.js', 'js/write-10.js', 'js/write-10b.js', 'js/exam-1.js', 'js/exam-2.js', 'js/exam-3.js', 'js/exam-4.js', 'js/task-1.js', 'js/task-2.js', 'js/task-3.js', 'js/test-g1.js', 'js/test-g2.js', 'js/test-g3.js', 'js/test-h1.js', 'js/test-h2.js', 'js/test-h3.js', 'js/term-1.js', 'js/term-2.js', 'js/exam-gen.js', 'js/exam-lib.js']) vm.runInContext(readFileSync(new URL('../' + f, import.meta.url), 'utf8'), ctx);
 let n = 0, bad = [];
 for (const u of ctx.MS.units) u.levels.forEach((gen, lv) => {
   for (let i = 0; i < 2000; i++) {
@@ -125,6 +125,7 @@ const checkPaper = spec => {
   const p = M.examPaper(spec), course = spec.course || '', P = M.examPlan(spec.type, spec.g, course), where = `${spec.type} ${spec.code} ${course} ${spec.n}`, ids = p.long.map(q => q.id), ask = [...p.mc, ...p.sa].map(q => q.q.ko), big = spec.type === 'mid' || spec.type === 'final'; paperCount++;
   if (p.mc.length !== P.mc[0] + P.mc[1] || p.sa.length !== P.sa[0] + P.sa[1]) papers.push(where + ' size');
   if (big && ['A', 'C', 'T', 'R'].some(c => p.long.filter(q => q.cat === c).length !== P[c])) papers.push(where + ' written size');
+  if (big && !P.eqao && (['A', 'T'].some(c => !p.long.some(q => q.cat === c && /:[mt]\d+$/.test(q.id))) || p.long.some(q => /:[mt]\d+$/.test(q.id) && M.examOut(course, q.unit, q.q.en)))) papers.push(where + ' needs one applied and one deeper problem');
   if (new Set(ids).size !== ids.length || new Set(ask).size !== ask.length) papers.push(where + ' repeats');
   if ([...p.mc, ...p.sa, ...p.long].some(q => !q.fin && !M.examUnits(spec.type, spec.ids).includes(q.unit))) papers.push(where + ' outside its units');
   if ([...p.mc, ...p.sa, ...p.long].some(q => !q.strand || !q.strand.en)) papers.push(where + ' strand');
@@ -144,22 +145,30 @@ for (const type of ['unit', 'essay']) {
 const fresh = [], school = M.units.filter(u => /^[gh]\d/.test(u.id)).map(u => u.id); let freshCount = 0, redone = 0; sums = 0;
 if (Object.keys(answers).sort().join() !== [...school].sort().join()) fresh.push('answers.mjs units');
 for (const id of school) {
-  const all = M.testTasks(id), used = [...Array(8).keys()].map(k => M.examPaper({ type: 'unit', ids: [id], g: M.units.find(u => u.id === id).grade, code: id, n: k + 2 }).long.filter(q => all.some(t => t.id === q.id)).map(q => q.id)); freshCount += all.length;
-  if (all.length !== 8 || answers[id].length !== 8 || M.paperCount('unit', id) !== 10) fresh.push(id + ' count');
-  if (used.some(x => x.length !== 1) || new Set(used.flat()).size !== 8) fresh.push(`${id} new problems by form: ${JSON.stringify(used)}`);
+  for (const [get, key] of [[M.testTasks, answers], [M.termTasks, term]]) {
+  const all = get(id), exam = key === term, n = exam ? 4 : 8; freshCount += all.length;
+  const used = exam ? [] : [...Array(8).keys()].map(k => M.examPaper({ type: 'unit', ids: [id], g: M.units.find(u => u.id === id).grade, code: id, n: k + 2 }).long.filter(q => all.some(t => t.id === q.id)).map(q => q.id));
+  if (all.length !== n || !key[id] || key[id].length !== n || M.paperCount('unit', id) !== 10) fresh.push(id + ' count');
+  if (!exam && (used.some(x => x.length !== 1) || new Set(used.flat()).size !== 8)) fresh.push(`${id} new problems by form: ${JSON.stringify(used)}`);
   all.forEach((q, i) => {
     if (old.has(q.q.en) || solo.has(q.q.en)) fresh.push(q.id + ' repeated'); solo.add(q.q.en);
-    if (q.cat !== 'T' || q.parts.length !== 1 || q.parts[0].pts.length < 2 || q.parts[0].pts.length > 5) fresh.push(q.id + ' form');
+    if (q.cat !== (exam && i % 2 === 0 ? 'A' : 'T') || q.parts.length !== 1 || q.parts[0].pts.length < 2 || q.parts[0].pts.length > 5) fresh.push(q.id + ' form');
     const all = [q.q, ...q.parts[0].pts], text = q.parts[0].pts.map(p => p.ko).join('\n');
     for (const v of all) if (!v.ko || !v.en || /[가-힣]/.test(v.en) || /[{}]/.test((v.ko + v.en).replace(/\{[^{}|]+\|[^{}|]+\}|\{[^{}|]*\}/g, ''))) fresh.push(`${q.id}: ${v.ko} / ${v.en}`);
     q.parts[0].pts.forEach(p => { const at = wrote.length; numbers(p); fresh.push(...wrote.splice(at)); });
     if (q.fig) for (const l of ['ko', 'en']) { const f = M.moreFig(q.fig, l); if (/undefined|NaN|Infinity/.test(f) || (l === 'en' && /[가-힣]/.test(f))) fresh.push(q.id + ' picture ' + l); }
-    for (const x of [answers[id][i]()].flat()) { redone++; const s = String(x).replace(/-/g, '−'); if (!new RegExp((/^\d/.test(s) ? '(?<![\\d.])' : '') + s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + (/\d$/.test(s) ? '(?!\\d|\\.\\d)' : '')).test(text)) fresh.push(`${q.id} answer: worked out ${s}`); }
+    for (const x of [key[id][i]()].flat()) { redone++; const s = String(x).replace(/-/g, '−'); if (!new RegExp((/^\d/.test(s) ? '(?<![\\d.])' : '') + s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + (/\d$/.test(s) ? '(?!\\d|\\.\\d)' : '')).test(text)) fresh.push(`${q.id} answer: worked out ${s}`); }
   });
+}
 }
 console.log(`new test problems: ${freshCount} problems, ${redone} answers worked out again, ${sums} sums, ${fresh.length} failures`);
 if (fresh.length) { console.log(fresh.slice(0, 40).join('\n')); process.exit(1); }
 for (const c of M.ontario) for (const type of ['mid', 'final']) for (const n of [...Array(M.PAPERS[type]).keys(), null]) checkPaper({ type, ids: c.units.map(x => x[0]), g: c.g, code: 'ON|' + (c.code || c.name.en), course: c.code || '', n });
+/* 한국 순서의 중간·기말: 학년마다 학기별, 고2·고3은 과목별 (js/app.js 의 groups) */
+for (const g of [1, 2, 3, 4, 5, 6]) {
+  const us = M.units.filter(u => u.grade === g && /^[gh]\d/.test(u.id)), by = {}; us.forEach(u => { const k = u.course ? u.course.ko : u.term + '학기'; (by[k] = by[k] || []).push(u.id); });
+  for (const [name, ids] of Object.entries(by)) for (const type of ['mid', 'final']) for (const n of [...Array(M.PAPERS[type]).keys(), null]) checkPaper({ type, ids, g, code: g + '|' + name, course: '', n });
+}
 console.log(`school tests: ${paperCount} papers, ${papers.length} failures`);
 if (papers.length) { console.log(papers.slice(0, 40).join('\n')); process.exit(1); }
 

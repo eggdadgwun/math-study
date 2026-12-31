@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.30.0 - 2026-12-31
+- 중간고사와 기말고사에 응용·심화 문제를 넣음: 회차마다 응용 1~2문제와 심화 1문제. 중1부터 고3까지 48단원에 새로 만든 192문제(단원마다 응용 2, 심화 2)를 써요. 시험 시간과 문항 수는 그대로예요. EQAO 방식인 9학년 기말은 모두 고르는 문제라 바뀌지 않았어요 / Midterms and finals now include applied and deeper problems: 1 or 2 applied and 1 deeper in every form, from 192 newly written problems (2 applied and 2 deeper for each of the 48 units, Grades 7 to 12). Length and number of questions are unchanged. The Grade 9 final follows the all-multiple-choice EQAO style, so it stays as it was
+
 ## v1.29.0 - 2026-12-31
 - 앱처럼 설치: 홈의 "앱으로 설치하기" 버튼으로 휴대폰, 태블릿, 컴퓨터에 설치할 수 있어요. iPhone과 iPad는 버튼을 누르면 방법을 알려 줘요 / Install as an app on phones, tablets and computers with the new button on Home. On iPhone and iPad the button shows how
 - 웹주소로 한 번 열어 두면 인터넷 없이도 열려요 / Once opened from the web address, it also works offline
