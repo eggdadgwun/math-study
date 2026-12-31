@@ -20,6 +20,17 @@
     } catch (e) { /* 인터넷이 없으면 조용히 넘어감 */ }
   }
 
+  /* 앱 설치용 저장 파일(sw.js)이 있으면 새 버전을 다 받은 뒤 바꿔 끼움. 없으면 false */
+  const reach = (w, want) => new Promise((ok, no) => { const see = () => { if (want.includes(w.state)) ok(); else if (w.state === 'redundant') no(new Error('install failed')); }; w.addEventListener('statechange', see); see(); });
+  async function swap() {
+    const reg = 'serviceWorker' in navigator && await navigator.serviceWorker.getRegistration();
+    if (!reg) return false;
+    await reg.update();
+    const w = reg.installing || reg.waiting;
+    if (w) { await reach(w, ['installed', 'activating', 'activated']); w.postMessage('skip'); await reach(w, ['activated']); }
+    return true;
+  }
+
   button.onclick = async () => {
     if (location.hash === '#/play' && !confirm(ko() ? '지금 풀던 문제는 처음부터 다시 풀어야 해요. 업데이트할까요?' : 'You will lose your place in this question set. Update now?')) return;
     if (!web) { window.open('https://github.com/' + REPO + '/archive/refs/heads/main.zip', '_blank', 'noopener'); return; }
@@ -27,6 +38,7 @@
     /* 브라우저에 저장된 예전 파일을 새 파일로 바꾼 뒤 다시 열기 */
     const files = [location.pathname].concat([...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(e => e.src || e.href));
     try {
+      if (await swap()) { location.reload(); return; }
       const page = await (await fetch(location.pathname, { cache: 'reload' })).text();
       new DOMParser().parseFromString(page, 'text/html').querySelectorAll('script[src]').forEach(e => files.push(e.getAttribute('src')));
       await Promise.all([...new Set(files.map(f => new URL(f, location.href).href))].map(f => fetch(f, { cache: 'reload' })));

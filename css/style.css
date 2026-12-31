@@ -5,7 +5,7 @@ header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 14px;b
 #brand{display:flex;align-items:center;gap:6px;font-weight:800;font-size:1.2em;text-decoration:none;color:#fff;margin-right:auto}
 .logo{width:44px;height:44px;flex:none}.subj{background:#fff;color:#4a3fd0;border-radius:999px;padding:1px 10px;font-size:.72em;white-space:nowrap}@media(max-width:440px){header{gap:6px;padding:8px 10px}#brand{display:grid;grid-template-columns:auto auto;gap:0 6px;font-size:1.05em;line-height:1.3}#brand .logo{grid-row:1/3}.subj{justify-self:start;padding:0 8px}header #user{max-width:84px;padding-left:8px;padding-right:4px}header #lang{padding-left:10px;padding-right:10px}}
 #me .ava{width:48px;height:50px;display:block}#user{max-width:120px}
-#update{width:100%;background:#ffc83d;color:#27304a;font-weight:800}#update[hidden]{display:none}
+#update{width:100%;background:#ffc83d;color:#27304a;font-weight:800}#update[hidden],#install[hidden]{display:none}#install{width:100%;font-weight:800}
 nav{display:flex;gap:6px;width:100%}
 nav a{flex:1;text-align:center;color:#fff;text-decoration:none;font-size:.82em;border-radius:14px;padding:4px}
 nav a i{display:block;font-style:normal;font-size:1.5em}nav a.on{background:#fff;color:var(--accent);font-weight:800}
