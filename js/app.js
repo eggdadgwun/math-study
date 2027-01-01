@@ -200,6 +200,27 @@
   const noteEx = (n, id) => '<section class="card concept"><h4>✏️ ' + T('예제 풀이', 'Worked examples') + '</h4><p class="muted">' + T('그림의 ? 를 먼저 채워 보고, 풀이를 눌러 비교해요.', 'Fill in each ? first, then open the solution and compare.') + '</p>' + n.examples.map((e, i) => '<div class="topic"><h5><span class="num">' + T('예제 ', 'Ex. ') + (i + 1) + '</span></h5><p class="ask">' + fmt(e.q) + '</p><div class="blank">' + MS.exFig(id, i, db.lang, false) + '</div><details class="sol"><summary>👀 ' + T('풀이 보기', 'Show solution') + '</summary>' + MS.exFig(id, i, db.lang, true) + words('<ol>' + e.steps.map(s => '<li>' + fmt(s) + '</li>').join('') + '</ol>') + '</details></div>').join('') + '</section>';
   const noteCheck = (n, id) => '<section class="card concept"><h4>⚠️ ' + T('자주 하는 실수', 'Common mistakes') + '</h4><div class="topics">' + n.traps.map((t, i) => '<div class="topic">' + MS.trapFig(id, i, db.lang) + words('<p>' + fmt(t) + '</p>') + '</div>').join('') + '</div></section><section class="card concept"><h4>⭕❌ ' + T('맞을까, 틀릴까?', 'True or false?') + '</h4>' + MS.shuffle(n.ox.map((q, i) => [q, i])).map(([q, i]) => '<div class="ox" data-ok="' + (q.ok ? 1 : 0) + '"><p>' + fmt(q.t) + '</p><button data-ox="1" aria-label="' + T('맞아요', 'True') + '">⭕</button><button data-ox="0" aria-label="' + T('틀려요', 'False') + '">❌</button><div class="why" hidden><p>' + (q.ok ? '⭕ ' + T('맞는 말이에요.', 'True.') : '❌ ' + T('틀린 말이에요.', 'False.') + ' ' + fmt(q.why)) + '</p>' + MS.oxFig(id, i, db.lang) + '</div></div>').join('') + '</section>';
 
+  /* 한눈에 요약: 단원을 가운데 두고 주제가 양쪽으로 뻗는 마인드맵 (좁은 화면은 위에서 아래로). 내용은 mind.js */
+  const noteMind = id => {
+    const L = MS.mindOf(id), half = Math.ceil(L.length / 2);
+    const branch = (m, i) => '<div class="mb c' + i + '"><button class="mt" data-jump="' + i + '"><span class="num">' + (i + 1) + '</span>' + fmt(m.h) + '</button><ul><li class="ms">' + fmt(m.sum) + '</li>' + m.f.map(f => '<li class="mf">' + fmt(f) + '</li>').join('') +
+      '<li class="me"><b>✏️ ' + T('예제', 'Example') + '</b> ' + fmt(m.ex.q) + (m.ex.fig ? MS.moreFig(m.ex.fig, db.lang) : '') + '<ol>' + m.ex.steps.map(s => '<li>' + fmt(s.f) + '</li>').join('') + '</ol></li></ul></div>';
+    return bars('<section class="card concept"><h4>🧠 ' + T('한눈에 요약', 'Summary map') + '</h4><p class="muted">' + T('단원의 개념과 예제를 마인드맵으로 모았어요. 색깔 제목을 누르면 자세한 설명이 열려요.', 'Every idea of the unit with one example. Tap a coloured title to open the full page.') + '</p>' +
+      '<div class="mind"><svg class="mlines" aria-hidden="true"></svg><div class="mc">' + A.icon(id) + '<strong>' + esc(P(unit(id).title)) + '</strong></div><div class="ml">' + L.slice(0, half).map(branch).join('') + '</div><div class="mr">' + L.slice(half).map((m, i) => branch(m, i + half)).join('') + '</div></div></section>');
+  };
+  /* 가운데에서 가지 제목까지 잇는 선. 크기가 바뀔 때마다 다시 그림 */
+  const mindOn = () => {
+    const box = app.querySelector('.mind'); if (!box) return;
+    new ResizeObserver(() => {
+      const o = box.getBoundingClientRect(), c = box.querySelector('.mc').getBoundingClientRect(), wide = getComputedStyle(box).display === 'grid';
+      box.querySelector('.mlines').innerHTML = [...box.querySelectorAll('.mb')].map(b => {
+        const r = b.querySelector('.mt').getBoundingClientRect(), left = wide && r.right < c.left, y = r.top + r.height / 2 - o.top, x = (left ? r.right : r.left) - o.left;
+        const sx = wide ? (left ? c.left : c.right) - o.left : 9, sy = (wide ? c.top + c.height / 2 : c.bottom) - o.top, mid = (sx + x) / 2;
+        return '<path class="' + b.classList[1] + '" d="' + (wide ? 'M' + sx + ' ' + sy + 'C' + mid + ' ' + sy + ' ' + mid + ' ' + y + ' ' + x + ' ' + y : 'M' + sx + ' ' + sy + 'V' + (y - 10) + 'Q' + sx + ' ' + y + ' ' + x + ' ' + y) + '"/>';
+      }).reverse().join('');
+    }).observe(box);
+  };
+
   /* 유도와 기원: 공식마다 그림, 한 단계씩 바꿔 가는 식과 까닭, 처음 알아낸 이야기 */
   const noteWhy = id => {
     const L = MS.why[id];
@@ -229,7 +250,7 @@
     toc.onclick = e => { if (e.target === toc) open(false); };
     toc.onkeydown = e => { if (e.key === 'Escape') { open(false); btn.focus(); } };
     toc.querySelector('[data-top]').onclick = () => { open(false); window.scrollTo(0, 0); };
-    if (box) app.querySelectorAll('.page h5.ph, .page .mini, .page .from>b, .concept:not(.page) .topic>h5, .concept:not(.page)>h4').forEach(el => {
+    if (box) app.querySelectorAll('.page h5.ph, .page .mini, .page .from>b, .concept:not(.page) .topic>h5, .concept:not(.page)>h4, .mind .mt').forEach(el => {
       if (slide < unit(lastUnit).concept.length) return;
       const ex = el.matches('.mini,.topic>h5'), b = document.createElement('button');
       b.className = 't3' + (ex ? ' ex' : ''); b.innerHTML = ex ? el.querySelector('.num').innerHTML : el.innerHTML;
@@ -247,13 +268,13 @@
     const tabs = [['concept', '📖', T('개념', 'Concepts')], ['types', '🎯', T('유형', 'Types')], ['essay', '✍️', T('서술형', 'Written')], ['final', '🏁', T('마무리', 'Unit test')]];
     let body = '';
     if (unitTab === 'concept') {
-      /* 순서: 그림 개념들 → 핵심 정리 → 유도·기원 → 예제 → 그림으로 따라 풀기 → 실수·OX → 응용 → 심화 */
-      const n = u.concept.length, total = n + (deepOf(id).length ? 7 : applyOf(id).length ? 6 : 5), comic = slide === n + 3, c = u.concept[slide], last = slide === total - 1, note = MS.notes[id];
-      const parts = [[0, '🖼️', T('그림 개념', 'Pictures')], [n, '📚', T('핵심 정리', 'Key ideas')], [n + 1, '🧩', T('유도·기원', 'Why?')], [n + 2, '✏️', T('예제', 'Examples')], [n + 4, '⚠️', T('실수·OX', 'Mistakes')], [n + 5, '🚀', T('응용', 'Apply it')], [n + 6, '🏔️', T('심화', 'Go deeper')]].filter(p => p[0] < total);
+      /* 순서: 그림 개념들 → 핵심 정리 → 유도·기원 → 예제 → 그림으로 따라 풀기 → 실수·OX → 응용 → 심화 → 한눈에 요약 */
+      const n = u.concept.length, more = (applyOf(id).length ? 1 : 0) + (deepOf(id).length ? 1 : 0), sum = n + 5 + more, total = sum + 1, comic = slide === n + 3, c = u.concept[slide], last = slide === total - 1, note = MS.notes[id];
+      const parts = [[0, '🖼️', T('그림 개념', 'Pictures')], [n, '📚', T('핵심 정리', 'Key ideas')], [n + 1, '🧩', T('유도·기원', 'Why?')], [n + 2, '✏️', T('예제', 'Examples')], [n + 4, '⚠️', T('실수·OX', 'Mistakes')], [n + 5, '🚀', T('응용', 'Apply it')], [n + 6, '🏔️', T('심화', 'Go deeper')]].filter(p => p[0] < sum).concat([[sum, '🧠', T('요약', 'Summary')]]);
       const at = parts.filter(p => p[0] <= slide).length - 1;
       body = '<div class="tabs parts">' + parts.map(([s, i, t], k) => '<button data-slide="' + s + '" class="' + (k === at ? 'on' : '') + '">' + i + ' ' + t + '</button>').join('') + '</div><div class="dots">' + Array.from({ length: total }, (_, i) => '<i class="' + (i <= slide ? 'sel' : '') + '"></i>').join('') + '</div>' +
         (comic ? '<section class="card concept"><h4>🎬 ' + T('그림으로 따라 풀기', 'Follow the pictures') + '</h4><div class="comic">' + MS.comic[id].map((p, i) => '<figure style="animation-delay:' + i * 0.5 + 's"><b>' + (i + 1) + '</b><span>' + p[0] + '</span><div>' + fmt(p[1]) + '</div><figcaption>' + esc(T(p[2], p[3])) + '</figcaption></figure>').join('') + '</div></section>' :
-        slide === n ? noteCore(note, id) : slide === n + 1 ? noteWhy(id) : slide === n + 2 ? noteEx(note, id) : slide === n + 4 ? noteCheck(note, id) : slide > n + 4 ? noteApply(note, id, slide === n + 6) :
+        slide === sum ? noteMind(id) : slide === n ? noteCore(note, id) : slide === n + 1 ? noteWhy(id) : slide === n + 2 ? noteEx(note, id) : slide === n + 4 ? noteCheck(note, id) : slide > n + 4 ? noteApply(note, id, slide === n + 6) :
         '<section class="card concept"><h4><span class="num">' + (slide + 1) + '</span>' + fmt(c.h) + '</h4>' + MS.conceptFig(id, slide, db.lang) +
         '<div class="say">' + A.raccoon('happy') + '<div class="bubble">' + fmt(MS.L(...MS.easy[id][slide])) + '</div></div>' +
         '<div class="rule"><b>📌 ' + T('시험에 쓰는 정리', 'What to write on a test') + '</b><p>' + fmt(c.p) + '</p>' + (c.ex ? '<div class="ex">' + fmt(c.ex) + '</div>' : '') + '</div><button data-slide="' + (n + 1) + '">🧩 ' + T('왜 그럴까? 유도 과정 보기', 'Why? See where it comes from') + '</button></section>') +
@@ -274,7 +295,7 @@
 
     app.innerHTML = '<a href="#/" class="back">← ' + T('단원 목록', 'All units') + '</a><div class="unithead">' + A.icon(id) + '<div><small>' + (isOn() ? esc(MS.ontario.filter(c => (gradeTab > 7 ? c.g === gradeTab : c.g < 8) && c.units.some(x => x[0] === id)).map(c => c.code || P(c.name)).join(' → ')) : gname(u.grade) + ' · ' + esc(P(u.course))) + '</small><h2>' + esc(P(u.title)) + '</h2>' + caBadge(id, true) + '<span class="stars">' + stars(id) + '</span></div></div>' +
       '<div class="tabs">' + tabs.map(([k, i, n]) => '<button data-tab="' + k + '" class="' + (k === unitTab ? 'on' : '') + '">' + i + ' ' + n + '</button>').join('') + '</div>' + body;
-    tocOn(); talkOn(id);
+    tocOn(); talkOn(id); mindOn();
     app.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { unitTab = b.dataset.tab; bankLv = null; unitView(id); });
     const back = '#/unit/' + id, on = (e, f) => { const el = document.getElementById(e); if (el) el.onclick = f; };
     app.querySelectorAll('[data-level]').forEach(b => b.onclick = () => { const l = +b.dataset.level; start(makeSet(id, l, 6), { title: MS.types[id][l].name, back, again: () => makeSet(id, l, 6) }); });
