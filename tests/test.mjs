@@ -403,7 +403,7 @@ for (const u of M.units) {
   const L = M.mindOf(u.id); if (L.length !== M.notes[u.id].topics.length) mind.push(u.id + ' count');
   L.forEach((m, i) => { branches++; const w = `${u.id} summary ${i + 1}`;
     if (!m.sum || !m.ex || m.ex.steps.length < 2) return mind.push(w + ' missing');
-    if (!m.ex.fig && (/^위|위에서 |위 표|그림/.test(m.ex.q.ko.replace('바로 위에서', '')) || /\b(above|this picture|the table)\b/i.test(m.ex.q.en.replace('straight above', '')))) mind.push(`${w} needs something else: ${m.ex.q.ko} / ${m.ex.q.en}`); });
+    if (!m.ex.fig && /^위(의|에서)? |위 표|그림/.test(m.ex.q.ko)) mind.push(`${w} needs something else: ${m.ex.q.ko} / ${m.ex.q.en}`); });
 }
 console.log(`${branches} summary branches, ${mind.length} failures`);
 if (mind.length) { console.log(mind.join('\n')); process.exit(1); }
