@@ -60,7 +60,7 @@
 - tan x = k | x = α + nπ
 
 @triglaw | 🔺 | 삼각형 풀기: 사인법칙과 코사인법칙 // Solving triangles: sine and cosine laws
-= h2u2:6 g3u5:4,5 g2u6:4
+= h2u2:6 g3u5:4,5
 > 각 A의 맞은편 변을 a로 써요. R은 외접원, r는 내접원의 반지름, s = {a + b + c|2} 예요. // Side a is opposite angle A. R is the circumradius, r the inradius and s = {a + b + c|2}.
 | 이름~Name | 식~Formula
 - 사인법칙~sine law | {a|sin A} = {b|sin B} = {c|sin C} = 2R

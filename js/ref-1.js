@@ -255,7 +255,7 @@
 - ∑c = cn (k = 1, …, n) | 상수를 n번 더함~a constant added n times
 
 @setlogic | 🗂️ | 집합과 명제, 증명 // Sets, logic and proof
-= h1u6:1,2,3,4,5,6 ib1:1,2,3 g2u9:1
+= h1u6:1,2,3,4,5,6 ib1:1,2,3
 | 기호~Symbol | 뜻~Meaning
 - a ∈ A | a는 A의 원소~a is an element of A
 - A ⊂ B | A는 B의 부분집합~A is a subset of B

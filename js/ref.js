@@ -1,4 +1,4 @@
-/* 자료실: 공식과 표 모음. 글은 js/ref-1.js ~ ref-6.js (REF 에 [책꽂이, 글])
+/* 자료실: 공식과 표 모음. 글은 js/ref-1.js ~ ref-6.js (REF 에 [갈래, 글]). 첫 화면의 차례는 아래 SHELVES
      @이름 | 이모지 | 제목 // Title
      = 단원:주제번호,…            그 주제의 핵심 정리 페이지와 그 주제를 쓰는 응용·심화 카드에서 바로 열림
      > 읽는 법 // how to read      # 작은 제목 // subheading      ! 주의 // note
@@ -93,10 +93,10 @@
   }) };
 
   /* ---------- 읽기 / parse ---------- */
-  const sheets = [], SHELF = ['num', 'fun', 'geo', 'cal', 'sta', 'life'];
-  for (const [shelf, text] of G.REF || []) { let s = null, tb = null;
+  const sheets = [];
+  for (const [, text] of G.REF || []) { let s = null, tb = null;
     text.split('\n').forEach(x => { x = x.trim(); if (!x) return; const fail = m => { throw new Error('ref: ' + (s && s.id) + ' ' + m + ' ' + x.slice(0, 70)); }, c = x[0], v = x.slice(1).trim();
-      if (c === '@') { const p = v.split(' | '); if (p.length !== 3 || !SHELF.includes(shelf)) fail('제목'); s = { id: p[0], emo: p[1], name: two(p[2]), shelf, at: [], parts: [] }; tb = null; if (sheets.some(y => y.id === s.id)) fail('두 번'); sheets.push(s); return; }
+      if (c === '@') { const p = v.split(' | '); if (p.length !== 3) fail('제목'); s = { id: p[0], emo: p[1], name: two(p[2]), at: [], parts: [] }; tb = null; if (sheets.some(y => y.id === s.id)) fail('두 번'); sheets.push(s); return; }
       if (!s) fail('시작'); const add = (k, d) => { s.parts.push({ k, t: d }); tb = null; };
       if (c === '=') v.split(' ').forEach(p => { const [u, n] = p.split(':'); n.split(',').forEach(i => { const w = u + '/' + (i - 1); if (!s.at.includes(w)) s.at.push(w); }); });
       else if (c === '>') add('how', two(v)); else if (c === '!') add('note', two(v)); else if (c === '#') add('sub', two(v));
@@ -105,11 +105,43 @@
       else if (c === '*') { const k = v.split(' ')[0], rest = v.slice(k.length + 1); tb = null; if (k === 'fig') s.parts.push({ k, fig: rest }); else if (k === 'unitcircle') s.parts.push({ k }); else if (TOOLS[k]) s.parts.push({ k: 'tool', tool: k }); else if (TABLES[k]) { let made; s.parts.push({ k: 'made', get: () => made || (made = TABLES[k](rest)) }); } else fail('모양'); }
       else fail('모르는 줄'); }); }
   const sheet = id => sheets.find(x => x.id === id);
+  /* 자료실 첫 화면의 차례: 갈래 → 작은 묶음 → 자료 (배우는 차례대로). 새 자료는 여기에도 넣음 */
+  const SHELVES = [
+    ['🔢', L('수와 식', 'Numbers and algebra'), L('수·식', 'Algebra'), [
+      [L('수와 계산', 'Numbers'), 'prime divis signs fracdec squares surd consts'],
+      [L('지수와 식', 'Exponents and expressions'), 'explaw powers words wordprob identity polydiv'],
+      [L('수열, 집합, 복소수, 행렬', 'Sequences, sets, complex numbers, matrices'), 'seqform setlogic complex matrix graphth']]],
+    ['📈', L('함수와 방정식', 'Functions and equations'), L('함수', 'Functions'), [
+      [L('방정식과 부등식', 'Equations and inequalities'), 'eqrules systems quadeq'],
+      [L('함수와 그래프', 'Functions and graphs'), 'linear quadfun parent transform funclaw polyrat'],
+      [L('로그와 지수', 'Logs and exponentials'), 'loglaw logtable logscale evalues'],
+      [L('실제 자료와 모형', 'Real data and models'), 'models popcanada planetdata']]],
+    ['📐', L('도형과 삼각비', 'Geometry and trigonometry'), L('도형', 'Geometry'), [
+      [L('각과 삼각형', 'Angles and triangles'), 'angles congru centres similar pythag'],
+      [L('평면도형과 원', 'Plane figures and circles'), 'polygons quads areas circle'],
+      [L('입체도형과 공간', 'Solids and space'), 'polyhedra solids space'],
+      [L('삼각비와 삼각함수', 'Trigonometry'), 'trig exact triglaw trigid'],
+      [L('좌표와 벡터', 'Coordinates and vectors'), 'coord conics vector space3d polar voronoi']]],
+    ['🎢', L('미적분', 'Calculus'), L('미적분', 'Calculus'), [
+      [L('극한과 미분', 'Limits and derivatives'), 'limits deriv curve'],
+      [L('적분', 'Integrals'), 'integral areavol numeric'],
+      [L('급수와 미분방정식', 'Series and differential equations'), 'converge taylor diffeq']]],
+    ['🎲', L('확률과 통계', 'Probability and statistics'), L('통계', 'Statistics'), [
+      [L('경우의 수와 확률', 'Counting and probability'), 'counting pascal problaw markov'],
+      [L('자료 정리', 'Describing data'), 'describe sampling regress'],
+      [L('추정과 검정', 'Estimating and testing'), 'zstar testflow'],
+      [L('확률분포와 통계표', 'Distributions and tables'), 'dists normal binomtab poisson ttable chitable spearman']]],
+    ['🧰', L('돈, 단위, 기호', 'Money, units and symbols'), L('생활', 'Everyday'), [
+      [L('돈', 'Money'), 'tax finance'],
+      [L('단위와 기호', 'Units and symbols'), 'units symbols greek']]]
+  ].map(([emo, name, short, groups]) => ({ emo, name, short, groups: groups.map(([n, ids]) => ({ name: n, ids: ids.split(' ') })) }));
+  /* 이 자료를 쓰는 학년: 1~6 은 중1~고3, 8 은 AP·IB */
+  const grades = s => s.grades || (s.grades = [...new Set(s.at.map(x => MS.units.find(u => u.id === x.split('/')[0]).grade))].sort());
   /* H: { T, P, fmt, lang } 은 app.js 에서 */
   const html = (sh, H) => { const { T, fmt } = H, pic = f => MS.keyRun(f, H.lang);
     return sh.parts.map(p => { if (p.k === 'made') p = p.get(); return p.k === 'how' ? '<p class="how">👀 ' + fmt(p.t) + '</p>' : p.k === 'note' ? '<p class="rnote">⚠️ ' + fmt(p.t) + '</p>' : p.k === 'sub' ? '<h5>' + fmt(p.t) + '</h5>' : p.k === 'fig' ? MS.moreFig(p.fig, H.lang) : p.k === 'unitcircle' ? pic(circle) : p.k === 'tool' ? tool(p.tool, H) :
       '<div class="rt' + (p.head.length > 3 ? ' many' : '') + (p.big && p.rows.length > 20 ? ' tall' : '') + '" tabindex="0" role="group" aria-label="' + T('표', 'Table') + '"><table><thead><tr>' + p.head.map(c => '<th scope="col">' + fmt(c) + '</th>').join('') + '</tr></thead><tbody>' + p.rows.map(r => '<tr>' + r.map((c, i) => (i ? '<td>' + fmt(c) + '</td>' : '<th scope="row">' + fmt(c) + '</th>')).join('') + '</tr>').join('') + '</tbody></table></div>'; }).join('').replace(/∣/g, '|'); };
   /* 찾기에 쓸 글: 제목, 두 언어의 모든 글 */
-  const words = s => s.words || (s.words = JSON.stringify([s.id, s.name, s.parts.filter(p => p.k !== 'made')]).toLowerCase());
-  MS.ref = { sheets, sheet, html, on, words, TABLES, TOOLS, circle, calc: { area, tStar, chiStar, zStar, chiTail }, of: (id, tops) => sheets.filter(x => tops.some(i => x.at.includes(id + '/' + i))) };
+  const words = s => s.words || (s.words = JSON.stringify([s.id, s.name, [...new Set(s.at.map(x => x.split('/')[0]))].map(id => MS.units.find(u => u.id === id).title), s.parts.filter(p => p.k !== 'made')]).toLowerCase());
+  MS.ref = { sheets, sheet, SHELVES, grades, html, on, words, TABLES, TOOLS, circle, calc: { area, tStar, chiStar, zStar, chiTail }, of: (id, tops) => sheets.filter(x => tops.some(i => x.at.includes(id + '/' + i))) };
 })(typeof window !== 'undefined' ? window : globalThis);
