@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.32.0 - 2027-01-01
+- 위쪽 메뉴에 "자료실" 추가: 공식과 표 86가지를 여섯 갈래(수와 식, 함수, 도형, 미적분, 확률과 통계, 돈·단위·기호)로 모았어요. 낱말로 찾을 수 있고, 78단원의 핵심 정리와 응용·심화 카드에서도 바로 펼쳐 볼 수 있어요 / New "Formulas" menu: 86 sheets of formulas and tables in six groups, with search. They also open inside the key idea, applied and deeper cards of all 78 units
+- 소인수분해, 삼각비, 로그, 표준정규분포는 수를 넣으면 바로 답이 나와요 / Type a number to factor it, or to get sine, cosine, tangent, logarithms or normal probabilities
+
 ## v1.31.0 - 2027-01-01
 - 개념에 "요약" 단계 추가: 단원의 모든 개념과 예제를 마인드맵 한 장으로 모았어요. 가운데 단원에서 주제가 가지로 뻗고, 가지마다 개념 한 줄, 공식, 풀이가 있는 예제가 달려요. 78단원 모두, 주제 405개 / New "Summary" step in Concepts: a mind map of the whole unit. Each topic is a branch with the idea in one line, its formulas and a worked example. All 78 units, 405 topics
 
