@@ -109,8 +109,8 @@
   function header() {
     document.documentElement.lang = db.lang;
     document.getElementById('brand').innerHTML = '<img class="logo" src="img/logo.svg" alt=""><span>OntaLab</span> <b class="subj">' + T('수학', 'Math') + '</b>';
-    document.getElementById('nav').innerHTML = [['#/', 'home', T('홈', 'Home')], ['#/mock', 'test', T('시험', 'Tests')], ['#/wrong', 'again', T('오답노트', 'Review')], ['#/progress', 'cup', T('내 기록', 'My page')]]
-      .map(([h, i, n]) => '<a href="' + h + '"' + ((location.hash || '#/') === h ? ' class="on"' : '') + '><i>' + MS.logArt.nav(i) + '</i>' + n + '</a>').join('');
+    document.getElementById('nav').innerHTML = [['#/', 'home', T('홈', 'Home')], ['#/mock', 'test', T('시험', 'Tests')], ['#/ref', 'cards', T('자료실', 'Formulas')], ['#/wrong', 'again', T('오답노트', 'Review')], ['#/progress', 'cup', T('내 기록', 'My page')]]
+      .map(([h, i, n]) => '<a href="' + h + '"' + ((location.hash || '#/').split('/').slice(0, 2).join('/') === h ? ' class="on"' : '') + '><i>' + MS.logArt.nav(i) + '</i>' + n + '</a>').join('');
     document.getElementById('me').innerHTML = A.avatar(ava(db.cur));
     const sel = document.getElementById('user');
     sel.innerHTML = db.users.map((u, i) => '<option value="' + i + '"' + (i === db.cur ? ' selected' : '') + '>' + esc(u.name) + '</option>').join('');
@@ -168,6 +168,10 @@
   const applyOf = id => { if (!MS.apply) MS.applyLoad(); return MS.apply[id] || []; };
   /* 심화: 여러 개념을 이어 푸는 어려운 문제. 글은 deep-*.js, 화면은 응용과 같음 */
   const deepOf = id => { if (!MS.deep) MS.deepLoad(); return MS.deep[id] || []; };
+  /* 자료실의 표 (js/ref.js). 펼칠 때 그림 */
+  const refKit = () => ({ T, P, fmt, lang: db.lang });
+  const refView = (id, tops, tip) => { const a = MS.ref.of(id, tops); return a.length ? '<h5 class="ph">🗂️ ' + T('자료실: 공식과 표', 'Formulas and tables') + '</h5><p class="muted">' + tip + '</p>' + a.map(s => '<details class="sheet" data-ref="' + s.id + '"><summary>' + s.emo + ' ' + fmt(s.name) + '</summary><div class="sbody"></div></details>').join('') : ''; };
+  const refOn = () => app.querySelectorAll('[data-ref]').forEach(d => d.addEventListener('toggle', () => { const b = d.querySelector('.sbody'); if (!d.open || b.innerHTML) return; b.innerHTML = MS.ref.html(MS.ref.sheet(d.dataset.ref), refKit()); MS.ref.on(b, refKit()); }));
   const noteApply = (n, id, deep) => {
     const L = deep ? deepOf(id) : applyOf(id);
     if (card === null) return '<section class="card concept"><h4>' + (deep ? '🏔️ ' + T('심화', 'Go deeper') : '🚀 ' + T('응용', 'Apply it')) + '</h4><p class="muted">' + (deep ? T('여러 개념을 이어서 푸는 어려운 문제예요. 바로 안 풀려도 괜찮아요. 천천히 생각해 봐요.', 'Hard problems that link several ideas. It is fine to be stuck for a while. Take your time.') : T('배운 개념을 생활 속 문제에 써 봐요. 카드를 누르면 펼쳐져요.', 'Use what you learned on real situations. Tap a card to open it.')) + '</p>' + bars(listOf(L.map(p => [p.name, MS.moreFig(p.fig, db.lang), fmt(p.sum)]), T('도전하기', 'Take it on'))) + '</section>';
@@ -175,7 +179,7 @@
     return bars('<section class="card concept page"><h4><span class="num">' + (card + 1) + '</span>' + fmt(p.name) + '</h4>' + voiceOf(p.talk) +
       '<div class="hook"><b>' + (deep ? '💭 ' + T('생각할 거리', 'Something to think about') : '🌍 ' + T('이런 상황이에요', 'The situation')) + '</b>' + p.hook.map(x => '<p>' + fmt(x) + '</p>').join('') + '</div>' + figure(p.fig, p.cap) +
       '<h5 class="ph">🎯 ' + T('문제', 'The problem') + '</h5><div class="pf goal">' + fmt(e.q) + '</div>' +
-      '<div class="uses"><b>🧰 ' + T('쓰는 개념', 'Ideas you need') + '</b>' + p.use.map(k => '<button data-jump="' + k + '">📚 ' + fmt(n.topics[k].h) + '</button>').join('') + '</div>' +
+      '<div class="uses"><b>🧰 ' + T('쓰는 개념', 'Ideas you need') + '</b>' + p.use.map(k => '<button data-jump="' + k + '">📚 ' + fmt(n.topics[k].h) + '</button>').join('') + '</div>' + refView(id, p.use, T('공식이나 값을 찾아야 하면 여기서 펼쳐 봐요.', 'Open these when you need a formula or a value.')) +
       '<h5 class="ph">🧭 ' + T('계획 세우기', 'Make a plan') + '</h5><ol class="how">' + p.plan.map(x => '<li>' + fmt(x) + '</li>').join('') + '</ol>' +
       '<h5 class="ph">✏️ ' + T('계획대로 풀기', 'Carry it out') + '</h5><p class="muted">' + T('먼저 연습장에 풀어 보고 풀이를 열어요.', 'Try it on paper before opening the solution.') + '</p><details class="sol"><summary>👀 ' + T('한 줄씩 풀이 보기', 'Show the solution line by line') + '</summary>' + stepList(e.steps) + '<p class="chk">🔎 ' + fmt(e.chk) + '</p></details>' +
       '<h5 class="ph">🔁 ' + (deep ? T('한 걸음 더', 'One step further') : T('상황을 바꿔 풀기', 'Change the situation')) + '</h5>' + p.ex.slice(1).map((x, k, a) => sample(x, k, a.length, k === a.length - 1 ? 2 : 1)).join('') +
@@ -192,7 +196,7 @@
     const words = t.body.map(b => (b.f ? '<div class="pf">' : '<p>') + fmt(b.t) + (b.f ? '</div>' : '</p>')).join('');
     const main = p ? '<div class="hook"><b>🤔 ' + T('생각 열기', 'Think first') + '</b>' + p.hook.map(x => '<p>' + fmt(x) + '</p>').join('') + '</div><h5 class="ph">' + T('한눈에 보기', 'At a glance') + '</h5>' + MS.keyFig(id, i, db.lang) + words + p.body.map(block).join('') :
       MS.keyFig(id, i, db.lang) + words + '<ul class="pts">' + m.pts.map(x => '<li>' + fmt(x) + '</li>').join('') + '</ul>';
-    return bars(head + voice + main + '<h5 class="ph">✏️ ' + T('예제로 익히기', 'Worked examples') + '</h5><p class="muted">' + T('먼저 연습장에 풀어 보고 풀이를 열어요.', 'Try each one on paper before opening the solution.') + '</p>' + ex.map((e, k) => sample(e, k, ex.length)).join('') +
+    return bars(head + voice + main + refView(id, [i], T('눌러서 펼치면 표 전체가 나와요.', 'Tap to open the full table.')) + '<h5 class="ph">✏️ ' + T('예제로 익히기', 'Worked examples') + '</h5><p class="muted">' + T('먼저 연습장에 풀어 보고 풀이를 열어요.', 'Try each one on paper before opening the solution.') + '</p>' + ex.map((e, k) => sample(e, k, ex.length)).join('') +
       (p ? '<h5 class="ph">⚠️ ' + T('이런 실수 조심!', 'Watch out!') + '</h5>' + p.bad.map(([x, o]) => '<div class="badok"><p>❌ ' + fmt(x) + '</p><p>⭕ ' + fmt(o) + '</p></div>').join('') + '<h5 class="ph">🙋 ' + T('스스로 확인', 'Check yourself') + '</h5>' + p.quiz.map(([q, a]) => '<details class="self"><summary>' + fmt(q) + '</summary><p>👉 ' + fmt(a) + '</p></details>').join('') + '<div class="sum">📌 ' + fmt(p.sum) + '</div>' : '') + '</section>');
   };
   const words = s => '<details><summary>' + T('말로 읽기', 'Read it in words') + '</summary>' + s + '</details>';
@@ -295,7 +299,7 @@
 
     app.innerHTML = '<a href="#/" class="back">← ' + T('단원 목록', 'All units') + '</a><div class="unithead">' + A.icon(id) + '<div><small>' + (isOn() ? esc(MS.ontario.filter(c => (gradeTab > 7 ? c.g === gradeTab : c.g < 8) && c.units.some(x => x[0] === id)).map(c => c.code || P(c.name)).join(' → ')) : gname(u.grade) + ' · ' + esc(P(u.course))) + '</small><h2>' + esc(P(u.title)) + '</h2>' + caBadge(id, true) + '<span class="stars">' + stars(id) + '</span></div></div>' +
       '<div class="tabs">' + tabs.map(([k, i, n]) => '<button data-tab="' + k + '" class="' + (k === unitTab ? 'on' : '') + '">' + i + ' ' + n + '</button>').join('') + '</div>' + body;
-    tocOn(); talkOn(id); mindOn();
+    tocOn(); talkOn(id); mindOn(); refOn();
     app.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { unitTab = b.dataset.tab; bankLv = null; unitView(id); });
     const back = '#/unit/' + id, on = (e, f) => { const el = document.getElementById(e); if (el) el.onclick = f; };
     app.querySelectorAll('[data-level]').forEach(b => b.onclick = () => { const l = +b.dataset.level; start(makeSet(id, l, 6), { title: MS.types[id][l].name, back, again: () => makeSet(id, l, 6) }); });
@@ -641,6 +645,27 @@
     document.getElementById('reset').onclick = () => { if (confirm(T('정말 지울까요?', 'Delete all records?'))) { db.users[db.cur].data = fresh(); save(); route(); } };
   }
 
+  /* 자료실: 공식과 표를 한곳에 모은 메뉴. 표 하나는 #/ref/이름 */
+  const SHELVES = [['num', '🔢', '수와 식', 'Numbers and algebra'], ['fun', '📈', '함수와 방정식', 'Functions and equations'], ['geo', '📐', '도형과 삼각비', 'Geometry and trigonometry'], ['cal', '🎢', '미적분', 'Calculus'], ['sta', '🎲', '확률과 통계', 'Probability and statistics'], ['life', '🧰', '돈, 단위, 기호', 'Money, units and symbols']];
+  function refs(id) {
+    const s = MS.ref.sheet(id), R = MS.ref;
+    if (s) {
+      const us = [...new Set(s.at.map(x => x.split('/')[0]))].map(unit);
+      app.innerHTML = '<a class="back" href="#/ref">← ' + T('자료실', 'All formulas and tables') + '</a><section class="card concept sheetpage"><h3>' + s.emo + ' ' + fmt(s.name) + '</h3>' + R.html(s, refKit()) + '</section><section class="card"><h4>📖 ' + T('이 자료를 쓰는 단원', 'Units that use this') + '</h4><p class="reflist">' + us.sort((a, b) => a.grade - b.grade || MS.units.indexOf(a) - MS.units.indexOf(b)).map(u => '<a class="btn" href="#/unit/' + u.id + '">' + esc(P(u.title)) + ' <small class="muted">' + gname(u.grade) + '</small></a>').join('') + '</p></section>';
+      R.on(app, refKit()); return;
+    }
+    const big = ['prime', 'trig', 'logtable', 'normal'].map(R.sheet);
+    app.innerHTML = '<section class="hero">' + A.raccoon('think') + '<div><div class="bubble">' + T('공식과 표를 한곳에 모았어요. 문제를 풀다가 필요하면 찾아보세요!', 'Every formula and table in one place. Look things up while you solve!') + '</div></div></section>' +
+      '<input type="search" id="refq" class="wide" maxlength="30" placeholder="🔍 ' + T('자료 찾기: 근의 공식, 부피, 미분…', 'Find: quadratic, volume, derivative…') + '" aria-label="' + T('자료 찾기', 'Find a table') + '">' +
+      '<section class="shelf"><h3 class="ribbon">✨ ' + T('수를 넣으면 답이 나와요', 'Type a number, get the answer') + '</h3><div class="bigrefs">' + big.map(x => '<a class="card" data-id="' + x.id + '" href="#/ref/' + x.id + '"><i>' + x.emo + '</i><b>' + fmt(x.name) + '</b></a>').join('') + '</div></section>' +
+      SHELVES.map(([k, e, ko, en]) => '<section class="shelf"><h3 class="ribbon">' + e + ' ' + T(ko, en) + '</h3><div class="reflist">' + R.sheets.filter(x => x.shelf === k && !big.includes(x)).map(x => '<a class="btn" data-id="' + x.id + '" href="#/ref/' + x.id + '">' + x.emo + ' ' + fmt(x.name) + '</a>').join('') + '</div></section>').join('') + '<p class="muted center" id="refno" hidden>' + T('찾는 말이 든 자료가 없어요. 다른 말로 찾아보세요.', 'Nothing found. Try another word.') + '</p>';
+    document.getElementById('refq').oninput = e => {
+      const v = e.target.value.trim().toLowerCase(), q = v.split(/\s+/); let all = 0;
+      app.querySelectorAll('.shelf').forEach(x => { let n = 0; x.querySelectorAll('a').forEach(b => { const w = R.words(R.sheet(b.dataset.id)); b.hidden = !q.every(y => w.includes(y)); n += !b.hidden; }); x.hidden = !n; all += n; });
+      document.getElementById('refno').hidden = all > 0;
+    };
+  }
+
   function talkOn(id) {
     const b = document.getElementById('talk'); if (!b) return;
     b.onclick = () => { const box = app.querySelector('.tbox'); b.hidden = true; box.hidden = false; const at = slide - unit(id).concept.length, p = at > 0 ? (at === 6 ? deepOf(id) : applyOf(id))[card] : null; MS.talk.open(box, p ? p.talk : MS.talks[id][card], p ? MS.moreFig(p.fig, db.lang) : MS.keyFig(id, card, db.lang), db.lang, T, x => bars(fmt(x))); };
@@ -650,7 +675,7 @@
     MS.talk.stop();
     const [, page, arg] = (location.hash || '#/').split('/');
     if (page !== 'play') { stop(); session = null; }
-    ({ unit: () => unitView(arg), mock, wrong, progress, play }[page] || home)();
+    ({ unit: () => unitView(arg), ref: () => refs(arg), mock, wrong, progress, play }[page] || home)();
     window.scrollTo(0, 0);
   }
   /* 그림을 누르면 화면 가득 크게 보기 */
