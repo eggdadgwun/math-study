@@ -646,7 +646,8 @@
   }
 
   /* 자료실: 공식과 표를 한곳에 모은 메뉴. 표 하나는 #/ref/이름 */
-  const SHELVES = [['num', '🔢', '수와 식', 'Numbers and algebra'], ['fun', '📈', '함수와 방정식', 'Functions and equations'], ['geo', '📐', '도형과 삼각비', 'Geometry and trigonometry'], ['cal', '🎢', '미적분', 'Calculus'], ['sta', '🎲', '확률과 통계', 'Probability and statistics'], ['life', '🧰', '돈, 단위, 기호', 'Money, units and symbols']];
+  /* 자료를 보고 돌아오면 찾던 말, 학년, 자리를 그대로 */
+  const refAt = { q: '', g: 0, y: 0 };
   function refs(id) {
     const s = MS.ref.sheet(id), R = MS.ref;
     if (s) {
@@ -654,16 +655,29 @@
       app.innerHTML = '<a class="back" href="#/ref">← ' + T('자료실', 'All formulas and tables') + '</a><section class="card concept sheetpage"><h3>' + s.emo + ' ' + fmt(s.name) + '</h3>' + R.html(s, refKit()) + '</section><section class="card"><h4>📖 ' + T('이 자료를 쓰는 단원', 'Units that use this') + '</h4><p class="reflist">' + us.sort((a, b) => a.grade - b.grade || MS.units.indexOf(a) - MS.units.indexOf(b)).map(u => '<a class="btn" href="#/unit/' + u.id + '">' + esc(P(u.title)) + ' <small class="muted">' + gname(u.grade) + '</small></a>').join('') + '</p></section>';
       R.on(app, refKit()); return;
     }
-    const big = ['prime', 'trig', 'logtable', 'normal'].map(R.sheet);
-    app.innerHTML = '<section class="hero">' + A.raccoon('think') + '<div><div class="bubble">' + T('공식과 표를 한곳에 모았어요. 문제를 풀다가 필요하면 찾아보세요!', 'Every formula and table in one place. Look things up while you solve!') + '</div></div></section>' +
-      '<input type="search" id="refq" class="wide" maxlength="30" placeholder="🔍 ' + T('자료 찾기: 근의 공식, 부피, 미분…', 'Find: quadratic, volume, derivative…') + '" aria-label="' + T('자료 찾기', 'Find a table') + '">' +
-      '<section class="shelf"><h3 class="ribbon">✨ ' + T('수를 넣으면 답이 나와요', 'Type a number, get the answer') + '</h3><div class="bigrefs">' + big.map(x => '<a class="card" data-id="' + x.id + '" href="#/ref/' + x.id + '"><i>' + x.emo + '</i><b>' + fmt(x.name) + '</b></a>').join('') + '</div></section>' +
-      SHELVES.map(([k, e, ko, en]) => '<section class="shelf"><h3 class="ribbon">' + e + ' ' + T(ko, en) + '</h3><div class="reflist">' + R.sheets.filter(x => x.shelf === k && !big.includes(x)).map(x => '<a class="btn" data-id="' + x.id + '" href="#/ref/' + x.id + '">' + x.emo + ' ' + fmt(x.name) + '</a>').join('') + '</div></section>').join('') + '<p class="muted center" id="refno" hidden>' + T('찾는 말이 든 자료가 없어요. 다른 말로 찾아보세요.', 'Nothing found. Try another word.') + '</p>';
-    document.getElementById('refq').oninput = e => {
-      const v = e.target.value.trim().toLowerCase(), q = v.split(/\s+/); let all = 0;
-      app.querySelectorAll('.shelf').forEach(x => { let n = 0; x.querySelectorAll('a').forEach(b => { const w = R.words(R.sheet(b.dataset.id)); b.hidden = !q.every(y => w.includes(y)); n += !b.hidden; }); x.hidden = !n; all += n; });
-      document.getElementById('refno').hidden = all > 0;
+    const S = R.SHELVES, flat = x => x.toLowerCase().replace(/\s/g, ''), gs = [0, 1, 2, 3, 4, 5, 6, 8];
+    const gtext = x => { const a = R.grades(x), k = a.filter(g => g < 7), n = k.length; return [n ? (n > 1 ? T(gname(k[0]) + '~' + gname(k[n - 1]), 'Grades ' + (k[0] + 6) + '–' + (k[n - 1] + 6)) : gname(k[0])) : '', a.includes(8) ? 'AP·IB' : ''].filter(Boolean).join(', '); };
+    const tile = x => '<a class="rtile" href="#/ref/' + x.id + '"><i>' + x.emo + '</i><span><b>' + fmt(x.name) + '</b><small>' + gtext(x) + '</small></span></a>', tiles = a => '<div class="rtiles">' + a.map(tile).join('') + '</div>';
+    app.innerHTML = '<input type="search" id="refq" class="wide" maxlength="30" value="' + esc(refAt.q) + '" placeholder="🔍 ' + T('찾기: 근의 공식, 부피, 미분…', 'Find: quadratic, volume, derivative…') + '" aria-label="' + T('자료 찾기', 'Find a table') + '">' +
+      '<div class="rgrades" role="group" aria-label="' + T('학년', 'Grade') + '">' + gs.map(g => '<button data-rg="' + g + '" aria-pressed="' + (g === refAt.g) + '">' + (g ? gname(g) : T('전체', 'All')) + '</button>').join('') + '</div><div id="reflist"></div>';
+    const list = document.getElementById('reflist'), draw = () => {
+      const q = refAt.q.trim().toLowerCase().split(/\s+/).filter(Boolean), g = refAt.g, inG = x => !g || R.grades(x).includes(g);
+      if (q.length) {
+        /* 찾기: 제목에 든 것을 먼저, 내용에만 든 것을 다음에 */
+        const all = S.flatMap(s => s.groups.flatMap(c => c.ids)).map(R.sheet).filter(inG), name = x => flat(x.name.ko + '\n' + x.name.en), hit = all.filter(x => q.every(w => name(x).includes(w))), more = all.filter(x => !hit.includes(x) && q.every(w => flat(R.words(x)).includes(w)));
+        list.innerHTML = (hit.length ? '<h4 class="rsub">' + T('제목에서 찾음', 'In the title') + ' <small>' + hit.length + '</small></h4>' + tiles(hit) : '') + (more.length ? '<h4 class="rsub">' + T('내용에서 찾음', 'In the text') + ' <small>' + more.length + '</small></h4>' + tiles(more) : '') + (hit.length + more.length ? '' : '<p class="muted center">' + T('찾는 자료가 없어요. 다른 말로 찾거나 학년을 전체로 바꿔 보세요.', 'Nothing found. Try another word or choose All grades.') + '</p>');
+        return;
+      }
+      const shown = S.map((s, k) => ({ s, k, groups: s.groups.map(c => ({ name: c.name, a: c.ids.map(R.sheet).filter(inG) })).filter(c => c.a.length) })).filter(x => x.groups.length);
+      list.innerHTML = '<nav class="rjump" aria-label="' + T('갈래 바로가기', 'Jump to a group') + '">' + shown.map(({ s, k }) => '<button data-go="' + k + '" class="sh' + k + '"><i>' + s.emo + '</i>' + esc(P(s.short)) + '</button>').join('') + '</nav>' +
+        (g ? '' : '<section class="rshelf tools"><h3>✨ ' + T('수를 넣으면 답이 나와요', 'Type a number, get the answer') + '</h3>' + tiles(['prime', 'trig', 'logtable', 'normal'].map(R.sheet)) + '</section>') +
+        shown.map(({ s, k, groups }) => '<section class="rshelf sh' + k + '" id="shelf' + k + '"><h3>' + s.emo + ' ' + esc(P(s.name)) + ' <small>' + groups.reduce((n, c) => n + c.a.length, 0) + '</small></h3>' + groups.map(c => '<h4 class="rsub">' + esc(P(c.name)) + '</h4>' + tiles(c.a)).join('') + '</section>').join('');
+      list.querySelectorAll('[data-go]').forEach(b => b.onclick = () => document.getElementById('shelf' + b.dataset.go).scrollIntoView({ block: 'start' }));
     };
+    draw();
+    document.getElementById('refq').oninput = e => { refAt.q = e.target.value; draw(); };
+    app.querySelectorAll('[data-rg]').forEach(b => b.onclick = () => { refAt.g = +b.dataset.rg; app.querySelectorAll('[data-rg]').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); });
+    list.addEventListener('click', e => { if (e.target.closest('.rtile')) refAt.y = scrollY; });
   }
 
   function talkOn(id) {
@@ -676,7 +690,7 @@
     const [, page, arg] = (location.hash || '#/').split('/');
     if (page !== 'play') { stop(); session = null; }
     ({ unit: () => unitView(arg), ref: () => refs(arg), mock, wrong, progress, play }[page] || home)();
-    window.scrollTo(0, 0);
+    window.scrollTo(0, page === 'ref' && !arg ? refAt.y : 0); if (page !== 'ref' || !arg) refAt.y = 0;
   }
   /* 그림을 누르면 화면 가득 크게 보기 */
   document.addEventListener('click', e => {

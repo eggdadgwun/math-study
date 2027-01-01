@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.33.0 - 2027-01-01
+- 자료실을 찾기 쉽게 정리: 갈래마다 작은 묶음으로 나누고 배우는 차례대로 놓았어요. 학년을 골라 볼 수 있고, 갈래 바로가기가 위에 늘 보여요. 찾기는 제목에 있는 것부터 보여 주고, 자료를 보고 돌아오면 보던 자리로 돌아가요 / The Formulas page is easier to browse: small groups in learning order, a grade filter, and shortcuts that stay at the top. Search lists title matches first, and going back returns you to where you were
+
 ## v1.32.0 - 2027-01-01
 - 위쪽 메뉴에 "자료실" 추가: 공식과 표 86가지를 여섯 갈래(수와 식, 함수, 도형, 미적분, 확률과 통계, 돈·단위·기호)로 모았어요. 낱말로 찾을 수 있고, 78단원의 핵심 정리와 응용·심화 카드에서도 바로 펼쳐 볼 수 있어요 / New "Formulas" menu: 86 sheets of formulas and tables in six groups, with search. They also open inside the key idea, applied and deeper cards of all 78 units
 - 소인수분해, 삼각비, 로그, 표준정규분포는 수를 넣으면 바로 답이 나와요 / Type a number to factor it, or to get sine, cosine, tangent, logarithms or normal probabilities

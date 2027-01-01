@@ -418,6 +418,8 @@ for (const s of Rf.sheets) {
   for (let p of s.parts) { if (p.k === 'made') p = p.get(); if (p.t) refText(p.t, s.id); if (p.k === 'fig') drawn2(p.fig, s.id); if (p.head) { p.head.forEach(c => refText(c, s.id)); p.rows.forEach(r => { if (r.length !== p.head.length) rf.push(s.id + ' columns'); r.forEach(c => refText(c, s.id)); }); } }
 }
 for (const u of M.units) M.notes[u.id].topics.forEach((x, i) => { if (!linked.has(u.id + '/' + i)) rf.push(`${u.id} ${i + 1} has no sheet`); });
+/* 첫 화면의 차례에 모든 자료가 꼭 한 번씩 */
+const order = Rf.SHELVES.flatMap(s => s.groups.flatMap(c => c.ids)); if (order.slice().sort().join() !== Rf.sheets.map(s => s.id).sort().join()) rf.push('shelf order: ' + Rf.sheets.filter(s => !order.includes(s.id)).map(s => s.id) + ' missing or repeated');
 /* [표, 줄, 칸, 값]: 교과서와 시험의 표에서 아는 값 */
 for (const [k, r, c, v] of [['normal', 19, 7, '0.4750'], ['normal', 10, 1, '0.3413'], ['ttable', 0, 3, '12.706'], ['ttable', 9, 3, '2.228'], ['ttable', 29, 5, '2.750'], ['ttable', 35, 3, '1.960'], ['chitable', 0, 2, '3.841'], ['chitable', 4, 2, '11.07'], ['chitable', 19, 5, '40.00'], ['zstar', 0, 5, '2.576'], ['logs', 24, 6, '0.5378'], ['trig', 30, 1, '0.5000'], ['trig', 45, 3, '1.0000'], ['around', 9, 4, '{√(3)|3}'], ['around', 15, 1, '{11π|6}'], ['polygons', 2, 2, '108°'], ['poisson', 2, 4, '0.2707'], ['growth', 5, 5, '1.629'], ['pascal', 10, 6, '252'], ['factorials', 3, 3, '3,628,800']]) { const got = Rf.TABLES[k]().rows[r][c].ko; if (got !== v) rf.push(`${k} ${r},${c}: ${got}, not ${v}`); }
 if (Rf.TABLES.binom(5).rows[2][6].ko !== '0.3125') rf.push('binom');
