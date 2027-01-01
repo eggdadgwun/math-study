@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.31.0 - 2027-01-01
+- 개념에 "요약" 단계 추가: 단원의 모든 개념과 예제를 마인드맵 한 장으로 모았어요. 가운데 단원에서 주제가 가지로 뻗고, 가지마다 개념 한 줄, 공식, 풀이가 있는 예제가 달려요. 78단원 모두, 주제 405개 / New "Summary" step in Concepts: a mind map of the whole unit. Each topic is a branch with the idea in one line, its formulas and a worked example. All 78 units, 405 topics
+
 ## v1.30.0 - 2026-12-31
 - 중간고사와 기말고사에 응용·심화 문제를 넣음: 회차마다 응용 1~2문제와 심화 1문제. 중1부터 고3까지 48단원에 새로 만든 192문제(단원마다 응용 2, 심화 2)를 써요. 시험 시간과 문항 수는 그대로예요. EQAO 방식인 9학년 기말은 모두 고르는 문제라 바뀌지 않았어요 / Midterms and finals now include applied and deeper problems: 1 or 2 applied and 1 deeper in every form, from 192 newly written problems (2 applied and 2 deeper for each of the 48 units, Grades 7 to 12). Length and number of questions are unchanged. The Grade 9 final follows the all-multiple-choice EQAO style, so it stays as it was
 
