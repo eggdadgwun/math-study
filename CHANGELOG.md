@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.35.0 - 2027-01-02
+- 수학 기호판 추가: 시험지의 답칸을 누르면 화면 아래에 나와요. °C, ², ≤, π 같은 기호는 눌러서 넣고, 분수·제곱근·거듭제곱·극한·정적분·시그마·로그·행렬은 모양 그대로 빈칸을 채워 넣어요. 답 아래에는 교과서 모양으로 바로 보여 줘요. 키보드로 29/30 이나 lim[x->3] 처럼 써도 알아봐요 / New math keys: tap an answer line and they appear at the bottom of the screen. Tap symbols such as °C, ², ≤ and π, or fill in the boxes of a fraction, root, power, limit, integral, sum, logarithm or matrix. Your answer is shown in textbook form right below. Typing 29/30 or lim[x->3] works too
+- 극한의 x→3 은 lim 아래에, Σ의 첫 값과 끝 값은 아래와 위에 나와요 / Limits now show x→3 under lim, and sums show their limits below and above Σ
+
 ## v1.34.0 - 2027-01-02
 - 서술형 답에 "AI에게 채점 받기" 버튼 추가: 시험지를 내고 나면 풀이 문제마다 나와요. 누르면 문제, 채점 기준, 모범 답안, 내 답이 한꺼번에 복사되고 Gemini가 열려요. 붙여넣으면 오타와 교육청(OCDSB)이 쓰는 온타리오 성취 수준(R, 1~4와 백분율)과 영역별 기준으로 채점해 주니, 읽고 나서 앱의 채점 기준에 직접 표시하세요. ChatGPT나 Claude에 붙여도 돼요. 서술형 연습, 단원 시험, 중간·기말고사에서 모두 쓸 수 있어요. API 키가 필요 없고, 앱이 AI에 보내는 것은 없어요 / New "Get AI feedback" button on written answers, shown under each full-solution problem after you submit. It copies the problem, marking guide, model answer and your answer, then opens Gemini. Paste it to be marked with the Ontario achievement levels used by the OCDSB (R and 1 to 4, with percentages) and the criteria for each category, then tick the marking guide yourself. ChatGPT and Claude work too. Available in written practice, unit tests, midterms and finals. No API key, and the app itself sends nothing to an AI
 
