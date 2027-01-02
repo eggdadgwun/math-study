@@ -525,6 +525,16 @@
     save(); dropDraft(); paperView(); window.scrollTo(0, 0); if (pct >= 80) confetti();
   }
 
+  /* 누르는 순간 바로 복사. 되면 true */
+  const copyText = text => {
+    const was = document.activeElement, e = document.createElement('textarea');
+    e.value = text; e.readOnly = true; e.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px';
+    document.body.append(e); e.focus({ preventScroll: true }); e.select(); e.setSelectionRange(0, text.length);
+    let ok = false; try { ok = document.execCommand('copy'); } catch (x) { /* 아래에서 다른 방법으로 */ }
+    e.remove(); if (was && was.focus) was.focus({ preventScroll: true });
+    return ok;
+  };
+
   function paperView() {
     const s = session, p = s.paper, w = s.state === 'write', done = s.state === 'done', home = db.lang, PL = f => within(s.lang, f), all = MS.paperMarks(p), sum = total(p), parts = MS.paperParts(p), used = KATC.filter(c => all[c]), now = tally(s);
     let no = 0, part = 0, k = -1;
@@ -550,12 +560,15 @@
         x.pts.map((v, m) => '<label class="pt"><input type="checkbox" data-pt="' + k + '.' + m + '"' + (s.pts[k][m] ? ' checked' : '') + (done ? ' disabled' : '') + '> <span>' + fmt(v) + '</span></label>').join('') +
         (app1 ? '' : '<div class="lvs" data-lv="' + k + '"><b>' + T('수준', 'Level') + '</b>' + MS.LEVELS.map((v, i) => '<button data-to="' + i + '" class="' + (got === i ? 'on' : '') + '"' + (done ? ' disabled' : '') + '><b>' + (i || 'R') + '</b><span>' + esc(P(v)) + '</span></button>').join('') + '</div>') + (q.key ? MS.moreFig(q.key, db.lang) : '') + '</div>');
     };
+    /* AI에게 채점 받기: 글을 복사하고 Gemini 를 새 창으로 엶. 붙여넣기는 학생이 직접 */
+    const asks = [];
+    const askAi = (q, first) => own(() => '<div class="ai"><div><a class="btn" data-ai="' + (asks.push(() => MS.aiMark(q, q.parts.map((_, j) => s.text['l' + (first + j)]), s.lang, home)) - 1) + '" href="' + MS.AI_URL + '" target="_blank" rel="noopener noreferrer">🤖 ' + T('AI에게 채점 받기', 'Get AI feedback') + '</a><button data-aicopy="' + (asks.length - 1) + '">📋 ' + T('글만 복사', 'Copy only') + '</button></div><small>' + T('문제, 채점 기준, 내 답을 복사하고 Gemini를 열어요. 거기에 붙여넣으면 OCDSB의 성취 수준(R, 1~4)으로 채점해 줘요.', 'Copies the problem, marking guide and your answer, then opens Gemini. Paste it there to be marked with the OCDSB achievement levels (R, 1 to 4).') + '</small><div class="aibox" role="status"></div></div>');
     const longHtml = (list, t, d) => (list.length ? PL(() => head(t, d, list) + list.map(q => {
-      const one = q.parts.length === 1, mk1 = x => '<span class="nb">' + marks(MS.partMarks(x)) + ' ' + cat(x.cat) + '</span>'; no++;
+      const first = k + 1, one = q.parts.length === 1, mk1 = x => '<span class="nb">' + marks(MS.partMarks(x)) + ' ' + cat(x.cat) + '</span>'; no++;
       return '<div class="pq long"><p class="stem"><b>' + no + '.</b> ' + fmt(q.q) + (one ? ' ' + mk1(q.parts[0]) : '') + '</p>' + (q.said ? '<p class="said">' + fmt(q.said) + '</p>' : '') + figure(q) + q.parts.map((x, j) => {
         k++;
         return (one ? '' : '<div class="sub"><p class="stem"><b>(' + 'abc'[j] + ')</b> ' + fmt(x.q) + ' ' + mk1(x) + '</p>') + area('l' + k, x.cat === 'C' ? 4 : x.pts.length + 3) + (w ? '' : guide(x, k, q)) + (one ? '' : '</div>');
-      }).join('') + '</div>';
+      }).join('') + (w ? '' : askAi(q, first)) + '</div>';
     }).join('')) : '');
     const rich = p.long.filter(q => q.cat === 'R'), rest = p.long.filter(q => q.cat !== 'R'), big = s.spec.type === 'mid' || s.spec.type === 'final';
     const bodyHtml = PL(() => (big ? [...new Set(rest.map(q => q.strand.en))].map(e => { const list = rest.filter(q => q.strand.en === e); return longHtml(list, esc(P(list[0].strand)), T('풀이와 까닭을 모두 쓰세요.', 'Show full solutions and give reasons.')); }).join('') :
@@ -584,6 +597,21 @@
     each('[data-pt]', b => { b.onchange = () => { const [i, j] = b.dataset.pt.split('.').map(Number); s.pts[i][j] = b.checked; s.lvl[i] = null; show(i); recount(); }; });
     each('[data-lv] button', b => { b.onclick = () => { const i = +b.parentNode.dataset.lv; s.lvl[i] = +b.dataset.to; show(i); recount(); }; });
     each('[data-sa]', b => { b.onchange = () => { s.sa[+b.dataset.sa] = b.checked; recount(); }; });
+    /* 링크를 누르는 그 순간에 복사해야 새 창도 막히지 않음. 복사가 안 되면 창을 열지 않고 글을 보여 줌 */
+    const aiNote = (b, ok, text) => {
+      const box = b.closest('.ai').querySelector('.aibox'), blank = /\[(화면에 쓰지|Not typed)/.test(text);
+      box.innerHTML = '<p><b>' + (ok ? '✅ ' + T('복사했어요. AI 대화창에 붙여넣고 보내세요.', 'Copied. Paste it into the AI chat and send it.') : '⚠️ ' + T('자동으로 복사하지 못했어요. 아래 글을 직접 복사해 붙여넣으세요.', 'Could not copy automatically. Copy the text below and paste it yourself.')) + '</b></p><ul>' +
+        (blank ? '<li>' + T('화면에 쓰지 않은 답이 있어요. 종이에 푼 사진도 함께 올리세요.', 'Some answers are not typed. Attach a photo of your work on paper too.') + '</li>' : '') +
+        (s.state === 'mark' ? '<li>' + T('AI의 설명을 읽고, 내 답을 다시 보며 위의 채점 기준에 직접 표시하세요.', 'Read the feedback, check your answer again, then tick the marking guide above yourself.') + '</li>' : '') +
+        '<li>' + T('AI도 틀릴 수 있으니 점수는 참고만 하세요.', 'AI can be wrong, so treat its score as a guide only.') + '</li><li>' + T('ChatGPT나 Claude에 붙여넣어도 돼요. 이름 같은 개인정보는 쓰지 마세요.', 'You can paste it into ChatGPT or Claude too. Do not add your name or other personal details.') + '</li><li>' + T('Gemini는 나이 제한이 있어요(만 13세 이상, 나라마다 달라요). 열리지 않으면 부모님께 부탁하세요.', 'Gemini has an age limit (13 or older, varies by country). If it does not open for you, ask a parent.') + '</li></ul>' +
+        '<details' + (ok ? '' : ' open') + '><summary>' + T('복사한 글 보기', 'See the text') + '</summary><pre tabindex="0">' + esc(text) + '</pre></details>' + (ok ? '' : '<p><a class="btn" href="' + MS.AI_URL + '" target="_blank" rel="noopener noreferrer">' + T('Gemini 열기', 'Open Gemini') + '</a></p>');
+    };
+    each('[data-ai],[data-aicopy]', b => { b.onclick = e => {
+      const text = asks[+(b.dataset.ai || b.dataset.aicopy)](), ok = copyText(text);
+      if (ok) { aiNote(b, true, text); return; }
+      e.preventDefault();
+      (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => true, () => false).then(done => { aiNote(b, done, text); });
+    }; });
     on('plang', () => { const y = window.scrollY; s.lang = s.lang === 'en' ? 'ko' : 'en'; db.paper = s.lang; save(); paperView(); window.scrollTo(0, y); });
     on('pprint', () => window.print());
     on('pquit', () => { saveDraft(); go(s.back); });
