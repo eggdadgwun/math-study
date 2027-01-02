@@ -68,7 +68,7 @@
       x.pts.forEach((v, m) => out.push((m + 1) + '. ' + Y(v)));
     });
     out.push('', '## ' + T('내 답', 'My answer'));
-    q.parts.forEach((x, j) => out.push(name(j) + ((answers[j] || '').trim() || T('[화면에 쓰지 않았어요. 종이에 푼 사진을 함께 붙일게요.]', '[Not typed. I will attach a photo of my work on paper.]'))));
+    q.parts.forEach((x, j) => out.push(name(j) + (MS.aiText((answers[j] || '').trim(), 'ko') || T('[화면에 쓰지 않았어요. 종이에 푼 사진을 함께 붙일게요.]', '[Not typed. I will attach a photo of my work on paper.]'))));
     return out.join('\n');
   };
 })(typeof window !== 'undefined' ? window : globalThis);

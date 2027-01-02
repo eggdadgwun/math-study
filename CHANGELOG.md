@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.35.0 - 2027-01-02
+- 수학 기호판 추가: 시험지의 답칸을 누르면 화면 아래에 나와요. °C, ², ≤, π 같은 기호는 눌러서 넣고, 분수·제곱근·거듭제곱·극한·정적분·시그마·로그·행렬은 모양 그대로 빈칸을 채워 넣어요. 답 아래에는 교과서 모양으로 바로 보여 줘요. 키보드로 29/30 이나 lim[x->3] 처럼 써도 알아봐요 / New math keys: tap an answer line and they appear at the bottom of the screen. Tap symbols such as °C, ², ≤ and π, or fill in the boxes of a fraction, root, power, limit, integral, sum, logarithm or matrix. Your answer is shown in textbook form right below. Typing 29/30 or lim[x->3] works too
+- 극한의 x→3 은 lim 아래에, Σ의 첫 값과 끝 값은 아래와 위에 나와요 / Limits now show x→3 under lim, and sums show their limits below and above Σ
+
 ## v1.34.1 - 2027-01-02
 - "AI에게 채점 받기"를 누르면 이제 Gemini 탭이 바로 열리지 않고, 붙여넣는 방법을 먼저 차례대로 보여 줘요. 안내의 "Gemini 열기" 버튼으로 열어요 / "Get AI feedback" now shows the steps for pasting first, instead of opening a Gemini tab right away. Open Gemini with the button in those steps
 

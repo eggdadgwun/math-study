@@ -188,7 +188,7 @@
 
   /* 단답형 답 비교: 모양만 다른 같은 답을 맞게 봄 */
   const flat = s => String(s).toLowerCase().replace(/[−–]/g, '-').replace(/\{([^{}|]+)\|([^{}|]+)\}/g, '$1/$2').replace(/√\((\w+)\)/g, '√$1').replace(/sqrt\(?(\w+)\)?/g, '√$1').replace(/×|\*/g, '').replace(/²/g, '^2').replace(/³/g, '^3').replace(/\bpi\b/g, 'π').replace(/[\s°$]/g, '').replace(/^[a-z]=/, '');
-  MS.sameAnswer = (typed, right) => { const t = flat(typed || ''); return !!t && [right.ko, right.en].some(r => { const f = flat(r); return t === f || t === f.replace(/([\d)π])(cm|km|m|g|kg|l|ml)?[²³]?(\^\d)?$/, '$1'); }); };
+  MS.sameAnswer = (typed, right) => { const ts = [flat(typed || ''), flat(MS.answerText(typed))]; return !!ts[0] && [right.ko, right.en].some(r => { const f = flat(r); return ts.includes(f) || ts.includes(f.replace(/([\d)π])(cm|km|m|g|kg|l|ml)?[²³]?(\^\d)?$/, '$1')); }); };
 
   /* 시험 때 함께 주는 공식표 */
   const FORM = {

@@ -25,18 +25,26 @@
     .replace(/∫\[([^,\]]*),([^\]]*)\]\s*/g, (_, lo, hi) => '<span class="intg" role="img" aria-label="' + T(lo.trim() + '부터 ' + hi.trim() + '까지 적분', 'integral from ' + lo.trim() + ' to ' + hi.trim()) + '">' + INT + limits(lo, hi) + '</span>')
     .replace(/∫\s*/g, '<span class="intg" role="img" aria-label="' + T('적분', 'integral') + '">' + INT + '</span>')
     .replace(/\[([^\[\]]*)\]⟨([^,⟩]*),([^⟩]*)⟩/g, (_, f, lo, hi) => '<span class="evl"><span class="evb">' + f + '</span>' + limits(lo, hi) + '</span>');
+  /* lim (x→3) 은 조건을 lim 아래에, Σ (k=1 → n) 은 끝 값을 위에 첫 값을 아래에 */
+  const under = s => s
+    .replace(/\blim\s*\(([^()→]*?)\s*→\s*([^()]*)\)/g, (_, x, to) => '<span class="lim"><span>lim</span><span>' + x + '→' + to.trim().replace(/^-/, '−').replace(/(.)([+−-])$/, (m, a, b) => a + '<sup>' + (b === '+' ? '+' : '−') + '</sup>') + '</span></span>')
+    .replace(/([Σ∑])\s*\(([^()=→]*=[^()→]*?)\s*→\s*([^()]*)\)/g, (_, g, lo, hi) => '<span class="sig"><span>' + hi.trim() + '</span><span>' + g + '</span><span>' + lo.replace(/\s*=\s*/, '=') + '</span></span>');
   /* 두 언어가 함께 쓰는 글(문자열이거나 영어판이 있는 글)만 영어로 정리 */
   const plain = v => { const s = P(v); return db.lang === 'en' && (typeof v === 'string' || (v && v.en)) ? MS.enText(s) : s; };
   const pic = svg => (db.lang === 'en' ? MS.enArt(svg) : svg);
   const fmt = v => {
     let s = esc(plain(v));
-    s = s.replace(/√\(((?:[^()]|\([^()]*\))*)\)/g, '√<span class="ov">$1</span>');
+    s = s.replace(/([√∛])\(((?:[^()]|\([^()]*\))*)\)/g, '$1<span class="ov">$2</span>');
     s = s.replace(/\^\(([^()]*)\)/g, '<sup>$1</sup>').replace(/\^(-?\d+|[a-z])/g, '<sup>$1</sup>').replace(/log_(\d+|[a-z])/g, 'log<sub>$1</sub>');
     s = s.replace(/\bs_([xy])/g, 's<sub>$1</sub>').replace(/_\(([^()]*)\)/g, '<sub>$1</sub>').replace(/\b([acRS])_([nk\d])/g, '$1<sub>$2</sub>');
     s = s.replace(/⟦([^⟧]*)⟧/g, (_, m) => '<span class="mat">' + m.split(';').map(r => '<span>' + r.split(',').map(x => '<i>' + x + '</i>').join('') + '</span>').join('') + '</span>');
-    s = s.replace(/\{([^{}|]+)\|([^{}|]+)\}/g, '<span class="fr"><span>$1</span><span>$2</span></span>');
-    return integrals(s.replace(/(^|[\s(=,|>±])-(?=[\d\w√(<])/g, '$1−').replace(/ - /g, ' − ').replace(/\n/g, '<br>'));
+    /* 안쪽 분수부터 바깥쪽으로 */
+    for (let was = ''; was !== s;) { was = s; s = s.replace(/\{([^{}|]+)\|([^{}|]+)\}/g, '<span class="fr"><span>$1</span><span>$2</span></span>'); }
+    return under(integrals(s.replace(/(^|[\s(=,|>±])-(?=[\d\w√(<])/g, '$1−').replace(/ - /g, ' − ').replace(/\n/g, '<br>')));
   };
+  /* 학생이 쓴 답을 교과서 모양으로. 바뀌는 것이 없으면 빈 글 */
+  const pretty = text => { const t = MS.answerText(text), h = fmt({ ko: t }); return /<s/.test(h) || t !== String(text || '') ? h : ''; };
+  const mathPad = MS.mathPad({ lang: () => db.lang, folded: () => !!db.padShut, fold: v => { db.padShut = v; save(); } });
 
   /* ---------- 문제 / questions ---------- */
   const unit = id => MS.units.find(u => u.id === id);
@@ -536,12 +544,14 @@
   };
 
   function paperView() {
+    mathPad.hide();
     const s = session, p = s.paper, w = s.state === 'write', done = s.state === 'done', home = db.lang, PL = f => within(s.lang, f), all = MS.paperMarks(p), sum = total(p), parts = MS.paperParts(p), used = KATC.filter(c => all[c]), now = tally(s);
     let no = 0, part = 0, k = -1;
     const marks = n => '<span class="mk">[' + n + T('점', n === 1 ? ' mark' : ' marks') + ']</span>', cat = c => '<i class="cat" title="' + esc(P(MS.CATS[c])) + '">' + c + '</i>';
     const count = list => list.reduce((a, q) => a + (q.parts ? q.parts.reduce((b, x) => b + MS.partMarks(x), 0) : 1), 0);
     const head = (t, d, list) => '<h3 class="part">' + T('제' + (++part) + '부', 'Part ' + String.fromCharCode(64 + part)) + ': ' + t + ' ' + marks(count(list)) + '</h3><p class="dir">' + d + '</p>';
-    const area = (k, n) => '<div class="ta"><div class="rl" aria-hidden="true">' + '<i></i>'.repeat(n) + '</div><textarea data-text="' + k + '" rows="' + n + '" aria-label="' + T('답', 'Answer') + '"' + (w ? '' : ' readonly') + '>' + esc(s.text[k] || '') + '</textarea></div>';
+    const seen = k => '<div class="seen" data-seen="' + k + '" data-tag="' + T('이렇게 보여요', 'Looks like') + '">' + pretty(s.text[k]) + '</div>';
+    const area = (k, n) => '<div class="ta"><div class="rl" aria-hidden="true">' + '<i></i>'.repeat(n) + '</div><textarea data-text="' + k + '" rows="' + n + '" aria-label="' + T('답', 'Answer') + '"' + (w ? '' : ' readonly') + '>' + esc(s.text[k] || '') + '</textarea></div>' + seen(k);
     const own = f => within(home, f), figure = q => (q.fig ? '<div class="figbox">' + MS.moreFig(q.fig, db.lang) + '</div>' : '');
     /* 문제 생성기의 그림 가운데 푸는 데 필요한 것만. 단원 아이콘과 꾸밈 그림은 뺌 */
     const shot = q => { if (q.made) return ''; const f = MS.qfig(q); return /icon mini/.test(f) || (!q.pic && /^(g2u[12349]|g3u[123])$/.test(q.unit)) ? '' : '<div class="figbox">' + pic(f) + '</div>'; };
@@ -549,9 +559,9 @@
       const ok = s.mc[i] === q.answer; no++;
       return (p.eqao && i % 27 === 0 ? head(T((i ? '둘' : '첫') + '째 시간', 'Session ' + (i ? 2 : 1)), T('27문항, 60분쯤. 가장 알맞은 답을 하나 고르세요. 두 시간 사이에 쉬어도 됩니다.', '27 questions, about 60 minutes. Choose the best answer. You may take a break between sessions.'), p.mc.slice(i, i + 27)) : '') + '<div class="pq">' + '<p class="stem"><b>' + no + '.</b> ' + fmt(q.q) + '</p>' + shot(q) + '<div class="opts">' + q.choices.map((c, k) => '<button data-mc="' + i + '.' + k + '" class="' + (s.mc[i] === k ? 'sel' : '') + (!w && k === q.answer ? ' right' : '') + '"' + (w ? '' : ' disabled') + '><em>' + ABCD[k] + '</em><span>' + fmt(c) + '</span></button>').join('') + '</div>' + (w ? '' : own(() => '<div class="ans">' + (ok ? '⭕ ' : '❌ ') + T('정답 ', 'Answer ') + '<b>' + ABCD[q.answer] + '</b> · ' + fmt(q.explain) + '</div>' + (ok || q.made ? '' : detail(q, s.mc[i])))) + '</div>';
     }).join('')) : '';
-    const saHtml = !p.sa.length ? '' : PL(() => head(T('단답형', 'Short Answer'), T('답만 쓰세요. 분수는 3/4, 제곱근은 √5 처럼 써도 됩니다.', 'Write only the final answer. You may type fractions as 3/4 and roots as √5.'), p.sa) + p.sa.map((q, i) => {
+    const saHtml = !p.sa.length ? '' : PL(() => head(T('단답형', 'Short Answer'), T('답만 쓰세요. 답칸을 누르면 수학 기호판이 나옵니다. 분수는 3/4 처럼 써도 됩니다.', 'Write only the final answer. Tap the answer line for math keys. You may also type fractions as 3/4.'), p.sa) + p.sa.map((q, i) => {
       no++;
-      return '<div class="pq"><p class="stem"><b>' + no + '.</b> ' + fmt(q.q) + ' <span class="nb">' + marks(1) + ' ' + cat(q.cat) + '</span></p>' + shot(q) + '<label class="sa">' + T('답', 'Answer') + ': <input data-text="s' + i + '" autocomplete="off" value="' + esc(s.text['s' + i] || '') + '"' + (w ? '' : ' readonly') + '></label>' + (w ? '' : own(() => '<div class="ans">' + T('정답', 'Answer') + ' <mark>' + fmt(q.choices[q.answer]) + '</mark> · ' + fmt(q.explain) + '<label class="pt"><input type="checkbox" data-sa="' + i + '"' + (s.sa[i] ? ' checked' : '') + (done ? ' disabled' : '') + '> ' + T('내 답이 맞았어요 (모양이 달라도 값이 같으면 정답)', 'My answer is correct (equal values count, even in another form)') + '</label></div>')) + '</div>';
+      return '<div class="pq"><p class="stem"><b>' + no + '.</b> ' + fmt(q.q) + ' <span class="nb">' + marks(1) + ' ' + cat(q.cat) + '</span></p>' + shot(q) + '<label class="sa">' + T('답', 'Answer') + ': <input data-text="s' + i + '" autocomplete="off" value="' + esc(s.text['s' + i] || '') + '"' + (w ? '' : ' readonly') + '></label>' + seen('s' + i) + (w ? '' : own(() => '<div class="ans">' + T('정답', 'Answer') + ' <mark>' + fmt(q.choices[q.answer]) + '</mark> · ' + fmt(q.explain) + '<label class="pt"><input type="checkbox" data-sa="' + i + '"' + (s.sa[i] ? ' checked' : '') + (done ? ' disabled' : '') + '> ' + T('내 답이 맞았어요 (모양이 달라도 값이 같으면 정답)', 'My answer is correct (equal values count, even in another form)') + '</label></div>')) + '</div>';
     }).join(''));
     /* 풀이 문제 하나. 부분이 여럿이면 (a) (b) (c) */
     const guide = (x, k, q) => {
@@ -593,7 +603,7 @@
     const show = i => { const box = app.querySelector('[data-lv="' + i + '"]'), v = partGot(s, parts[i], i); if (box) box.querySelectorAll('button').forEach(x => x.classList.toggle('on', +x.dataset.to === v)); };
     /* 답을 고를 때 화면을 새로 그리지 않아 쓰던 글이 그대로 남음 */
     each('[data-mc]', b => { b.onclick = () => { const [i, k] = b.dataset.mc.split('.').map(Number); s.mc[i] = s.mc[i] === k ? null : k; b.parentNode.querySelectorAll('button').forEach((x, j) => x.classList.toggle('sel', s.mc[i] === j)); saveDraft(); }; });
-    each('[data-text]', b => { const fit = () => { if (b.tagName === 'TEXTAREA' && b.scrollHeight > b.clientHeight + 4) b.style.height = Math.ceil(b.scrollHeight / 32) * 32 + 'px'; }; b.oninput = () => { s.text[b.dataset.text] = b.value; fit(); }; b.onchange = saveDraft; if (b.value) fit(); });
+    each('[data-text]', b => { const fit = () => { if (b.tagName === 'TEXTAREA' && b.scrollHeight > b.clientHeight + 4) b.style.height = Math.ceil(b.scrollHeight / 32) * 32 + 'px'; }; b.oninput = () => { s.text[b.dataset.text] = b.value; fit(); app.querySelector('[data-seen="' + b.dataset.text + '"]').innerHTML = pretty(b.value); }; b.onchange = saveDraft; if (b.value) fit(); });
     each('[data-pt]', b => { b.onchange = () => { const [i, j] = b.dataset.pt.split('.').map(Number); s.pts[i][j] = b.checked; s.lvl[i] = null; show(i); recount(); }; });
     each('[data-lv] button', b => { b.onclick = () => { const i = +b.parentNode.dataset.lv; s.lvl[i] = +b.dataset.to; show(i); recount(); }; });
     each('[data-sa]', b => { b.onchange = () => { s.sa[+b.dataset.sa] = b.checked; recount(); }; });
