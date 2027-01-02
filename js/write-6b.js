@@ -21,7 +21,7 @@ C ∫ x e^(x^2) dx와 ∫ x e^x dx는 비슷해 보이지만 방법이 다릅니
 + x e^x − e^x + C
 = 곡선으로 둘러싸인 넓이 // Area between curves
 A 곡선 y = √(x)와 직선 y = {1|2}x로 둘러싸인 넓이를 구하고, y축 방향으로 적분해도 같은지 확인하세요. // Find the area enclosed by y = √(x) and y = {1|2}x. Check it by integrating along the y-axis.
-~ gr; -0.6,5.5,-0.5,3; D0,4|R1,0|P0.5,0; R1,0; P0.5,0
+~ gr; -0.6,5.5,-0.5,3; D0,4|R1,0|P0.5,0; R1,0; P0.5,0; p4,2
 + √(x) = {1|2}x에서 x = 0, 4 // √(x) = {1|2}x gives x = 0, 4
 + ∫[0, 4] (√(x) − {1|2}x) dx = {16|3} − 4 = {4|3}
 + y로 쓰면 x = 2y가 x = y^2의 오른쪽 // In terms of y, x = 2y is to the right of x = y^2
@@ -69,7 +69,7 @@ R 물통에서 물이 t시간일 때 시간마다 r(t) = 6e^(−0.5t) (L)의 빠
 + 짧은 시간마다 빠르기 × 시간을 더한 것이 적분 // The integral adds rate × time over many short intervals
 = 도자기 꽃병 // A pottery vase
 R 꽃병의 안쪽은 높이 x cm에서 잘랐을 때 반지름이 r(x) = 3 + sin({π|6}x) (cm)인 원입니다. (0 ≤ x ≤ 12) // At height x cm, the inside of a vase is a circle of radius r(x) = 3 + sin({π|6}x) cm, for 0 ≤ x ≤ 12.
-~ gr; -1,13,-5,5; =; J0,12|S1,0.5236,3; J0,12|S-1,0.5236,-3; G0,-3,0,3; G12,-3,12,3; x3; x6; x9; x12
+~ gr; -1,13,-5,5; =; J0,12|S1,0.5236,3; J0,12|S-1,0.5236,-3; G0,-3,0,3; G12,-3,12,3; x3; x6; x9; x12; p0,3; p0,-3
 ?A 가장 넓은 곳과 가장 좁은 곳의 높이와 반지름을 구하세요. // Find the heights and radii where the vase is widest and narrowest.
 + sin = 1: x = 3 cm에서 4 cm // sin = 1: 4 cm at x = 3 cm
 + sin = −1: x = 9 cm에서 2 cm // sin = −1: 2 cm at x = 9 cm

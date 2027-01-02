@@ -14,7 +14,7 @@ A 다음 적분이 수렴하는지 판단하고, 수렴하면 값을 구하세�
 + ③ lim (b→∞) (2√(b) − 2) = ∞, 발산 // ③ lim (b→∞) (2√(b) − 2) = ∞, diverges
 = 끝이 없는데 넓이가 있다 // Endless but finite
 C 곡선 y = {1|x^2} 아래의 x ≥ 1인 영역은 끝없이 길지만 넓이가 1입니다. 어떻게 그럴 수 있는지 설명하고, y = {1|x}은 왜 다른지 말하세요. // The region under y = {1|x^2} for x ≥ 1 goes on for ever but has area 1. Explain how that is possible, and why y = {1|x} is different.
-~ gr; -0.5,8,-0.2,1.4; J1,7.9|I1,2; j1,7.9|I1,1; x1; y1
+~ gr; -0.5,8,-0.2,1.4; J1,7.9|I1,2; j1,7.9|I1,1; x1; y1; p1,1
 + b까지의 넓이는 1 − {1|b}이라 아무리 가도 1을 넘지 않음 // The area up to b is 1 − {1|b}, which never passes 1
 + 멀리 갈수록 높이가 아주 빨리 낮아져 더해지는 넓이가 거의 없음 // The height falls so fast that far out almost nothing is added
 + {1|x}은 넓이가 ln b로 끝없이 커짐 // For {1|x} the area is ln b, which grows without limit

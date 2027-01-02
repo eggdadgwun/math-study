@@ -100,5 +100,6 @@
   MS.keyLib = X; MS.keyArt = {};
   /* f 를 lang 말로 그림. 글자 자리는 MS.keyBoxes 에 남겨 테스트가 겹침을 검사 */
   MS.keyRun = (f, lang) => { en = lang === 'en'; boxes = []; const s = f ? f() : ''; MS.keyBoxes = boxes; en = false; return s; };
+  MS.keyBoxFree = (x0, x1, y0, y1) => !boxes.some(b => Math.min(b.x1, x1) > Math.max(b.x0, x0) && Math.min(b.y1, y1) > Math.max(b.y0, y0));
   MS.keyFig = (id, i, lang) => MS.keyRun(MS.keyArt[id] && MS.keyArt[id][i], lang);
 })(typeof window !== 'undefined' ? window : globalThis);

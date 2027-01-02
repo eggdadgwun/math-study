@@ -105,13 +105,13 @@
 # 일차함수 y = x 와 절댓값 y = ∣x∣ // Linear y = x and absolute value y = ∣x∣
 * fig gr; -4,4,-3,4; P1,0; A1
 # 이차함수 y = x^2 과 삼차함수 y = x^3 // Quadratic y = x^2 and cubic y = x^3
-* fig gr; -3,3,-4,5; P1,0,0; P1,0,0,0
+* fig gr; -3,3,-4,5; P1,0,0; P1,0,0,0; g1,1
 # 반비례 y = {1|x} 과 제곱근 y = √(x) // Reciprocal y = {1|x} and root y = √(x)
-* fig gr; -4,4,-4,4; H1; R1
+* fig gr; -4,4,-4,4; H1; R1; g1,1
 # 지수 y = 2^x 과 로그 y = log₂ x // Exponential y = 2^x and logarithm y = log₂ x
 * fig gr; -4,5,-4,5; E2; L2
 # 사인 y = sin x 와 코사인 y = cos x // Sine y = sin x and cosine y = cos x
-* fig gr; -1,7,-1.6,1.6; S1; C1
+* fig gr; -1,7,-1.6,1.6; S1; C1; p0.785,0.707; p3.927,-0.707
 > 그림마다 파란 선이 제목의 첫째 함수, 빨간 선이 둘째 함수예요. // In each picture the blue curve is the first function in the title and the red one is the second.
 | 함수~Function | 정의역~Domain | 치역~Range | 특징~Feature
 - y = x^2 | 모든 실수~all real | y ≥ 0 | y축 대칭~symmetric about the y-axis

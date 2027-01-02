@@ -153,7 +153,7 @@ $ d = {∣ax₁ + by₁ + c∣|√(a^2 + b^2)}
 = 원의 방정식 // Equation of a circle
 $ (x − a)^2 + (y − b)^2 = r^2
 + x^2 + y^2 − 4x + 2y − 4 = 0 처럼 펼쳐져 있으면 완전제곱으로 묶어요. (x − 2)^2 + (y + 1)^2 = 9 // If it is expanded, like x^2 + y^2 − 4x + 2y − 4 = 0, complete the squares: (x − 2)^2 + (y + 1)^2 = 9
-@ gr; -2,6,-5,3; O2,-1,3,3; G2,-1,5,-1; p2,-1,(2,−1) :: 중심 (2, −1), 반지름 3 // Centre (2, −1), radius 3
+@ gr; -2,6,-5,3; O2,-1,3,3; G2,-1,5,-1; p2,-1,(2,−1); g5,-1 :: 중심 (2, −1), 반지름 3 // Centre (2, −1), radius 3
 = 직선과의 관계 // Meeting a line
 % 중심에서 직선까지 d ; 만나는 점 / d < r ; 2개 / d = r ; 1개, 접한다 / d > r ; 0개 // centre to line d ; common points / d < r ; 2 / d = r ; 1, tangent / d > r ; 0
 + 판별식으로도 할 수 있지만 d와 r을 비교하는 편이 훨씬 빨라요. // A discriminant works too, but comparing d with r is much faster.
@@ -192,7 +192,7 @@ $ 기울기 m → y = mx ± r√(m^2 + 1) // slope m → y = mx ± r√(m^2 + 1)
 $ 점 (x, y) → (x + a, y + b) // point (x, y) → (x + a, y + b)
 $ 식: x 대신 x − a, y 대신 y − b // equation: put x − a for x and y − b for y
 + 옮긴 뒤의 점 (X, Y)는 옮기기 전에 (X − a, Y − b) 였어요. 원래 식은 옮기기 전의 점이 지키는 약속이니 되돌려서 넣는 거예요. 수수께끼 해결! // The new point (X, Y) was at (X − a, Y − b). The old equation speaks about old points, so we go back before substituting. Riddle solved!
-@ gr; -3,6,-4,3; O0,0,2,2; O3,-1,2,2; p0,0; p3,-1,(3,−1) :: 원은 중심만 옮기면 된다 // For a circle just move the centre
+@ gr; -3,6,-4,3; O0,0,2,2; O3,-1,2,2; p0,0; p3,-1,(3,−1); p1.887,0.662; p1.113,-1.662 :: 원은 중심만 옮기면 된다 // For a circle just move the centre
 = 대칭이동 // Reflections
 % 무엇에 대해 ; 점 (x, y) ; 식에서 / x축 ; (x, −y) ; y 대신 −y / y축 ; (−x, y) ; x 대신 −x / 원점 ; (−x, −y) ; 둘 다 / 직선 y = x ; (y, x) ; x와 y를 바꾼다 // in ; point (x, y) ; in the equation / x-axis ; (x, −y) ; −y for y / y-axis ; (−x, y) ; −x for x / origin ; (−x, −y) ; both / line y = x ; (y, x) ; swap x and y
 = 가장 짧은 길 // The shortest route
@@ -583,7 +583,7 @@ $ y = √(a(x − p)) + q → (p, q) 에서 시작 // y = √(a(x − p)) + q �
 > x = 1: √(4) = 2, 1 - 3 = -2 → 가짜 || x = 1: √(4) = 2, 1 - 3 = -2 → false
 > x = 6 :: √(9) = 3, 6 − 3 = 3
 ? 직선 y = x + k 와 곡선 y = √(x) 가 두 점에서 만나는 k의 범위는? // For which k does y = x + k meet y = √(x) twice?
-@ gr; -0.6,3,-0.5,2.2; R1; P1,0; P1,0.25; p0,0; p0.25,0.5
+@ gr; -0.6,3,-0.5,2.2; R1; P1,0; P1,0.25; p0,0; p0.25,0.5; g1,1
 > 접할 때: (x + k)^2 = x → x^2 + (2k - 1)x + k^2 = 0 || tangent: (x + k)^2 = x → x^2 + (2k - 1)x + k^2 = 0
 > D = (2k - 1)^2 - 4k^2 = 1 - 4k = 0 → k = {1|4}
 > 시작점 (0, 0)을 지날 때 k = 0 || through the start (0, 0): k = 0

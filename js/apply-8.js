@@ -227,7 +227,7 @@ $ 60°:  100,    80°:  288,    89°:  2865 :: 60도에서 100미터, 80도에�
 $ 1 + tan^2 θ = sec^2 θ :: 해안을 따라간 거리와 불빛의 길이도 피타고라스로 이어져 있어요. // The distance along the shore and the beam are tied by Pythagoras.
 : 시컨트를 외우려 하지 말고, 분모에 간 코사인이라고 생각하세요. // Do not memorize secant. Think of it as a cosine gone downstairs.
 # 두 소리가 만나면 // When two sounds meet
-@ gr; -0.6,7,-2.7,2.8; J0,6.6|S2,1,0,1.0472; Y1; p0,1.732; y1; y2; x6.28 :: 합쳐진 소리 y = sin x + √(3) cos x = 2 sin (x + {π|3}) // The combined sound y = sin x + √(3) cos x = 2 sin (x + {π|3})
+@ gr; -0.6,7,-2.7,2.8; J0,6.6|S2,1,0,1.0472; Y1; p0,1.732; y1; y2; x6.28; p1.571,1; p5.76,1 :: 합쳐진 소리 y = sin x + √(3) cos x = 2 sin (x + {π|3}) // The combined sound y = sin x + √(3) cos x = 2 sin (x + {π|3})
 k 4,5
 ~ 두 스피커에서 sin x 와 √(3) cos x 의 소리가 함께 나와요. // Two speakers play sin x and √(3) cos x together.
 ? 합쳐진 소리를 하나의 사인으로 나타내고 가장 큰 세기를 구하세요. // Write the combined sound as a single sine and find its greatest strength.

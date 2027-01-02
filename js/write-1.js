@@ -392,7 +392,7 @@ R 오타와에서 60 km 떨어진 공원까지 자전거로 갑니다. // You pl
 + 반비례 그래프는 처음에 가파르고 뒤로 갈수록 완만함 // An inverse graph is steep at first and flattens later
 = 두 물탱크 // Two water tanks
 R 물탱크 A에는 1분에 4 L씩 물이 들어갑니다. B에는 처음부터 18 L가 있고 1분에 2.5 L씩 들어갑니다. // Tank A fills at 4 L per minute from empty. Tank B already has 18 L and fills at 2.5 L per minute.
-~ gr; 0,16,-9,64; P4,0; P2.5,18; x4; x8; x12; y20; y40; y60
+~ gr; 0,16,-9,64; P4,0; P2.5,18; x4; x8; x12; y20; y40; y60; p12,48
 ?A x분 뒤 두 탱크의 물의 양을 식으로 쓰고, 정비례인 쪽을 고르세요. // Write equations for the water in each tank after x minutes and say which one is direct proportion.
 + A: y = 4x
 + B: y = 2.5x + 18

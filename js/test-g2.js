@@ -157,7 +157,7 @@ T 어느 학교의 작년 학생 수는 500명이었습니다. 올해 남학생�
 + 올해 남학생 300 × 1.06 = 318명, 여학생 200 × 0.96 = 192명 // This year: 300 × 1.06 = 318 boys and 200 × 0.96 = 192 girls
 @g2u5
 T 두 직선 y = x + 2, y = −x + 6과 x축으로 둘러싸인 삼각형의 넓이를 구하세요. // Find the area of the triangle enclosed by y = x + 2, y = −x + 6 and the x-axis.
-~ gr; -4,8,-1,6; P1,2; P-1,6
+~ gr; -4,8,-1,6; P1,2; P-1,6; p2,4
 + x절편은 −2와 6이므로 밑변은 6 − (−2) = 8 // The x-intercepts are −2 and 6, so the base is 6 − (−2) = 8
 + x + 2 = −x + 6에서 x = 2, y = 4 // x + 2 = −x + 6 gives x = 2 and y = 4
 + 높이는 4이고 넓이는 {1|2} × 8 × 4 = 16 // The height is 4 and the area is {1|2} × 8 × 4 = 16

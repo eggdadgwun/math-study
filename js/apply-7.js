@@ -264,7 +264,7 @@ $ P = 1000:   −125 :: 800을 넘으면 어떨까요? 괄호 안이 음수가 �
 
   W.ap4 = `
 # 하루 동안의 평균 기온 // The average temperature of a day
-@ gr; -1,13.5,-2.5,21; D0,12|P15.0929580; J0,12|S8,0.2617994,10; Y15.093; x12; y10; y18 :: 직사각형의 넓이와 곡선 아래의 넓이가 같다 // The rectangle and the curve have the same area beneath them
+@ gr; -1,13.5,-2.5,21; D0,12|P15.0929580; J0,12|S8,0.2617994,10; Y15.093; x12; y10; y18; p2.636,15.093; p9.364,15.093 :: 직사각형의 넓이와 곡선 아래의 넓이가 같다 // The rectangle and the curve have the same area beneath them
 k 1,2
 ~ 아침 6시부터 t시간 뒤의 기온이 T = 10 + 8 sin {πt|12} (°C)예요. (0 ≤ t ≤ 12) // The temperature t hours after 6 a.m. is T = 10 + 8 sin {πt|12} (°C), for 0 ≤ t ≤ 12.
 ? 이 12시간 동안의 평균 기온은 몇 °C일까요? // What is the average temperature over these 12 hours?

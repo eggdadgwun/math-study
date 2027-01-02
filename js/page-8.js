@@ -334,7 +334,7 @@ $ 매출 = x(N − kx) → x = {N|2k} 에서 최대 // revenue = x(N − kx) →
 = 답을 하나로 // Just one answer
 $ −{π|2} ≤ arcsin x ≤ {π|2},  0 ≤ arccos x ≤ π
 $ −{π|2} < arctan x < {π|2}
-@ gr; -4,7,-1.7,1.7; S1,1,0; Y0.5; p0.5236,0.5; p2.618,0.5 :: sin x = {1|2} 인 각은 끝없이 많다. arcsin은 그중 −{π|2} ~ {π|2} 의 것만 고른다 // Endlessly many angles have sin x = {1|2}; arcsin takes the one between −{π|2} and {π|2}
+@ gr; -4,7,-1.7,1.7; S1,1,0; Y0.5; p0.5236,0.5; p2.618,0.5; p-3.665,0.5; p6.807,0.5 :: sin x = {1|2} 인 각은 끝없이 많다. arcsin은 그중 −{π|2} ~ {π|2} 의 것만 고른다 // Endlessly many angles have sin x = {1|2}; arcsin takes the one between −{π|2} and {π|2}
 % 함수 ; 넣는 수 ; 나오는 각 ; 원에서 / arcsin ; −1 ~ 1 ; −90° ~ 90° ; 오른쪽 반 / arccos ; −1 ~ 1 ; 0° ~ 180° ; 위쪽 반 / arctan ; 모든 수 ; −90°와 90° 사이 ; 오른쪽 반 // function ; input ; output ; on the circle / arcsin ; −1 to 1 ; −90° to 90° ; right half / arccos ; −1 to 1 ; 0° to 180° ; top half / arctan ; any number ; between −90° and 90° ; right half
 = 음수를 넣으면 // Negative inputs
 - arcsin(−x) = −arcsin x,  arctan(−x) = −arctan x // arcsin(−x) = −arcsin x and arctan(−x) = −arctan x.
@@ -470,7 +470,7 @@ $ sin 2θ = 2 sin θ cos θ,  cos 2θ = 1 − 2 sin^2 θ
 # 삼각방정식
 ~ 대관람차가 높이 30 m를 지나는 때는? 올라갈 때 한 번, 내려올 때 한 번! 그리고 다음 바퀴에도 또… 그래서 답이 여럿이에요. // When is a Ferris wheel at 30 m? Once going up, once coming down, and again next turn… so there are many answers.
 = 한 바퀴에 두 번 // Twice per turn
-@ gr; -0.5,7,-1.5,1.5; S1,1,0; Y0.5; p0.5236,0.5; p2.618,0.5 :: sin x = {1|2} 은 {π|6} 과 π − {π|6} = {5π|6} // sin x = {1|2} at {π|6} and π − {π|6} = {5π|6}
+@ gr; -0.5,7,-1.5,1.5; S1,1,0; Y0.5; p0.5236,0.5; p2.618,0.5; p6.807,0.5 :: sin x = {1|2} 은 {π|6} 과 π − {π|6} = {5π|6} // sin x = {1|2} at {π|6} and π − {π|6} = {5π|6}
 $ sin x = k → x = α, π − α
 $ cos x = k → x = α, 2π − α
 $ tan x = k → x = α, π + α

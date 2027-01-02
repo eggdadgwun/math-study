@@ -148,7 +148,7 @@ $ [−100e^(−0.2t)]:   −13.5 + 100 = 86.5 :: 끝 값에서 처음 값을 빼
 $ (te^(−t))   →   t ↓,   e^(−t) ↓ :: 곱으로 되어 있어 치환이 안 될 때는 부분적분이에요. 미분하면 간단해지는 것을 미분하세요. // For a product where substitution fails, use parts. Differentiate the factor that gets simpler.
 : 전기도, 물도, 걸음도. 빠르기만 알면 적분이 모두 더해 줘요. // Electricity, water, steps: give integration the rate and it adds everything up.
 # 전기의 세기는 평균 얼마일까? // The average of a wave
-@ gr; -0.4,3.7,-1.5,12; D0,3.1416|S10,1; J0,3.1416|S10,1; Y6.366; y10; x3.14 :: 색칠한 넓이와 점선 아래 직사각형의 넓이가 같다 // The shaded area equals the rectangle under the dashed line
+@ gr; -0.4,3.7,-1.5,12; D0,3.1416|S10,1; J0,3.1416|S10,1; Y6.366; y10; x3.14; p0.69,6.366; p2.452,6.366 :: 색칠한 넓이와 점선 아래 직사각형의 넓이가 같다 // The shaded area equals the rectangle under the dashed line
 k 4,1,5
 ~ 어떤 충전기에서 나오는 전압은 반 주기 동안 y = 10 sin x (0 ≤ x ≤ π)로 변해요. 오르내리는 전압의 평균이 궁금해요. // The voltage from a charger over half a cycle is y = 10 sin x (0 ≤ x ≤ π). It rises and falls, and we want its average.
 ? 구간을 n등분해 잰 값의 평균을 구하고 n → ∞ 로 보내면 얼마가 될까요? // Take n equally spaced readings, average them, and let n → ∞. What do you get?

@@ -696,7 +696,7 @@ $ V = π ∫[a, b] (R^2 − r^2) dx
 = R^2 − r^2 과 (R − r)^2 // R^2 − r^2 is not (R − r)^2
 % R = 3, r = 1 ; 값 / R^2 − r^2 ; 9 − 1 = 8 (맞다) / (R − r)^2 ; 4 (틀리다!) // R = 3, r = 1 ; value / R^2 − r^2 ; 9 − 1 = 8, right / (R − r)^2 ; 4, wrong!
 = 축이 x축이 아닐 때 // When the axis is not the x-axis
-@ gr; -0.4,1.4,-1.5,1.4; D0,1|P1,0,0; P1,0,0; Y-1; G0.8,-1,0.8,0.64 :: y = −1 둘레로 돌리면 R = x^2 + 1, r = 1 // About y = −1: R = x^2 + 1, r = 1
+@ gr; -0.4,1.4,-1.5,1.4; D0,1|P1,0,0; P1,0,0; Y-1; G0.8,-1,0.8,0.64; p0.8,0.64; p0.8,-1 :: y = −1 둘레로 돌리면 R = x^2 + 1, r = 1 // About y = −1: R = x^2 + 1, r = 1
 - 축이 y = −1 이면 거리는 (곡선의 y) − (−1) = y + 1 // For the axis y = −1 the distance is y − (−1) = y + 1.
 - 축이 위에 있으면 (축) − (곡선의 y). 거리는 늘 양수! // If the axis is above, take axis − y. Distances are positive!
 ? y = 2 와 y = 1 사이(0 ≤ x ≤ 3)를 x축 둘레로 돌리면? // Spin the region between y = 2 and y = 1, 0 ≤ x ≤ 3, about the x-axis.

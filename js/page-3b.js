@@ -274,7 +274,7 @@ $ b^2 − 4ac = 0 ⇄ (완전제곱식) = 0 // b^2 − 4ac = 0 ⇄ (perfect squa
 ~ 그런데 식을 보면 x + 2 가 아니라 x − 2 예요! 왜 거꾸로일까요? // But the equation says x − 2, not x + 2! Why backwards?
 = 옮긴 식 // The shifted equation
 $ y = a(x − p)^2 + q → 꼭짓점 (p, q), 축 x = p // y = a(x − p)^2 + q → vertex (p, q), axis x = p
-@ gr; -3,5,-1,8; P1,0,0; P1,-4,7; p0,0; p2,3,(2,3) :: 파랑 y = x^2 를 오른쪽 2, 위로 3 옮기면 빨강 // Blue y = x^2 moved 2 right and 3 up gives red
+@ gr; -3,5,-1,8; P1,0,0; P1,-4,7; p0,0; p2,3,(2,3); p1.75,3.062 :: 파랑 y = x^2 를 오른쪽 2, 위로 3 옮기면 빨강 // Blue y = x^2 moved 2 right and 3 up gives red
 = 왜 x − 2 일까 // Why x − 2?
 + 원래 꼭짓점은 "제곱하는 것이 0"인 곳이에요. 새 꼭짓점 x = 2 에서 0이 되려면 x − 2 여야 해요. 2 − 2 = 0! // The vertex is where the squared part is 0. For that to happen at x = 2 we need x − 2, as 2 − 2 = 0!
 % 식 ; 꼭짓점 ; 축 / y = 2x^2 + 3 ; (0, 3) ; x = 0 / y = 2(x − 1)^2 ; (1, 0) ; x = 1 / y = 2(x + 4)^2 − 5 ; (−4, −5) ; x = −4 // equation ; vertex ; axis / y = 2x^2 + 3 ; (0, 3) ; x = 0 / y = 2(x − 1)^2 ; (1, 0) ; x = 1 / y = 2(x + 4)^2 − 5 ; (−4, −5) ; x = −4

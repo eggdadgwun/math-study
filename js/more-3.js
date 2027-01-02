@@ -351,7 +351,7 @@
 ? cos 90° × tan 45° 는? // Work out cos 90° × tan 45°.
 > 0 × 1 = 0
 ? 0°에서 90°까지 커질 때 sin, cos, tan은 어떻게 변할까요? // From 0° to 90°, how do sin, cos and tan change?
-@ gr; 0,1.7,-0.15,1.3; S1; C1
+@ gr; 0,1.7,-0.15,1.3; S1; C1; p0.785,0.707
 > sin은 0 → 1 로 커진다, cos은 1 → 0 으로 작아진다 // sin grows from 0 to 1, cos shrinks from 1 to 0
 > tan은 0에서 끝없이 커진다 // tan grows from 0 without limit
 # 길이 구하기

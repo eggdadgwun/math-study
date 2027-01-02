@@ -220,7 +220,7 @@ T 물통의 물 높이는 {dh|dt} = −k√(h)를 따릅니다. 높이 100 cm에
 + 물이 깊을수록 빨리 새므로 처음에 많이 줄어듦 // Deeper water drains faster, so most of the drop comes early
 = 호수의 물고기 // Fish in a lake
 R 호수의 물고기 수(천 마리)는 {dP|dt} = 0.5P(1 − {P|8}) − H를 따릅니다. H는 해마다 잡는 양(천 마리)입니다. // The number of fish in a lake (thousands) follows {dP|dt} = 0.5P(1 − {P|8}) − H, where H is the yearly catch (thousands).
-~ gr; -0.8,9,-0.3,1.4; J0,8|P-0.0625,0.5,0; Y0.75; x8; y0.75
+~ gr; -0.8,9,-0.3,1.4; J0,8|P-0.0625,0.5,0; Y0.75; x8; y0.75; p2,0.75; p6,0.75
 ?A H = 0일 때 평형인 P를 모두 구하고, P = 2일 때 늘어나는 빠르기를 구하세요. // For H = 0, find every equilibrium P, and the growth rate when P = 2.
 + P = 0, P = 8
 + 0.5 × 2 × (1 − {2|8}) = 0.75
@@ -270,7 +270,7 @@ C 함수 f의 “평균변화율”과 “평균값”은 무엇이 다른지, �
 + 모든 순간의 온도를 고르게 한 값 // It evens out the temperature over every moment
 = 원판으로 구하는 부피 // Volume by disks and washers
 A 두 곡선 y = x와 y = x^2으로 둘러싸인 영역을 x축의 둘레로 돌린 입체의 부피를 구하세요. y축의 둘레로 돌리면 얼마일까요? // The region between y = x and y = x^2 is turned about the x-axis. Find the volume. What is it if the region is turned about the y-axis?
-~ gr; -0.3,1.4,-0.2,1.3; D0,1|P1,0|P1,0,0; P1,0; P1,0,0; x1; y1
+~ gr; -0.3,1.4,-0.2,1.3; D0,1|P1,0|P1,0,0; P1,0; P1,0,0; x1; y1; p1,1
 + 바깥 반지름 x, 안쪽 반지름 x^2 // Outer radius x, inner radius x^2
 + π∫[0, 1] (x^2 − x^4) dx = π({1|3} − {1|5}) = {2π|15}
 + y축: 바깥 √(y), 안쪽 y // About the y-axis: outer √(y), inner y

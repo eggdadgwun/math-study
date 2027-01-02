@@ -466,7 +466,7 @@ $ ∫[a, b] f(x) dx = [F(x)]⟨a, b⟩ = F(b) − F(a)
 ~ 서울 → 대전 → 부산. 나누어 가도 전체 거리는 같죠? 정적분도 중간역에서 쉬었다 가도 돼요. 거꾸로 가면 부호가 바뀌고요! // Seoul → Daejeon → Busan: stopping on the way does not change the total. Integrals may stop at a station too, and going backwards flips the sign!
 = 구간 다루기 // Handling intervals
 % 성질 ; 뜻 / ∫[a, a] f dx = 0 ; 움직이지 않으면 0 / ∫[b, a] f dx = −∫[a, b] f dx ; 거꾸로 가면 부호 반대 / ∫[a, c] f dx + ∫[c, b] f dx = ∫[a, b] f dx ; 중간역에서 이어 간다 / ∫[a, b] (f + g) dx = ∫[a, b] f dx + ∫[a, b] g dx ; 같은 구간이면 합칠 수 있다 // property ; meaning / ∫[a, a] f dx = 0 ; no move, no area / ∫[b, a] f dx = −∫[a, b] f dx ; backwards flips the sign / ∫[a, c] f dx + ∫[c, b] f dx = ∫[a, b] f dx ; joined at a station / ∫[a, b] (f + g) dx = ∫[a, b] f dx + ∫[a, b] g dx ; combine on the same interval
-@ gr; -0.3,3.4,-1,10; D0,1|P1,0,0; F1,3|1,0,0; P1,0,0; V1 :: 0에서 1, 1에서 3을 더하면 0에서 3까지 // From 0 to 1 plus 1 to 3 makes 0 to 3
+@ gr; -0.3,3.4,-1,10; D0,1|P1,0,0; F1,3|1,0,0; P1,0,0; V1; g1,1 :: 0에서 1, 1에서 3을 더하면 0에서 3까지 // From 0 to 1 plus 1 to 3 makes 0 to 3
 = 위끝이 x인 적분 // When the top is x
 $ {d|dx} ∫[a, x] f(t) dt = f(x)
 - 양쪽을 x로 미분하면 f(x)가 나와요. // Differentiate both sides to get f(x).

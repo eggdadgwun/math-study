@@ -120,7 +120,7 @@ C 이차방정식의 근의 종류를 b^2 − 4ac로 알 수 있는 까닭을 �
 + 음수이면 허근, x축과 만나지 않음 // Negative: non-real roots, and the graph misses the axis
 = 그래프의 위아래 // Above or below a line
 A 포물선 y = x^2 − 3x + 1이 직선 y = x − 2보다 아래에 있는 x의 범위를 구하고, 두 그래프가 만나는 점의 좌표를 쓰세요. // Find the values of x for which the parabola y = x^2 − 3x + 1 lies below the line y = x − 2, and give the points where they meet.
-~ gr; -1,5,-3,4; P1,-3,1; P1,-2
+~ gr; -1,5,-3,4; P1,-3,1; P1,-2; p1,-1; p3,1
 + x^2 − 3x + 1 < x − 2
 + x^2 − 4x + 3 < 0, (x − 1)(x − 3) < 0
 + 1 < x < 3
@@ -524,7 +524,7 @@ T f(x) = {ax + 1|x − 2}의 역함수가 자기 자신이 되는 a를 구하고
 + 직선 y = x에 대칭 // The graph is symmetric about y = x
 = 근호를 제곱할 때 // Squaring both sides
 C √(2x + 3) = x를 풀 때 x = −1이 답이 아닌 까닭을 그래프와 식으로 설명하세요. // Explain with a graph and with algebra why x = −1 is not a solution of √(2x + 3) = x.
-~ gr; -3,5,-2,5; R1.4142,-1.5; P1,0
+~ gr; -3,5,-2,5; R1.4142,-1.5; P1,0; p3,3
 + 제곱하면 x^2 − 2x − 3 = 0, x = 3 또는 −1 // Squaring gives x^2 − 2x − 3 = 0, so x = 3 or −1
 + x = −1이면 왼쪽은 1, 오른쪽은 −1 // At x = −1 the left side is 1 but the right side is −1
 + 제곱하면 부호가 다른 두 수도 같아져 가짜 답이 생김 // Squaring makes numbers with opposite signs equal, creating a false solution
@@ -537,7 +537,7 @@ A 가게에서 10달러 할인권과 20% 할인권을 함께 쓸 수 있습니�
 + 20% 할인을 먼저 하면 늘 2달러 더 쌈 // Taking 20% off first is always $2 cheaper
 = 직선과 곡선이 만날 때 // Lines meeting a curve
 T y = √(x − 1)과 y = x + k가 서로 다른 두 점에서 만나는 k의 범위를 구하세요. // Find the values of k for which y = √(x − 1) and y = x + k meet at two different points.
-~ gr; -1,5,-1.5,3; R1,1; P1,-1; P1,-0.75; p1,0
+~ gr; -1,5,-1.5,3; R1,1; P1,-1; P1,-0.75; p1,0; p2,1; p1.25,0.5
 + (1, 0)을 지날 때 k = −1, 이때 두 점에서 만남 // Through (1, 0), k = −1, and there are two meeting points
 + 접할 때: x − 1 = (x + k)^2에서 x^2 + (2k − 1)x + k^2 + 1 = 0 // Tangent: x − 1 = (x + k)^2 gives x^2 + (2k − 1)x + k^2 + 1 = 0
 + (2k − 1)^2 − 4(k^2 + 1) = −4k − 3 = 0, k = −{3|4}

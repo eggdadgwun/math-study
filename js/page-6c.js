@@ -7,7 +7,7 @@
 ~ 강아지가 길(직선)과 나무(점)에서 똑같은 거리만큼 떨어져 걷고 싶대요. 그 발자국을 이으면? 놀랍게도 포물선이 돼요! // A puppy wants to stay equally far from a road and a tree. Join its footprints and you get, surprisingly, a parabola!
 = 거리가 같은 점들 // Points at equal distances
 $ (초점까지의 거리) = (준선까지의 거리) // (distance to the focus) = (distance to the directrix)
-@ gr; -4,8,-7.5,7.5; =; T2; V-2; G2,0,5,6.325; G5,6.325,-2,6.325; p2,0,F; p5,6.325,P :: y^2 = 8x : 빨강(초점까지)과 초록(준선까지)은 길이가 7로 같다 // y^2 = 8x: red to the focus and green to the directrix are both 7
+@ gr; -4,8,-7.5,7.5; =; T2; V-2; G2,0,5,6.325; G5,6.325,-2,6.325; p2,0,F; p5,6.325,P; p-2,6.325 :: y^2 = 8x : 빨강(초점까지)과 초록(준선까지)은 길이가 7로 같다 // y^2 = 8x: red to the focus and green to the directrix are both 7
 = 식과 초점 // Equation and focus
 $ y^2 = 4px : 초점 (p, 0), 준선 x = −p // y^2 = 4px : focus (p, 0), directrix x = −p
 $ x^2 = 4py : 초점 (0, p), 준선 y = −p // x^2 = 4py : focus (0, p), directrix y = −p
@@ -151,7 +151,7 @@ $ 타원 : y = mx ± √(a^2 m^2 + b^2) // ellipse : y = mx ± √(a^2 m^2 + b^2
 ~ 스티커를 떼어 다른 곳에 붙여도 모양은 그대로죠? 곡선도 그래요. 옮겨 붙이면 중심, 초점, 점근선이 모두 같은 만큼 따라가요. // Peel off a sticker and put it elsewhere: same shape. Curves too: move one, and its centre, foci and asymptotes all travel along.
 = 식에서 빼면 그만큼 간다 // Subtract to move
 $ x → x − m,  y → y − n
-@ gr; -5.5,7.5,-6.2,4.2; O0,0,5,3; O1,-2,5,3; p0,0; p1,-2; p5,-2; p-3,-2 :: 파랑을 오른쪽 1, 아래로 2 옮긴 빨강. 초점 (±4, 0)도 (5, −2), (−3, −2)로 // Red is blue moved right 1, down 2; the foci (±4, 0) go to (5, −2), (−3, −2)
+@ gr; -5.5,7.5,-6.2,4.2; O0,0,5,3; O1,-2,5,3; p0,0; p1,-2; p5,-2; p-3,-2; p-3.99,-1.808; p4.99,-0.192 :: 파랑을 오른쪽 1, 아래로 2 옮긴 빨강. 초점 (±4, 0)도 (5, −2), (−3, −2)로 // Red is blue moved right 1, down 2; the foci (±4, 0) go to (5, −2), (−3, −2)
 - 원래 식(중심이 원점)의 초점을 먼저 구해요. // Find the focus of the original, centred at the origin.
 - 모든 점에 (m, n)을 더해요. // Add (m, n) to every point.
 = 펼친 식을 알아보기 // Recognizing an expanded equation

@@ -260,7 +260,7 @@ $ (e^x)′ = e^x,  (ln x)′ = {1|x}
 $ (sin x)′ = cos x,  (cos x)′ = −sin x
 @ gr; -3,2.5,-1,7; E2.718; P1,1; p0,1 :: y = e^x 는 x = 0 에서 높이 1, 기울기 1 // y = e^x at x = 0: height 1, slope 1
 = sin의 기울기는 cos // The slope of sin is cos
-@ gr; -0.4,6.8,-1.5,1.5; S1; C1; p1.571,1; p4.712,-1 :: 파랑 sin x의 꼭대기와 바닥에서 빨강 cos x는 0 // Where the blue sin x has a peak or valley the red cos x is 0
+@ gr; -0.4,6.8,-1.5,1.5; S1; C1; p1.571,1; p4.712,-1; p0.785,0.707; p3.927,-0.707 :: 파랑 sin x의 꼭대기와 바닥에서 빨강 cos x는 0 // Where the blue sin x has a peak or valley the red cos x is 0
 + sin x가 올라가는 곳에서 cos x는 양수, 내려가는 곳에서는 음수. 기울기를 그린 것이 바로 cos x예요. // Where sin x rises cos x is positive, where it falls cos x is negative: cos x is the graph of the slope.
 = 밑이 e가 아니면 // When the base is not e
 $ (a^x)′ = a^x ln a,  (log_a x)′ = {1|x ln a}

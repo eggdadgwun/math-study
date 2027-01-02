@@ -48,7 +48,7 @@ $ 목표: (찾는 수) × (정수) // target: (the number) × (an integer)
 = 반례: 하나로 깨뜨리기 // Counterexample: one is enough
 + "모든 …", "언제나 …"라는 말은 단 하나의 예외로 거짓이 됩니다. 반례를 쓸 때는 수를 넣어 정말 어긋나는 것까지 보여 줘야 해요. // A claim with “all” or “always” falls to a single exception. Show the numbers so that everyone sees it fail.
 % 주장 ; 반례 / 소수는 모두 홀수이다 ; 2 / x² ≥ x 는 언제나 참 ; x = 0.5 / n² + n + 41 은 언제나 소수 ; n = 40 // claim ; counterexample / all primes are odd ; 2 / x² ≥ x is always true ; x = 0.5 / n² + n + 41 is always prime ; n = 40
-@ gr; -0.5,2,-0.4,3; P1,0,0; P1,0; p0.5,0.25 :: y = x²이 y = x보다 아래로 내려가는 곳이 반례 // Where y = x² dips below y = x we find counterexamples
+@ gr; -0.5,2,-0.4,3; P1,0,0; P1,0; p0.5,0.25; g1,1 :: y = x²이 y = x보다 아래로 내려가는 곳이 반례 // Where y = x² dips below y = x we find counterexamples
 = 모순 증명 // Proof by contradiction
 + "없다", "아니다"를 보일 때 편해요. 있다고 해 보고 끝까지 따라가면 말이 안 되는 곳에 닿습니다. 그러면 처음 가정이 틀린 것! // It suits claims of “never” or “not”. Suppose it did happen, follow it through, and you reach nonsense. So the supposition was wrong!
 - 결론이 거짓이라고 가정해요. // Assume the conclusion is false.
@@ -514,7 +514,7 @@ $ P(A∣B) = {A를 지나 B에 닿는 가지|B에 닿는 모든 가지의 합} /
 = 막대가 곡선이 될 때 // When bars become a curve
 + 히스토그램의 막대를 점점 가늘게 하면 윗선이 매끈한 곡선이 돼요. 이 곡선이 확률밀도함수 f(x). 막대의 넓이가 확률이었듯 곡선 아래 넓이가 확률입니다. // Make the bars of a histogram thinner and thinner and the top becomes a smooth curve: the density f(x). As bar areas were probabilities, so is the area under the curve.
 $ P(a ≤ X ≤ b) = ∫[a, b] f(x) dx
-@ gr; -0.4,2.6,-0.2,1.2; J0,2|P0.5,0; F0.5,1.5|0.5,0; V2 :: f(x) = {x|2} 에서 0.5와 1.5 사이의 넓이 // The area between 0.5 and 1.5 under f(x) = {x|2}
+@ gr; -0.4,2.6,-0.2,1.2; J0,2|P0.5,0; F0.5,1.5|0.5,0; V2; g2,1 :: f(x) = {x|2} 에서 0.5와 1.5 사이의 넓이 // The area between 0.5 and 1.5 under f(x) = {x|2}
 = 밀도함수의 조건 두 가지 // Two conditions
 - f(x) ≥ 0 : 음수 확률은 없어요. // f(x) ≥ 0: no negative chances.
 - 전체 넓이 = 1 : 어디엔가는 반드시 나와요. 모르는 상수 k는 이것으로 구합니다. // Total area = 1: it must land somewhere. Use this to find an unknown k.
@@ -545,7 +545,7 @@ $ P(a ≤ X ≤ b) = ∫[a, b] f(x) dx
 ~ 두꺼운 종이로 밀도함수의 모양을 오려 손가락 위에 올려 보세요. 딱 균형이 잡히는 곳이 바로 평균이에요! // Cut the density out of thick card and balance it on a finger. The balance point is the mean!
 = 세 가지 가운데 // Three kinds of centre
 % 이름 ; 뜻 ; 구하는 법 / 평균 E(X) ; 균형점 ; ∫ x f(x) dx / 중앙값 m ; 넓이를 반으로 가르는 곳 ; m까지의 넓이 = {1|2} / 최빈값 ; 가장 높은 곳 ; f′(x) = 0 또는 끝점 // name ; meaning ; how to find it / mean E(X) ; balance point ; ∫ x f(x) dx / median m ; cuts the area in half ; area up to m = {1|2} / mode ; highest point ; f′(x) = 0 or an endpoint
-@ gr; -0.4,2.6,-0.2,1.2; J0,2|P0.5,0; F0,1.414|0.5,0; V1.414; V1.333 :: 평균 1.33과 중앙값 1.41. 색칠한 넓이가 절반 // Mean 1.33 and median 1.41. The shaded area is one half
+@ gr; -0.4,2.6,-0.2,1.2; J0,2|P0.5,0; F0,1.414|0.5,0; V1.414; V1.333; p1.414,0.707; p1.333,0.666 :: 평균 1.33과 중앙값 1.41. 색칠한 넓이가 절반 // Mean 1.33 and median 1.41. The shaded area is one half
 = 분산 // Variance
 $ Var(X) = E(X^2) − E(X)^2,  E(X^2) = ∫ x^2 f(x) dx
 + 이산확률변수의 Σ가 ∫로 바뀌었을 뿐이에요. "값 × 확률을 모두 더한다"는 생각은 똑같습니다. // Only Σ has turned into ∫. “Value × chance, all added up” is the same idea.
@@ -561,7 +561,7 @@ $ Var(X) = E(X^2) − E(X)^2,  E(X^2) = ∫ x^2 f(x) dx
 > E(X^2) = ∫[0, 2] {x^3|2} dx = {2^4|8} = 2
 > Var(X) = 2 − ({4|3})^2 = 2 − {16|9} = {2|9}
 ? f(x) = {3|4}x(2 − x) (0 ≤ x ≤ 2)의 최빈값, 평균, 중앙값은? // Find the mode, mean and median of f(x) = {3|4}x(2 − x) on 0 ≤ x ≤ 2.
-@ gr; -0.4,2.6,-0.2,1; J0,2|P-0.75,1.5,0; V1
+@ gr; -0.4,2.6,-0.2,1; J0,2|P-0.75,1.5,0; V1; g1,0.75
 > f′(x) = {3|4}(2 − 2x) = 0 → x = 1 :: 가장 높은 곳 // The highest point
 > 그래프가 x = 1에 대하여 대칭 || the graph is symmetric about x = 1 :: 근 0과 2의 한가운데 // Halfway between the roots 0 and 2
 > 최빈값 = 평균 = 중앙값 = 1 || mode = mean = median = 1

@@ -389,7 +389,7 @@ T 겉넓이가 54π cm²인 뚜껑 있는 원기둥 가운데 부피가 가장 �
 + h = 6 cm, V = 54π cm³, 높이가 반지름의 2배 // h = 6 cm and V = 54π cm³; the height is twice the radius
 = 상점의 이익 // A shop’s profit
 R 하루에 x개를 만들 때의 비용은 C(x) = x^3 − 6x^2 + 15x (달러)이고, 하나에 15달러를 받고 모두 팝니다. // Making x items a day costs C(x) = x^3 − 6x^2 + 15x dollars, and every item is sold for $15.
-~ gr; -0.6,6.5,-12,100; P1,-6,15,0; P15,0; t3.2,66,15x; t4.3,30,C(x)
+~ gr; -0.6,6.5,-12,100; P1,-6,15,0; P15,0; t3.2,66,15x; t4.3,30,C(x); p6,90
 ?A 이익 P(x)를 구하고, 이익이 가장 큰 x와 그때의 이익을 구하세요. // Find the profit P(x), and the x that makes it greatest, with that profit.
 + P(x) = 15x − C(x) = −x^3 + 6x^2
 + P′(x) = −3x(x − 4)
@@ -439,7 +439,7 @@ C ∫[0, 4] (x − 2) dx = 0인데 그래프와 x축 사이의 넓이는 0이 �
 + 2 + 2 = 4
 = 두 곡선 사이의 넓이 // Area between two curves
 A y = x^2 − 4x + 5와 y = −x^2 + 2x + 5로 둘러싸인 넓이를 구하세요. // Find the area enclosed by y = x^2 − 4x + 5 and y = −x^2 + 2x + 5.
-~ gr; -1,4,-1,8; D0,3|P-1,2,5|P1,-4,5; P1,-4,5; P-1,2,5
+~ gr; -1,4,-1,8; D0,3|P-1,2,5|P1,-4,5; P1,-4,5; P-1,2,5; p0,5; p3,2
 + x^2 − 4x + 5 = −x^2 + 2x + 5에서 2x(x − 3) = 0 // x^2 − 4x + 5 = −x^2 + 2x + 5 gives 2x(x − 3) = 0
 + 0과 3 사이에서 둘째 곡선이 위 // Between 0 and 3 the second curve is on top
 + ∫[0, 3] (−2x^2 + 6x) dx

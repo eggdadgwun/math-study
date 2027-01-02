@@ -113,7 +113,7 @@ $ ∫ {A|x − a} dx = A ln∣x − a∣ + C
 ~ 끝없이 긴 담장에 페인트를 칠한다면 페인트도 끝없이 필요할까요? 담장이 빠르게 낮아지면 페인트 한 통으로도 충분해요! // Painting an endless fence takes endless paint, right? Not if it gets low quickly enough: one tin may do!
 = ∞는 수가 아니라서 // ∞ is not a number
 $ ∫[1, ∞] f(x) dx = lim (t→∞) ∫[1, t] f(x) dx
-@ gr; -0.4,6,-0.2,1.6; D1,4|I1,2|P0; I1,2; V1; V4 :: y = {1|x^2} 아래를 t까지 자른 뒤 (여기서는 t = 4) t를 멀리 보낸다 // Cut the area under y = {1|x^2} at t, here t = 4, then push t away
+@ gr; -0.4,6,-0.2,1.6; D1,4|I1,2|P0; I1,2; V1; V4; g1,1; p4,0.063 :: y = {1|x^2} 아래를 t까지 자른 뒤 (여기서는 t = 4) t를 멀리 보낸다 // Cut the area under y = {1|x^2} at t, here t = 4, then push t away
 - ∞ 자리에 t를 써서 보통의 정적분을 해요. // Write t for ∞ and do an ordinary integral.
 - t → ∞ 의 극한을 구해요. // Take the limit as t → ∞.
 - 유한한 값이면 수렴, 아니면 발산! // A finite value: it converges. Otherwise it diverges!
@@ -183,11 +183,11 @@ $ ∫[1, ∞] {1|x^p} dx = {1|p − 1} (p > 1)
 ~ 하늘 끝까지 닿는 탑인데 넓이는 겨우 2! 위로 갈수록 바늘처럼 가늘어지기 때문이에요. 단, 구간 가운데에 숨은 탑은 놓치기 쉬워요. 조심! // A tower to the sky with an area of just 2, because it thins to a needle. But a tower hidden mid-interval is easily missed. Watch out!
 = 벽에서 조금 떨어져 시작 // Start a little away from the wall
 $ ∫[0, 1] {1|√(x)} dx = lim (t→0+) ∫[t, 1] {1|√(x)} dx = 2
-@ gr; -0.3,2.2,-0.3,4.5; I1,0.5; V1 :: 0에 가까울수록 끝없이 높지만 점점 가늘어진다 // Endlessly high near 0, but ever thinner
+@ gr; -0.3,2.2,-0.3,4.5; I1,0.5; V1; g1,1 :: 0에 가까울수록 끝없이 높지만 점점 가늘어진다 // Endlessly high near 0, but ever thinner
 - 문제되는 끝을 t로 바꿔요. // Replace the troublesome end by t.
 - 적분하고, t를 그 끝으로 보내요. // Integrate, then send t to that end.
 = 숨은 탑 찾기 // Find the hidden tower
-@ gr; -2.2,2.2,-0.6,5; I1,2; V-1; V1 :: y = {1|x^2} 은 구간 [−1, 1] 한가운데서 끝없이 치솟는다 // y = {1|x^2} shoots up in the middle of [−1, 1]
+@ gr; -2.2,2.2,-0.6,5; I1,2; V-1; V1; g-1,1; g1,1 :: y = {1|x^2} 은 구간 [−1, 1] 한가운데서 끝없이 치솟는다 // y = {1|x^2} shoots up in the middle of [−1, 1]
 - 적분하기 전에 분모가 0이 되는 x가 구간 안에 있는지 꼭 확인! // Before integrating, look for an x in the interval that makes the denominator 0!
 - 있으면 그 점에서 둘로 나누어요. // If there is one, split there.
 - 둘 다 수렴해야 수렴이에요. // Both parts must converge.

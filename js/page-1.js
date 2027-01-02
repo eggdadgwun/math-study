@@ -919,7 +919,7 @@ $ xy = a,  y = {a|x}
 > y = {180|x}
 > y = {180|15} = 12 (번) || y = {180|15} = 12 (turns)
 ? 정비례 y = 3x와 반비례 y = {a|x} 의 그래프가 x좌표가 2인 점에서 만납니다. a는? // y = 3x and y = {a|x} meet at a point with x = 2. Find a.
-@ gr; -5,5,-9,9; P3,0; H12; p2,6,(2,?)
+@ gr; -5,5,-9,9; P3,0; H12; p2,6,(2,?); g-2,-6
 > y = 3 × 2 = 6 :: 만나는 점은 두 그래프 모두의 점 // The meeting point is on both graphs
 > a = 2 × 6 = 12
 ! x가 늘 때 y가 줄면 반비례 :: 곱이 일정해야 한다. y = 10 − x는 아니다 // If y shrinks as x grows, it is inverse :: The product must be constant. y = 10 − x is not

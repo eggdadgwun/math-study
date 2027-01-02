@@ -29,19 +29,27 @@
   F.nl = (p, q, step, ...it) => { p = num(p); q = num(q); const g = nl(46, p, q, { step: num(step) || 1 }); return S(84, g.s + it.map(s => { const m = s[0], v = s.slice(1).split(/[,:]/); const x = num(v[0]); return m === 'r' ? a(g.X(x), 46, 350, 46, R, 5) : m === 'l' ? a(g.X(x), 46, 10, 46, R, 5) : m === 's' ? g.bar(x, num(v[1]), R) : m === 't' ? t(g.X(x), 26, v[1], 16, B) : ''; }).join('') + it.map(s => (/^[co]/.test(s) ? g.dot(num(s.slice(1)), C.red, s[0] === 'o') : '')).join('')); };
   /* 그래프 gr; x0,x1,y0,y1; 곡선…  P계수(높은 차수부터) H k,p,q  E a,b,c(c·a^x+b)  L a,p,q  S a,b,c(sin) C(cos) R a,p,q(√) A a,p,q(절댓값)
      V x세로 점선  Y y가로 점선  G x1,y1,x2,y2 선분  O cx,cy,a,b 타원  B a,b 쌍곡선  T p (y²=4px)  F x1,x2|계수 넓이  D x1,x2|곡선|곡선 두 곡선(또는 축) 사이 넓이  J x1,x2|곡선 구간만  N 종 모양  p x,y,이름 점  o x,y 빈 점
-     ! 축 없이 (도형)  = 가로세로 같은 눈금 (수직, 거울, 거리)  Q r 사분원  x값 y값 축의 눈금  t x,y,글 */
+     ! 축 없이 (도형)  = 가로세로 같은 눈금 (수직, 거울, 거리)  Q r 사분원  x값 y값 축의 눈금 (x1.57,π/2 처럼 글을 따로 줄 수 있음)  t x,y,글
+     g x,y,가로 글,세로 글  만나는 점: 점과 두 축으로 내린 점선, 축 위의 값 (글을 비우면 그쪽 점선 없음, ? 도 됨)
+     @x 이름  @y 이름  축이 뜻하는 것    l 글|글|…  곡선 이름 (그린 차례대로 같은 색, 비우면 건너뜀)    # 축에 눈금을 저절로 넣지 않음
+     x, y 눈금을 적지 않은 축에는 알맞은 간격의 수를 저절로 넣음 */
+  const niceStep = (u, min) => { const e = Math.pow(10, Math.floor(Math.log10(min / u))); return [1, 2, 5, 10, 20].map(m => m * e).find(z => z * u >= min); };
   const poly = c => x => c.reduce((s, v) => s * x + v, 0);
-  F.gr = (r, ...it) => { r = nums(r); const eq = it.some(s => /^[O=]/.test(s)), v = V(50, 8, 260, 150, r, eq); let n = 0; const col = () => [B, R, GR, O][n++ % 4], ax = v.ax();
+  F.gr = (r, ...it) => { r = nums(r); const eq = it.some(s => /^[O=]/.test(s)), pick = c => { const s = it.find(s => s.startsWith(c)); return s ? s.slice(c.length).trim() : ''; }, nx = pick('@x'), ny = pick('@y'), names = pick('l'), up = (names ? 22 : 0) + (ny ? 20 : 0), bare = it.includes('!'), v = V(50, 8 + up, 260, 150, r, eq); let n = 0; const col = () => [B, R, GR, O][n++ % 4], ax = bare ? '' : v.ax(nx ? '' : 'x', ny ? '' : 'y');
     const FN = { P: c => poly(c), H: ([k1, p = 0, q = 0]) => x => (Math.abs(x - p) < (r[1] - r[0]) / 160 ? NaN : k1 / (x - p) + q), E: ([m, u = 0, c = 1]) => x => c * m ** x + u, L: ([m, p = 0, q = 0]) => x => (x > p ? Math.log(x - p) / Math.log(m) + q : NaN), S: ([m, u = 1, c = 0, d = 0]) => x => m * Math.sin(u * x + d) + c, C: ([m, u = 1, c = 0]) => x => m * Math.cos(u * x) + c, R: ([m, p = 0, q = 0]) => x => (m > 0 && x < p ? NaN : Math.sqrt(Math.abs(x - p)) * m + q), A: ([m, p = 0, q = 0]) => x => m * Math.abs(x - p) + q, I: ([m, p = 1]) => x => m / x ** p, N: () => x => Math.exp(-x * x / 2), W: ([m, u, w = 1]) => x => m / (1 + u * Math.exp(-w * x)), K: () => x => (x > 0 ? x * Math.log(x) : NaN) }, fn = c => FN[c[0]](nums(c.slice(1)));
     const back = [], mid = [], top = [];
-    it.forEach(s => { const m = s[0], u = s.slice(1); if (m === '=' || m === '!') return;
+    it.forEach(s => { const m = s[0], u = s.slice(1); if (/[=!#@l]/.test(m)) return;
       if (m === 'D') { const [x, c, g] = u.split('|'), [p, q] = nums(x); back.push(v.area(fn(c), p, q, C.yellow, g ? fn(g) : undefined)); }
       else if (m === 'J') { const [x, c] = u.split('|'), [p, q] = nums(x); n = n || 1; mid.push(v.f(fn(c), B, p, q)); }
       else if (m === 'j') { const [x, c] = u.split('|'), [p, q] = nums(x); mid.push(v.f(fn(c), col(), p, q)); } /* J 와 같지만 다음 색으로 */
       else if (m === 'F') { const [x, c] = u.split('|'), [p, q] = nums(x); back.push(v.area(poly(nums(c)), p, q)); }
-      else if (m === 'p' || m === 'o') { const w = u.split(','), p = [num(w[0]), num(w[1])], s2 = w.slice(2).join(', '), up = p[1] >= 0; top.push(m === 'o' ? v.op(p) : v.dt(p, '')); if (s2) top.push(v.tx(p, s2, p[0] > (r[0] + 3 * r[1]) / 4 ? -9 : 10, up ? -8 : 20, 15, I, p[0] > (r[0] + 3 * r[1]) / 4 ? 'e' : 's').replace(/<text /g, '<text paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round" ')); }
-      else if (m === 'x') top.push(v.ln([num(u), 0], [num(u), 0], I, 7) + v.tx([num(u), 0], u, 0, 19, 14));
-      else if (m === 'y') top.push(v.ln([0, num(u)], [0, num(u)], I, 7) + v.tx([0, num(u)], u, -9, 5, 14, I, 'e'));
+      else if (m === 'p' || m === 'o') { const w = u.split(','), p = [num(w[0]), num(w[1])], s2 = w.slice(2).join(', '), up = p[1] >= 0; if (!bare) { if (it.some(z => z[0] === 'x' && Math.abs(num(z.slice(1)) - p[0]) < 1e-3) && p[1]) mid.push(v.ln([p[0], 0], p, C.grey, 1.8, 1)); if (it.some(z => z[0] === 'y' && Math.abs(num(z.slice(1)) - p[1]) < 1e-3) && p[0]) mid.push(v.ln([0, p[1]], p, C.grey, 1.8, 1)); } /* 눈금이 있는 점은 축까지 점선으로 이음 */
+        top.push(m === 'o' ? v.op(p) : v.dt(p, '')); if (s2) top.push(v.tx(p, s2, p[0] > (r[0] + 3 * r[1]) / 4 ? -9 : 10, up ? -8 : 20, 15, I, p[0] > (r[0] + 3 * r[1]) / 4 ? 'e' : 's').replace(/<text /g, '<text paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round" ')); }
+      else if (m === 'g') { const w = u.split(','), x = num(w[0]), y = num(w[1]), lx = w[2] === undefined ? w[0] : w[2].trim(), ly = w[3] === undefined ? w[1] : w[3].trim(), neat = z => z.replace(/^-/, '−');
+        if (lx && Math.abs(y) > 1e-9) mid.push(v.ln([x, 0], [x, y], GY, 1.8, 1)); if (ly && Math.abs(x) > 1e-9) mid.push(v.ln([0, y], [x, y], GY, 1.8, 1)); top.push(v.dt([x, y], ''));
+        if (lx) top.push(v.ln([x, 0], [x, 0], R, 6) + halo(v.tx([x, 0], neat(lx), 0, y < 0 ? -9 : 19, 14, R))); if (ly) top.push(v.ln([0, y], [0, y], R, 6) + halo(v.tx([0, y], neat(ly), x < 0 ? 9 : -9, 5, 14, R, x < 0 ? 's' : 'e'))); }
+      else if (m === 'x') { const [z, s2 = z] = u.split(','); top.push(v.ln([num(z), 0], [num(z), 0], I, 7) + halo(v.tx([num(z), 0], s2, 0, 19, 14))); }
+      else if (m === 'y') { const [z, s2 = z] = u.split(','); top.push(v.ln([0, num(z)], [0, num(z)], I, 7) + halo(v.tx([0, num(z)], s2, -9, 5, 14, I, 'e'))); }
       else if (m === 'n' || m === 'c') { const w = u.split(','); top.push(halo(v.tx([num(w[0]), num(w[1])], w.slice(2).join(', '), 0, 6, 16, m === 'n' ? I : R, 'm'))); } /* 가운데 맞춘 이름 n (검정) · 수 c (빨강) */
       else if (m === 't') { const w = u.split(','); top.push(halo(v.tx([num(w[0]), num(w[1])], w.slice(2).join(', '), 9, 5, 16, R, 's'))); }
       else if (m === 'b') { const [x, y, x2, y2] = nums(u); back.push(v.pl([[x, y], [x2, y], [x2, y2], [x, y2]], sk)); } /* 네모 칸 b x0,y0,x1,y1 */
@@ -52,7 +60,20 @@
         else if (m === 'O') mid.push(v.ci([c[0], c[1]], 1, 'none', 'none') + el(v.X(c[0]), v.Y(c[1]), Math.abs(v.X(c[2]) - v.X(0)), Math.abs(v.Y(c[3]) - v.Y(0)), 'none', col(), 3.5));
         else if (m === 'B') { const f = x => (x * x >= c[0] * c[0] ? c[1] * Math.sqrt(x * x / c[0] / c[0] - 1) : NaN), w = col(); [[c[0], r[1]], [r[0], -c[0]]].forEach(([p, q]) => mid.push(v.f(f, w, p, q) + v.f(x => -f(x), w, p, q))); }
         else if (m === 'T') { const f = x => (x * c[0] >= 0 ? 2 * Math.sqrt(x * c[0]) : NaN), w = col(), e = c[0] > 0 ? [0, r[1]] : [r[0], 0]; mid.push(v.f(f, w, ...e) + v.f(x => -f(x), w, ...e)); } } });
-    return S(176, back, it.includes('!') ? '' : ax, mid, top); };
+    /* 저절로 넣는 눈금: 다른 이름표와 겹치는 수는 빼고 금만 그음 */
+    const auto = []; if (!bare && !it.includes('#')) {
+      const wave = it.map(s => /^(?:[JDj].*\|)?[SC]([^|]*)/.exec(s)).filter(Boolean).map(m => nums(m[1])[1] || 1), pi = wave.length && wave.every(w => Math.abs(w * 2 - Math.round(w * 2)) < 1e-6) && r[1] - r[0] > 3;
+      const px = v.X(1) - v.X(0), py = v.Y(0) - v.Y(1), show = (z, unit) => (unit ? (() => { const h = Math.round(z / Math.PI * 2), a = Math.abs(h), g = h < 0 ? '−' : ''; return a % 2 ? g + (a > 1 ? a : '') + 'π/2' : g + (a > 2 ? a / 2 : '') + 'π'; })() : String(+z.toFixed(6)).replace('-', '−'));
+      const axis = (lo, hi, step, unit, put) => { for (let i = Math.ceil(lo / step - 1e-9); i * step <= hi + 1e-9; i++) if (i) put(i * step, show(i * step, unit)); };
+      const label = (x, y, s, al, c = GY) => { const g = wide(s, 12), x0 = al === 'e' ? x - g : x - g / 2; return MS.keyBoxFree(x0 - 2, x0 + g + 2, y - 10, y + 2) ? halo(t(x, y, s, 12, c, al)).replace(/stroke-width="5"/g, 'stroke-width="3.5"') : ''; };
+      /* 점선 V, Y 가 몇에 있는지 */
+      it.forEach(s => { const z = num(s.slice(1)), has = c => it.some(q => (q[0] === c || q[0] === 'g') && Math.abs(num(q[0] === 'g' ? q.slice(1).split(',')[c === 'x' ? 0 : 1] : q.slice(1)) - z) < 1e-3), txt = String(+z.toFixed(2)).replace('-', '−'); if (s[0] === 'V' && z && !has('x')) auto.push(l(v.X(z), v.Y(0) - 4, v.X(z), v.Y(0) + 4, I, 2.5) + label(v.X(z), v.Y(0) + 16, txt, 'm', I)); if (s[0] === 'Y' && z && !has('y')) auto.push(l(v.X(0) - 4, v.Y(z), v.X(0) + 4, v.Y(z), I, 2.5) + label(v.X(0) - 7, v.Y(z) + 4, txt, 'e', I)); });
+      if (!it.some(s => s[0] === 'x') && r[2] <= 0 && r[3] >= 0) axis(r[0], r[1] - 6 / px, pi ? Math.PI / 2 * ([1, 2, 4].find(k => k * px * Math.PI / 2 > 30) || 8) : niceStep(px, 26), pi, (z, s) => auto.push(l(v.X(z), v.Y(0) - 3, v.X(z), v.Y(0) + 3, '#7a86a3', 2) + label(v.X(z), v.Y(0) + 16, s, 'm')));
+      if (!it.some(s => s[0] === 'y' || s === 'N') && r[0] <= 0 && r[1] >= 0) axis(r[2], r[3] - 8 / py, niceStep(py, 20), 0, (z, s) => auto.push(l(v.X(0) - 3, v.Y(z), v.X(0) + 3, v.Y(z), '#7a86a3', 2) + label(v.X(0) - 7, v.Y(z) + 4, s, 'e')));
+    }
+    const head = []; if (names) { const q = names.split('|').map((s, i) => [s.trim(), [B, R, GR, O][i % 4]]).filter(q => q[0]), w = q.map(([s]) => wide(s, 15) + 22), all = w.reduce((a, b) => a + b, 0); let x = 180 - all / 2; q.forEach(([s, c], i) => { head.push(l(x, 13, x + 14, 13, c, 4) + t(x + 18, 18, s, 15, c, 's')); x += w[i] + 6; }); }
+    if (ny) head.push(t(Math.max(6, Math.min(v.X(0) - 14, 230)), 4 + up, '↑ ' + say(ny), 14, '#5b6785', 's'));
+    return S(176 + up + (nx ? 20 : 0), back, ax, mid, auto, top, head, nx ? t(310, 190 + up, say(nx) + ' →', 14, '#5b6785', 'e') : ''); };
   /* 직사각형 rc; 가로; 세로; 안쪽 글; 그릴 비율 (식으로 된 변일 때) 10,5 */
   F.rc = (w, h, s = '', r = '') => { const [ru, rv] = nums(r), u = ru || num(w) || 5, v = rv || (w === h ? u : num(h) || 3), z = Math.min(200 / u, 100 / v), x = u * z, y = Math.max(34, v * z); return S(y + 48, k(180 - x / 2, 12, x, y, sk, I, 2), t(180, y + 35, w, 17, B), t(188 + x / 2, 18 + y / 2, h, 17, B, 's'), fit(180, 18 + y / 2, s, 18, x - 10, R)); };
   /* 사각형 qd; par|lpar(왼쪽으로 기움)|rho|rec|trap; 밑변; 옆변; 왼아래 각; 오른아래 각; 높이; 윗변; 꼭짓점 이름(왼아래부터 시계 반대로); 대각선 두 꼭짓점 번호 */
@@ -107,7 +128,13 @@
   /* 산점도 sp; 1,2/2,3/… ; a,b (직선 y = a + bx) */
   F.sp = (s, ln1) => { const p = s.split('/').map(nums), xs = p.map(q => q[0]), ys = p.map(q => q[1]), mx = Math.max(...xs) * 1.12, my = Math.max(...ys) * 1.15, v = V(60, 8, 240, 130, [-mx * 0.08, mx, -my * 0.1, my]); const c = ln1 ? nums(ln1) : null; return S(156, v.ax(), c ? v.f(x => c[0] + c[1] * x, B, 0, mx) : '', p.map(q => v.dt(q, ''))); };
   MS.figKinds = F;
-  MS.moreFig = (spec, lang) => { const p = spec.split(';').map(s => s.trim()), f = F[p[0]]; if (!f) throw new Error('no picture kind ' + p[0]); return MS.keyRun(() => f(...p.slice(1)), lang); };
+  /* 그림 두 장을 위아래로: "종류; …  ++  종류; …" */
+  MS.moreFig = (spec, lang) => {
+    if (!spec.includes(' ++ ')) return oneFig(spec, lang);
+    let y = 0; const all = [], s = spec.split(' ++ ').map(q => { const g = oneFig(q, lang), h = +/viewBox="0 0 360 (\d+)/.exec(g)[1], out = '<g transform="translate(0 ' + y + ')">' + g.replace(/^<svg[^>]*>|<\/svg>$/g, '') + '</g>'; MS.keyBoxes.forEach(b => all.push(Object.assign({}, b, { y0: b.y0 + y, y1: b.y1 + y }))); y += h; return out; }).join('');
+    MS.keyBoxes = all; return '<svg viewBox="0 0 360 ' + y + '" class="pic key" aria-hidden="true">' + s + '</svg>';
+  };
+  const oneFig = (spec, lang) => { const p = spec.split(';').map(s => s.trim()), f = F[p[0]]; if (!f) throw new Error('no picture kind ' + p[0]); return MS.keyRun(() => f(...p.slice(1)), lang); };
   const two = s => { const p = s.split(' // '); return MS.L(p[0].trim(), (p[1] || p[0]).trim()); };
   /* MS.more[단원] = [{pts, ex: [{q, fig, steps}]}] 주제 순서대로 */
   MS.moreLoad = () => { MS.more = {}; Object.keys(W).forEach(id => { const T = MS.more[id] = []; W[id].trim().split('\n').forEach(s => { const c = s[0], v = s.slice(1).trim(), now = T[T.length - 1], ex = now && now.ex[now.ex.length - 1]; if (c === '#') T.push({ name: v, pts: [], ex: [] }); else if (c === '+') now.pts.push(two(v)); else if (c === '?') now.ex.push({ q: two(v), fig: '', steps: [] }); else if (c === '@') ex.fig = v; else if (c === '>') ex.steps.push(two(v)); else throw new Error(id + ' bad line: ' + s); }); });

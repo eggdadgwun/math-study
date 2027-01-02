@@ -216,7 +216,7 @@ A 택시 요금은 기본 4달러에 1 km마다 2.5달러입니다. x km를 갈 
 + 2.5 × 12 + 4 = 34 (달러) // 2.5 × 12 + 4 = 34 (dollars)
 + 2.5x + 4 = 29 에서 x = 10 (km) // 2.5x + 4 = 29 gives x = 10 (km)
 T 두 직선 y = −x + 6, y = 2x 와 x축으로 둘러싸인 삼각형의 넓이를 구하세요. // Find the area of the triangle enclosed by the lines y = −x + 6 and y = 2x and the x-axis.
-~ gr; -2,10,-1,6; P-1,6; P2,0
+~ gr; -2,10,-1,6; P-1,6; P2,0; p2,4
 + −x + 6 = 2x 에서 x = 2, y = 4 // −x + 6 = 2x gives x = 2, y = 4
 + y = −x + 6 의 x절편은 6, y = 2x 의 x절편은 0 // The x-intercepts are 6 and 0
 + 밑변 6, 높이 4 // Base 6, height 4

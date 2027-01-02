@@ -458,7 +458,7 @@ $ 84 = 12x, x = 7 :: 팔십사 킬로미터를 가려면 칠 리터가 필요해
 : 모든 것이 정비례는 아니에요. 사람이 많아지면 일하는 날은 줄어들죠. 그때는 곱이 일정한 반비례예요. // Not everything is direct. With more workers, fewer days are needed. There the product is constant: inverse proportion.
 : 헷갈리면 한쪽을 두 배로 해 보세요. 다른 쪽도 두 배면 정비례, 절반이면 반비례입니다. // If you are unsure, double one side. If the other doubles, direct. If it halves, inverse.
 # 그래프가 들려주는 자전거 여행 // A bike ride told by a graph
-@ gr; -2,30,-0.6,6; J0,10|P0.2,0; J10,15|P2; J15,25|P0.3,-2.5; x10; x15; x25; y2; y5 :: 가로는 시간(분), 세로는 집에서의 거리(km) // Across: minutes. Up: km from home
+@ gr; -2,30,-0.6,6; J0,10|P0.2,0; J10,15|P2; J15,25|P0.3,-2.5; x10; x15; x25; y2; y5; g10,2; g15,2 :: 가로는 시간(분), 세로는 집에서의 거리(km) // Across: minutes. Up: km from home
 k 5,3
 ~ 자전거를 타고 나간 25분 동안 집에서의 거리를 그래프로 그렸어요. // The graph shows the distance from home during a 25-minute bike ride.
 ~ 말은 한마디도 없지만 그래프를 읽으면 무슨 일이 있었는지 다 알 수 있어요. // There are no words, yet the graph tells you everything that happened.

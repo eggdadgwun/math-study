@@ -206,7 +206,7 @@
 + 넓이는 그대로 두고 평평하게 고른 높이예요: {1|b − a}∫[a, b] f(x) dx. // The height if the area were levelled flat: {1|b − a}∫[a, b] f(x) dx.
 + 평균변화율과 헷갈리지 마세요. 그것은 기울기예요. // Do not mix it up with the average rate of change, which is a slope.
 ? f(x) = 3x^2 의 [0, 2]에서의 평균값은? // Find the average value of f(x) = 3x^2 on [0, 2].
-@ gr; -0.3,2.3,-1,13; D0,2|P3,0,0; P3,0,0; Y4
+@ gr; -0.3,2.3,-1,13; D0,2|P3,0,0; P3,0,0; Y4; p1.155,4
 > {1|2}∫[0, 2] 3x^2 dx = {8|2} = 4
 ? f(x) = sin x 의 [0, π]에서의 평균값은? // Find the average value of sin x on [0, π].
 > {1|π}∫[0, π] sin x dx = {2|π}
@@ -243,7 +243,7 @@
 ? y = 2 와 y = 1 사이(0 ≤ x ≤ 3)를 x축 둘레로 돌리면? // Spin the region between y = 2 and y = 1, 0 ≤ x ≤ 3, about the x-axis.
 > π∫[0, 3] (4 − 1) dx = 9π
 ? y = √(x) 와 y = x 사이를 x축 둘레로 돌리면? // Spin the region between y = √(x) and y = x about the x-axis.
-@ gr; -0.2,1.4,-0.2,1.3; D0,1|R1|P1,0; R1; P1,0
+@ gr; -0.2,1.4,-0.2,1.3; D0,1|R1|P1,0; R1; P1,0; g1,1
 > 0 ≤ x ≤ 1, 바깥 √(x), 안쪽 x // 0 ≤ x ≤ 1, outer √(x), inner x
 > π∫[0, 1] (x − x^2) dx = {π|6}
 ? y = x^2 (0 ≤ x ≤ 1)과 x축 사이를 y = −1 둘레로 돌릴 때 식은? // Spin the region under y = x^2, 0 ≤ x ≤ 1, about y = −1. Set it up.
@@ -477,7 +477,7 @@
 + 한 점에서 값, 기울기, 휘는 정도 …를 차례로 맞춘 다항식이에요. // A polynomial that matches the value, slope, bending … at one point.
 + 차수를 올릴수록 더 넓은 곳에서 곡선과 붙어요. // Higher degree means it hugs the curve further out.
 ? e^x 를 x = 0 에서 흉내 낸 1차식은? // Give the first-degree copy of e^x at 0.
-@ gr; -3,3,-1,6; E2.718; P1,1; P0.5,1,1
+@ gr; -3,3,-1,6; E2.718; P1,1; P0.5,1,1; g0,1
 > 값 1, 기울기 1 // Value 1, slope 1
 > 1 + x
 ? e^x 의 2차식은? // And the second-degree one?
