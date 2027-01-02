@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.37.1 - 2027-01-02
+- 시험지에서 위쪽 한/EN 단추를 눌러도 문제가 바뀌지 않던 것을 고침. 이제 한 번 누르면 문제와 화면이 함께 바뀌어요. 시험지 안의 🌐 단추는 문제만 바꿔요. 위쪽 단추로 고른 말은 다음에 시작하는 시험에도 이어져요. 한 번도 고르지 않았으면 시험지는 전처럼 영어로 나와요 / Fixed: the 한/EN button at the top did not change the questions on a test paper. One press now switches the questions and the app together, while the 🌐 button on the paper switches only the questions. The language picked at the top also applies to the next test. Papers still open in English until you pick
+- 시험지의 말을 바꿔도 보던 문제 자리를 지켜요 / Switching the language keeps your place on the paper
+
 ## v1.37.0 - 2027-01-02
 - 채점 방법을 셋으로 정리하고 "내 기록"에 "채점 설정 (부모님)"을 만들었어요. 1 앱 채점은 늘 켜져 있고, 2 부모님이 Claude API 키를 넣으면 시험지에서 바로 AI 선생님이 기준마다 충족과 부족, 까닭, 성취 수준을 채점해 주고, 3 복사해서 붙여넣기 버튼은 점수가 애매한 문제를 확인할 때 쓰고 끌 수도 있어요. 처음에는 돈이 들지 않는 1과 3만 켜져 있어요. 키는 그 브라우저에만 저장되고 학습 기록이나 파일에는 들어가지 않아요. AI 채점은 부모님 계정에 요금이 나와요 / Marking now has three ways, with new “Marking settings (for parents)” in My Log. 1: the app’s own marking is always on. 2: with a parent’s Claude API key, an AI teacher marks right on the test paper, item by item, with reasons and achievement levels. 3: the copy-and-paste button is for checking problems with an unclear score, and can be turned off. Only 1 and 3, which are free, are on at first. The key stays in that browser only and never goes into study records or files. AI marking is billed to the parent’s account
 
