@@ -1,7 +1,7 @@
 # Changelog
 
 ## v1.34.1 - 2027-01-02
-- "AI에게 채점 받기"를 누르면 이제 Gemini 탭이 바로 열리지 않고, 붙여넣는 방법을 먼저 차례대로 보여 줘요. 안내의 "Gemini 열고 붙여넣기" 버튼으로 열어요 / "Get AI feedback" now shows the steps for pasting first, instead of opening a Gemini tab right away. Open Gemini with the button in those steps
+- "AI에게 채점 받기"를 누르면 이제 Gemini 탭이 바로 열리지 않고, 붙여넣는 방법을 먼저 차례대로 보여 줘요. 안내의 "Gemini 열기" 버튼으로 열어요 / "Get AI feedback" now shows the steps for pasting first, instead of opening a Gemini tab right away. Open Gemini with the button in those steps
 
 ## v1.34.0 - 2027-01-02
 - 서술형 답에 "AI에게 채점 받기" 버튼 추가: 시험지를 내고 나면 풀이 문제마다 나와요. 누르면 문제, 채점 기준, 모범 답안, 내 답이 한꺼번에 복사되고 Gemini가 열려요. 붙여넣으면 오타와 교육청(OCDSB)이 쓰는 온타리오 성취 수준(R, 1~4와 백분율)과 영역별 기준으로 채점해 주니, 읽고 나서 앱의 채점 기준에 직접 표시하세요. ChatGPT나 Claude에 붙여도 돼요. 서술형 연습, 단원 시험, 중간·기말고사에서 모두 쓸 수 있어요. API 키가 필요 없고, 앱이 AI에 보내는 것은 없어요 / New "Get AI feedback" button on written answers, shown under each full-solution problem after you submit. It copies the problem, marking guide, model answer and your answer, then opens Gemini. Paste it to be marked with the Ontario achievement levels used by the OCDSB (R and 1 to 4, with percentages) and the criteria for each category, then tick the marking guide yourself. ChatGPT and Claude work too. Available in written practice, unit tests, midterms and finals. No API key, and the app itself sends nothing to an AI

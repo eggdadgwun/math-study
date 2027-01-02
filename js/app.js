@@ -605,7 +605,7 @@
         '<li>' + T('아래 버튼으로 Gemini를 열어요. 빈 대화창이 나와요.', 'Open Gemini with the button below. An empty chat appears.') + '</li><li>' + paste + '</li>' +
         (blank ? '<li>' + T('화면에 쓰지 않은 답이 있어요. 종이에 푼 사진도 함께 올려요.', 'Some answers are not typed. Attach a photo of your work on paper too.') + '</li>' : '') +
         '<li>' + (s.state === 'mark' ? T('채점이 나오면 여기로 돌아와 위의 기준에 직접 표시해요.', 'When the feedback appears, come back here and tick the marking guide above yourself.') : T('채점이 나오면 읽고 내 답과 견주어 봐요.', 'When the feedback appears, compare it with your answer.')) + '</li></ol>' +
-        '<p><a class="btn go" href="' + MS.AI_URL + '" target="_blank" rel="noopener noreferrer">' + T('Gemini 열고 붙여넣기 →', 'Open Gemini and paste →') + '</a></p>' +
+        '<p><a class="btn go" href="' + MS.AI_URL + '" target="_blank" rel="noopener noreferrer">' + (touch ? T('Gemini 열기 (열리면 직접 붙여넣기)', 'Open Gemini (then paste it yourself)') : T('Gemini 열기 (열리면 ' + ctrl + '+V)', 'Open Gemini (then press ' + ctrl + '+V)')) + '</a></p>' +
         '<small>' + T('AI도 틀릴 수 있으니 점수는 참고만 하세요. ChatGPT나 Claude에 붙여넣어도 돼요. 이름 같은 개인정보는 쓰지 마세요. Gemini는 나이 제한이 있어요(만 13세 이상, 나라마다 달라요). 열리지 않으면 부모님께 부탁하세요.', 'AI can be wrong, so treat its score as a guide only. ChatGPT or Claude work too. Do not add your name or other personal details. Gemini has an age limit (13 or older, varies by country). If it does not open for you, ask a parent.') + '</small>' +
         '<details' + (ok ? '' : ' open') + '><summary>' + T('복사한 글 보기', 'See the text') + '</summary><pre tabindex="0">' + esc(text) + '</pre></details>';
       /* 그사이 다른 것을 복사했을 수 있으니 열 때 한 번 더 복사 */
