@@ -440,6 +440,7 @@ for (const q of longs.values()) for (const lang of ['ko', 'en']) {
   if (/^undefined|: undefined|NaN|\[object|[⟦⟧⟨⟩\u0001]|\{[^{}]*\|/.test(s)) ai.push(w + ' marks left: ' + s);
   if (lang === 'en' && /[가-힣]/.test(s)) ai.push(w + ' Korean left: ' + s.match(/.*[가-힣].*/)[0]);
   if (!s.includes('MY-ANSWER') || (q.parts.length > 1) !== /\[(화면에 쓰지|Not typed)/.test(s)) ai.push(w + ' answer');
+  if (!/OCDSB/.test(s) || !/73[~–]76/.test(s) || q.parts.some(x => !s.includes('- ' + M.CATS[x.cat][lang] + ': '))) ai.push(w + ' OCDSB levels');
   if (s.split('\n').filter(x => /^\d+\. /.test(x)).length < q.parts.reduce((a, p) => a + p.pts.length, 0)) ai.push(w + ' guide');
 }
 if (!/^https:\/\/gemini\.google\.com\//.test(M.AI_URL)) ai.push('address');
