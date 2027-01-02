@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.36.0 - 2027-01-02
+- 풀이 문제를 내면 앱이 채점 기준으로 먼저 채점해요. 쓴 답에서 기준마다 필요한 식, 값, 낱말을 찾아 미리 표시하고 "앱이 찾음", "직접 확인", "못 찾음"으로 알려 줘요. 식은 모양이 달라도 값이 같으면 알아봐요. 계산이 맞지 않아 보이는 줄도 짚어 줘요. 말로 쓴 설명은 앱이 놓칠 수 있으니 확인한 뒤 마무리하세요. 결과와 기록에 앱의 1차 점수가 함께 남아요. 인터넷이나 AI를 쓰지 않아요 / The app now marks written answers first, using the marking guide. It looks for each item’s formula, value or key words, ticks what it finds, and labels every item “found”, “check this” or “not found”. Equal formulas count even in another form, and lines with a likely calculation slip are pointed out. It can miss explanations in words, so check before you finish. The app’s first score is kept in the results and history. No internet or AI is used
+- 답칸에서 바로 "제출하기"를 누르면 기호판이 사라지며 화면이 밀려 한 번에 눌리지 않던 것을 고침 / Fixed: pressing “Submit” straight from an answer line could miss, because the page moved as the math keys closed
+
 ## v1.35.0 - 2027-01-02
 - 수학 기호판 추가: 시험지의 답칸을 누르면 화면 아래에 나와요. °C, ², ≤, π 같은 기호는 눌러서 넣고, 분수·제곱근·거듭제곱·극한·정적분·시그마·로그·행렬은 모양 그대로 빈칸을 채워 넣어요. 답 아래에는 교과서 모양으로 바로 보여 줘요. 키보드로 29/30 이나 lim[x->3] 처럼 써도 알아봐요 / New math keys: tap an answer line and they appear at the bottom of the screen. Tap symbols such as °C, ², ≤ and π, or fill in the boxes of a fraction, root, power, limit, integral, sum, logarithm or matrix. Your answer is shown in textbook form right below. Typing 29/30 or lim[x->3] works too
 - 극한의 x→3 은 lim 아래에, Σ의 첫 값과 끝 값은 아래와 위에 나와요 / Limits now show x→3 under lim, and sums show their limits below and above Σ

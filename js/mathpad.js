@@ -54,7 +54,7 @@
   MS.answerText = text => String(text || '').split('\n').map(line => fractions(line
     .replace(/\|/g, '∣').replace(/[{}]/g, c => (c === '{' ? '｛' : '｝'))
     .replace(/[-−]>/g, '→').replace(/([)²³]|(?<![\w-])\d+|\b[a-z])-(?=\d+(?![\d-])|[(√]|[a-z]\b)/g, '$1−').replace(/<=/g, '≤').replace(/>=/g, '≥').replace(/!=/g, '≠')
-    .replace(/\bsqrt\s*(?=[(\d])/gi, '√').replace(/\bpi\b/gi, 'π').replace(/([\d)])\s*\*\s*(?=[\d(])/g, '$1 × ').replace(/∑/g, 'Σ')
+    .replace(/(?<![A-Za-z])sqrt\s*(?=[(\d])/gi, '√').replace(/\bpi\b/gi, 'π').replace(/([\d)])\s*\*\s*(?=[\d(])/g, '$1 × ').replace(/∑/g, 'Σ')
     .replace(new RegExp('\\blim\\s*_?\\s*[\\[(]\\s*([^()\\[\\]→]+?)' + TO + '([^()\\[\\]]+?)\\s*[\\])]', 'gi'), 'lim ($1→$2)')
     .replace(new RegExp('\\blim\\s*_?\\s*([a-z])' + TO + '([-−]?(?:∞|[\\d.]+|[a-z])(?:[+\\-−](?=\\s|$))?)', 'gi'), 'lim ($1→$2)')
     .replace(/Σ\s*_?\s*[[(]\s*([a-z])\s*=\s*([^()[\]→]+?)\s*→\s*([^()[\]]+?)\s*[\])]/g, 'Σ ($1=$2 → $3)')
@@ -155,13 +155,18 @@
       if (e.key === 'Enter' && !e.isComposing && e.target.tagName === 'INPUT') { const l = boxes(), n = l.slice(l.indexOf(e.target) + 1).find(x => !x.value); e.preventDefault(); if (n) n.focus(); else insert(); }
     });
     const hide = () => { box.hidden = true; shape = null; field = last = null; dock(); };
+    /* 누르고 있는 동안 기호판을 치우면 화면이 밀려 "제출하기" 같은 단추가 눌리지 않으므로, 손을 뗀 뒤에 치움 */
+    let down = false;
+    const away = () => { const a = document.activeElement; if (!box.hidden && a !== field && !box.contains(a)) hide(); };
+    document.addEventListener('pointerdown', () => { down = true; }, true);
+    ['pointerup', 'pointercancel'].forEach(n => document.addEventListener(n, () => { down = false; setTimeout(away, 30); }, true));
     document.addEventListener('focusin', e => {
       const t = e.target;
       if (t.matches('[data-text]') && !t.readOnly) { if (field !== t) { field = t; shape = null; box.hidden = false; draw(); } last = t; setTimeout(reveal, 60); }
       else if (box.contains(t)) { if (t.tagName === 'INPUT') last = t; }
-      else if (!box.hidden) hide();
+      else if (!box.hidden && !down) hide();
     });
-    document.addEventListener('focusout', () => setTimeout(() => { const a = document.activeElement; if (!box.hidden && a !== field && !box.contains(a) && document.hasFocus()) hide(); }, 120));
+    document.addEventListener('focusout', () => setTimeout(() => { const a = document.activeElement; if (!box.hidden && a !== field && !box.contains(a) && !down && document.hasFocus()) hide(); }, 120));
     window.addEventListener('hashchange', hide);
     if (window.visualViewport) { const f = () => { if (!box.hidden) dock(); }; visualViewport.addEventListener('resize', () => { f(); reveal(); }); visualViewport.addEventListener('scroll', f); }
     return { hide };
