@@ -237,8 +237,9 @@
   const noteWhy = id => {
     const L = MS.why[id];
     if (card === null) return '<section class="card concept"><h4>🧩 ' + T('유도 과정과 기원', 'Where the formulas come from') + '</h4><p class="muted">' + T('카드를 누르면 옛날이야기와 함께 한 단계씩 따라갈 수 있어요.', 'Tap a card for its story and every step of the reasoning.') + '</p>' + bars(listOf(L.map((w, i) => [w.h, MS.whyFig(id, i, db.lang), w.tale ? '🏛️ ' + fmt(w.tale) : '']), T('이야기와 유도 보기', 'Story and steps'))) + '</section>';
-    const w = L[card], from = MS.L(...['ko', 'en'].map(g => w.from[g].split('\n'))), tale = '<div class="from"><b>🏛️ ' + (w.tale ? fmt(w.tale) : T('어디서 왔을까?', 'Where did it come from?')) + '</b>' + from.ko.map((x, k) => '<p>' + fmt(MS.L(x, from.en[k])) + '</p>').join('') + '</div>';
-    return bars('<section class="card concept page"><h4><span class="num">' + (card + 1) + '</span>' + fmt(w.h) + '</h4>' + (w.tale ? tale : '') + '<h5 class="ph">🧩 ' + T('한 단계씩 따라가기', 'Follow it step by step') + '</h5>' + MS.whyFig(id, card, db.lang) + '<div class="walk' + (w.tale ? ' told' : '') + '">' + stepList(w.steps) + '</div>' + (w.tale ? '' : tale) + '</section>');
+    if (!MS.whyTalks) MS.whyTalkLoad();
+    const talk = (MS.whyTalks[id] || [])[card], w = L[card], from = MS.L(...['ko', 'en'].map(g => w.from[g].split('\n'))), tale = '<div class="from"><b>🏛️ ' + (w.tale ? fmt(w.tale) : T('어디서 왔을까?', 'Where did it come from?')) + '</b>' + from.ko.map((x, k) => '<p>' + fmt(MS.L(x, from.en[k])) + '</p>').join('') + '</div>';
+    return bars('<section class="card concept page"><h4><span class="num">' + (card + 1) + '</span>' + fmt(w.h) + '</h4>' + (talk ? voiceOf(talk) : '') + (w.tale ? tale : '') + '<h5 class="ph">🧩 ' + T('한 단계씩 따라가기', 'Follow it step by step') + '</h5>' + MS.whyFig(id, card, db.lang) + '<div class="walk' + (w.tale ? ' told' : '') + '">' + stepList(w.steps) + '</div>' + (w.tale ? '' : tale) + '</section>');
   };
 
   /* 문제집 흐름: 개념 → 유형 → 서술형 → 단원 마무리 */
@@ -812,7 +813,9 @@
 
   function talkOn(id) {
     const b = document.getElementById('talk'); if (!b) return;
-    b.onclick = () => { const box = app.querySelector('.tbox'); b.hidden = true; box.hidden = false; const at = slide - unit(id).concept.length, p = at > 0 ? (at === 6 ? deepOf(id) : applyOf(id))[card] : null; MS.talk.open(box, p ? p.talk : MS.talks[id][card], p ? MS.moreFig(p.fig, db.lang) : MS.keyFig(id, card, db.lang), db.lang, T, x => bars(fmt(x))); };
+    const at = slide - unit(id).concept.length, p = at > 1 ? (at === 6 ? deepOf(id) : applyOf(id))[card] : null;
+    const [talk, fig] = p ? [p.talk, MS.moreFig(p.fig, db.lang)] : at === 1 ? [MS.whyTalks[id][card], MS.whyFig(id, card, db.lang)] : [MS.talks[id][card], MS.keyFig(id, card, db.lang)];
+    b.onclick = () => { const box = app.querySelector('.tbox'); b.hidden = true; box.hidden = false; MS.talk.open(box, talk, fig, db.lang, T, x => bars(fmt(x))); };
   }
   function route() {
     header();

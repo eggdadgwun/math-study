@@ -1,15 +1,18 @@
 /* 선생님 음성 설명. 핵심 정리 카드마다 칠판에 식을 한 줄씩 쓰며 말로 풀어 줌. 대본은 talk-*.js 의 MS.talkText[단원]
+   유도·기원 카드의 대본은 whytalk-*.js 의 MS.whyTalkText[단원]. 거기서는 > 말 // English 한 줄이 유도 과정(MS.why)의 다음 단계 한 줄을 칠판에 씀
    # 핵심 정리 제목(notes 와 같게)   : 말 // English   $ 칠판 식 || 영어 식 :: 말 // English   ? 생각할 물음 // English (잠깐 기다림) */
 (function (G) {
   const MS = G.MS, W = MS.talkText = MS.talkText || {}, L = MS.L;
   const two = s => { const p = s.split(' // '); if (p.length !== 2) throw new Error('talk: ' + s); return L(p[0].trim(), p[1].trim()); };
   MS.talkLoad = () => { MS.talks = {}; Object.keys(W).forEach(id => { MS.talks[id] = MS.talkParse(W[id], id); }); };
-  MS.talkParse = (text, id) => { const out = []; text.trim().split('\n').forEach(line => {
+  MS.whyTalkLoad = () => { const V = MS.whyTalkText || {}; MS.whyTalks = {}; Object.keys(V).forEach(id => { MS.whyTalks[id] = MS.talkParse(V[id], id, MS.why[id]); }); };
+  MS.talkParse = (text, id, why) => { const out = []; text.trim().split('\n').forEach(line => {
     const c = line[0], s = line.slice(2).trim(), p = out[out.length - 1];
     if (c === '#') out.push({ name: s, lines: [] });
     else if (c === ':') p.lines.push({ say: two(s) });
     else if (c === '?') p.lines.push({ say: two(s), ask: true });
     else if (c === '$') { const k = s.indexOf(' :: '), f = s.slice(0, k).split(' || '); if (k < 0) throw new Error('talk: ' + s); p.lines.push({ f: L(f[0].trim(), (f[1] || f[0]).trim()), say: two(s.slice(k + 4)) }); }
+    else if (c === '>' && why) { const step = why[out.length - 1].steps[p.lines.filter(x => x.f).length]; if (!step) throw new Error(id + ' no step for: ' + line); p.lines.push({ f: step.f, say: two(s) }); }
     else throw new Error(id + ' bad talk line: ' + line);
   }); return out; };
   if (typeof document === 'undefined') return;
