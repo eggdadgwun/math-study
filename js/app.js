@@ -122,7 +122,7 @@
     document.getElementById('me').innerHTML = A.avatar(ava(db.cur));
     const sel = document.getElementById('user');
     sel.innerHTML = db.users.map((u, i) => '<option value="' + i + '"' + (i === db.cur ? ' selected' : '') + '>' + esc(u.name) + '</option>').join('');
-    document.getElementById('lang').textContent = db.lang === 'ko' ? 'EN' : '한';
+    document.getElementById('lang').textContent = shownLang() === 'ko' ? 'EN' : '한';
   }
 
   /* 점수·연속학습·배지 / XP, streak, badges */
@@ -430,6 +430,14 @@
   /* ---------- 시험지: 단원 시험, 중간고사, 기말고사 / unit tests, midterms, finals ---------- */
   const ABCD = ['A', 'B', 'C', 'D'], KATC = ['K', 'A', 'T', 'C'], TYPE = { unit: MS.L('단원 시험', 'Unit Test'), essay: MS.L('서술형', 'Written Task'), solo: MS.L('서술형 연습', 'Written Practice'), eqao: MS.L('기말 (EQAO 평가 방식)', 'Final (EQAO style)'), mid: MS.L('중간고사', 'Midterm Exam'), final: MS.L('기말고사', 'Final Exam') };
   /* 시험지는 앱의 말과 따로 고름. f 를 그 말로 실행 */
+  /* 지금 보는 문제의 말. 시험지는 앱과 다른 말일 수 있어서(문제만 영어) 위쪽 한/EN 단추는 시험지의 말을 따름 */
+  const onPaper = () => !!(session && session.paper && location.hash === '#/play');
+  const shownLang = () => (onPaper() ? session.lang : db.lang);
+  /* 시험지의 말 바꾸기. 말마다 글 길이가 달라도 보던 문제 자리를 지킴 */
+  function turnPaper(lang) {
+    const s = session, y = window.scrollY, q = app.querySelector('.pq'), above = !q || q.getBoundingClientRect().top > 80;
+    s.lang = db.paper = lang; save(); header(); redraw(s); if (above) window.scrollTo(0, y); saveDraft();
+  }
   const within = (lang, f) => { const was = db.lang; db.lang = lang || was; try { return f(); } finally { db.lang = was; } };
   const total = p => Object.values(MS.paperMarks(p)).reduce((a, b) => a + b, 0);
   const paperKey = s => 'P2|' + s.type + '|' + s.code + '|' + (s.course || '') + '|' + s.n;
@@ -681,7 +689,7 @@
     each('[data-key]', b => { b.onclick = () => markAi(jobs[+b.dataset.key]); });
     /* 한꺼번에 몰리지 않게 둘씩. 키나 잔액이 문제면 나머지는 보내지 않음 */
     on('aiall', () => { const todo = jobs.filter(j => !(s.aiNote && s.aiNote[j.first])), list = todo.length ? todo : jobs.slice(); const next = async () => { while (list.length && session === s && s.state === 'mark') { const j = list.shift(); await markAi(j); if (/^(key|credit|net)$/.test((aiRuns.get(s) || {})[j.first])) list.length = 0; } }; next(); next(); });
-    on('plang', () => { const y = window.scrollY; s.lang = s.lang === 'en' ? 'ko' : 'en'; db.paper = s.lang; save(); paperView(); window.scrollTo(0, y); });
+    on('plang', () => turnPaper(s.lang === 'en' ? 'ko' : 'en'));
     on('pprint', () => window.print());
     on('pquit', () => { saveDraft(); go(s.back); });
     on('phand', () => { const blank = s.mc.filter(v => v === null).length + p.sa.filter((_, i) => !(s.text['s' + i] || '').trim()).length + parts.filter((_, i) => !(s.text['l' + i] || '').trim()).length; if (blank && !confirm(T('화면에 답을 쓰지 않은 문제가 ' + blank + '개 있어요. 종이에 풀었다면 괜찮아요. 제출할까요?', blank + ' questions have no answer on screen. That is fine if you used paper. Submit?'))) return; handIn(); });
@@ -828,7 +836,8 @@
     const pic = e.target.closest('svg.pic:not(.trophy)'); if (!pic || pic.closest('button,summary')) return;
     const box = document.createElement('div'); box.className = 'zoom'; box.innerHTML = pic.outerHTML + '<p>' + T('아무 곳이나 누르면 닫혀요', 'Tap anywhere to close') + '</p>'; document.body.appendChild(box);
   });
-  document.getElementById('lang').onclick = () => { db.lang = db.lang === 'ko' ? 'en' : 'ko'; save(); header(); if (location.hash === '#/play') play(); else route(); };
+  /* 앱과 시험지를 함께 바꿈. 시험지 안의 🌐 단추는 문제만 바꿈 */
+  document.getElementById('lang').onclick = () => { db.lang = db.paper = shownLang() === 'ko' ? 'en' : 'ko'; if (onPaper()) { turnPaper(db.lang); return; } save(); header(); if (location.hash === '#/play') play(); else route(); };
   gradeTab = db.users[db.cur].grade || 2;
   document.getElementById('user').onchange = e => { db.cur = +e.target.value; gradeTab = db.users[db.cur].grade || 2; save(); stop(); session = null; go('#/'); };
   /* 공식표는 접어 두어도 인쇄에는 항상 나오게: 인쇄하는 동안만 펼침 */
