@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.37.0 - 2027-01-02
+- 채점 방법을 셋으로 정리하고 "내 기록"에 "채점 설정 (부모님)"을 만들었어요. 1 앱 채점은 늘 켜져 있고, 2 부모님이 Claude API 키를 넣으면 시험지에서 바로 AI 선생님이 기준마다 충족과 부족, 까닭, 성취 수준을 채점해 주고, 3 복사해서 붙여넣기 버튼은 점수가 애매한 문제를 확인할 때 쓰고 끌 수도 있어요. 처음에는 돈이 들지 않는 1과 3만 켜져 있어요. 키는 그 브라우저에만 저장되고 학습 기록이나 파일에는 들어가지 않아요. AI 채점은 부모님 계정에 요금이 나와요 / Marking now has three ways, with new “Marking settings (for parents)” in My Log. 1: the app’s own marking is always on. 2: with a parent’s Claude API key, an AI teacher marks right on the test paper, item by item, with reasons and achievement levels. 3: the copy-and-paste button is for checking problems with an unclear score, and can be turned off. Only 1 and 3, which are free, are on at first. The key stays in that browser only and never goes into study records or files. AI marking is billed to the parent’s account
+
 ## v1.36.0 - 2027-01-02
 - 풀이 문제를 내면 앱이 채점 기준으로 먼저 채점해요. 쓴 답에서 기준마다 필요한 식, 값, 낱말을 찾아 미리 표시하고 "앱이 찾음", "직접 확인", "못 찾음"으로 알려 줘요. 식은 모양이 달라도 값이 같으면 알아봐요. 계산이 맞지 않아 보이는 줄도 짚어 줘요. 말로 쓴 설명은 앱이 놓칠 수 있으니 확인한 뒤 마무리하세요. 결과와 기록에 앱의 1차 점수가 함께 남아요. 인터넷이나 AI를 쓰지 않아요 / The app now marks written answers first, using the marking guide. It looks for each item’s formula, value or key words, ticks what it finds, and labels every item “found”, “check this” or “not found”. Equal formulas count even in another form, and lines with a likely calculation slip are pointed out. It can miss explanations in words, so check before you finish. The app’s first score is kept in the results and history. No internet or AI is used
 - 답칸에서 바로 "제출하기"를 누르면 기호판이 사라지며 화면이 밀려 한 번에 눌리지 않던 것을 고침 / Fixed: pressing “Submit” straight from an answer line could miss, because the page moved as the math keys closed

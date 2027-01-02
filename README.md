@@ -12,6 +12,7 @@
 - 온타리오 평가 방식의 서술형, 단원 시험(중1~고3은 단원마다 10회), 중간고사, 기말고사(갈래별 구성, 회차마다 응용·심화 문제, 성취 수준 1~4, 9학년은 EQAO 방식, 고정 회차 + 랜덤, 인쇄 가능), 오답노트, 학습 기록
 - 풀이 문제의 1차 채점: 제출하면 앱이 채점 기준마다 식(값으로 비교), 수, 낱말을 답에서 찾아 먼저 표시. 정하지 못한 기준은 *직접 확인*. 인터넷과 AI를 쓰지 않음 (`js/premark.js`)
 - 서술형 답 *AI에게 채점 받기*: 문제, 채점 기준, 모범 답안, 내 답을 복사하고 붙여넣는 방법을 보여 준 뒤 브라우저의 Gemini를 엶. 붙여넣기는 학생이 직접. API를 쓰지 않음 (`js/aimark.js`). 채점 글은 OCDSB 절차 PR.584.CUR의 수준·백분율 표와 온타리오 수학 성취도 표를 따름
+- *채점 설정 (부모님)*: 내 기록 메뉴. 1 앱 채점(늘 켜짐), 2 부모 API 키로 앱 안에서 AI 채점 (`js/aikey.js`), 3 복사해서 붙여넣기 버튼 켜고 끄기
 - 답칸의 수학 기호판 (`js/mathpad.js`): 기호, 분수, 극한 등을 눌러 넣고 교과서 모양으로 미리 봄. 답은 `29/30`, `lim(x→3)` 같은 글로 저장
 - 단원별 캐나다(온타리오) 과목 표시 (주제 기준 참고용)
 - 학생 기록은 **그 브라우저에만** 저장
@@ -38,9 +39,17 @@ git tag v1.0.0 && git push origin v1.0.0
 3. 웹 주소 만들기: Settings → Pages → Deploy from a branch → `main` / root
    (무료 계정은 Public 저장소에서만 Pages 사용 가능)
 
+## AI 채점: 부모 API 키
+내 기록 → *채점 설정*에 어른이 자기 Claude API 키를 넣으면 시험지에서 AI 채점을 받습니다. Claude는 [미성년자용 서비스 지침](https://support.claude.com/en/articles/9307344-responsible-use-of-anthropic-s-models-guidelines-for-organizations-serving-minors)의 보호 장치를 갖추면 청소년 앱에 쓸 수 있습니다.
+
+- 키는 그 브라우저의 `localStorage`(`mathstudy.ai`)에만 저장하고 `api.anthropic.com`으로만 보냅니다. 학습 기록, 시험지 임시 저장, 오답 파일에는 넣지 않습니다. 같은 `eggdadgwun.github.io` 주소의 다른 사이트 코드도 읽을 수 있는 자리이니, 이 앱 전용 키에 사용 한도와 만료일을 두세요.
+- 보내는 것: 문제, 채점 기준과 모범 답안, 아이가 쓴 답. 이름, 나이, 학습 기록은 보내지 않습니다.
+- 보호 장치: 어른이 켜야만 동작, AI가 채점했다는 안내, 수학 채점만 하고 나이에 맞게 답하도록 한 지시문, 자유 대화 없음.
+- 거절된 요청은 Anthropic이 정한 다른 모델이 대신 답합니다(`fallbacks`). 기본 모델은 `claude-opus-5-6`이며 설정에서 Sonnet으로 바꿀 수 있습니다.
+
 ## Gemini로 문제 추가하기 (부모님 전용)
 Gemini API 약관은 18세 이상만 API를 쓸 수 있고, 18세 미만이 접속할 가능성이 있는 앱에서의 사용을 금지합니다
-(https://ai.google.dev/gemini-api/terms). 그래서 아이가 쓰는 화면은 API를 호출하지 않고, 어른이 부모용 화면에서 자기 키로 문제를 만들어 검토한 뒤 추가합니다.
+(https://ai.google.dev/gemini-api/terms). 그래서 아이가 쓰는 화면은 Gemini API를 호출하지 않고, 어른이 부모용 화면에서 자기 키로 문제를 만들어 검토한 뒤 추가합니다.
 부모용 화면도 같은 웹 주소 안에 있으니 약관에 맞게 쓰는지는 보호자가 판단하세요.
 무료 등급은 입력 내용이 Google 제품 개선에 쓰일 수 있으니 아이 이름 등 개인정보를 넣지 마세요.
 
@@ -80,4 +89,4 @@ node tests/test.mjs
 ```
 
 ---
-**English:** Static bilingual math study app (Korean grades 7–12). Open `index.html`. The student app never calls an AI API; a parent can use `tools/parent.html` or `tools/generate.mjs` with their own key to make reviewed Gemini questions.
+**English:** Static bilingual math study app (Korean grades 7–12). Open `index.html`. The student app calls an AI API (Claude) only if a parent adds their own key in My Log → Marking settings; a parent can use `tools/parent.html` or `tools/generate.mjs` with their own key to make reviewed Gemini questions.
