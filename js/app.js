@@ -570,9 +570,9 @@
         x.pts.map((v, m) => '<label class="pt"><input type="checkbox" data-pt="' + k + '.' + m + '"' + (s.pts[k][m] ? ' checked' : '') + (done ? ' disabled' : '') + '> <span>' + fmt(v) + '</span></label>').join('') +
         (app1 ? '' : '<div class="lvs" data-lv="' + k + '"><b>' + T('수준', 'Level') + '</b>' + MS.LEVELS.map((v, i) => '<button data-to="' + i + '" class="' + (got === i ? 'on' : '') + '"' + (done ? ' disabled' : '') + '><b>' + (i || 'R') + '</b><span>' + esc(P(v)) + '</span></button>').join('') + '</div>') + (q.key ? MS.moreFig(q.key, db.lang) : '') + '</div>');
     };
-    /* AI에게 채점 받기: 글을 복사하고 Gemini 를 새 창으로 엶. 붙여넣기는 학생이 직접 */
+    /* AI에게 채점 받기: 누르면 글을 복사하고 붙여넣는 방법을 먼저 보여 줌. Gemini 는 그 안내에 있는 버튼으로 엶 (새 탭이 바로 뜨면 안내를 못 봄) */
     const asks = [];
-    const askAi = (q, first) => own(() => '<div class="ai"><div><a class="btn" data-ai="' + (asks.push(() => MS.aiMark(q, q.parts.map((_, j) => s.text['l' + (first + j)]), s.lang, home)) - 1) + '" href="' + MS.AI_URL + '" target="_blank" rel="noopener noreferrer">🤖 ' + T('AI에게 채점 받기', 'Get AI feedback') + '</a><button data-aicopy="' + (asks.length - 1) + '">📋 ' + T('글만 복사', 'Copy only') + '</button></div><small>' + T('문제, 채점 기준, 내 답을 복사하고 Gemini를 열어요. 거기에 붙여넣으면 OCDSB의 성취 수준(R, 1~4)으로 채점해 줘요.', 'Copies the problem, marking guide and your answer, then opens Gemini. Paste it there to be marked with the OCDSB achievement levels (R, 1 to 4).') + '</small><div class="aibox" role="status"></div></div>');
+    const askAi = (q, first) => own(() => '<div class="ai"><button data-ai="' + (asks.push(() => MS.aiMark(q, q.parts.map((_, j) => s.text['l' + (first + j)]), s.lang, home)) - 1) + '">🤖 ' + T('AI에게 채점 받기', 'Get AI feedback') + '</button><small>' + T('Gemini에 붙여넣으면 OCDSB의 성취 수준(R, 1~4)으로 채점해 줘요.', 'Paste into Gemini to be marked with the OCDSB achievement levels (R, 1 to 4).') + '</small><div class="aibox" role="status"></div></div>');
     const longHtml = (list, t, d) => (list.length ? PL(() => head(t, d, list) + list.map(q => {
       const first = k + 1, one = q.parts.length === 1, mk1 = x => '<span class="nb">' + marks(MS.partMarks(x)) + ' ' + cat(x.cat) + '</span>'; no++;
       return '<div class="pq long"><p class="stem"><b>' + no + '.</b> ' + fmt(q.q) + (one ? ' ' + mk1(q.parts[0]) : '') + '</p>' + (q.said ? '<p class="said">' + fmt(q.said) + '</p>' : '') + figure(q) + q.parts.map((x, j) => {
@@ -607,19 +607,24 @@
     each('[data-pt]', b => { b.onchange = () => { const [i, j] = b.dataset.pt.split('.').map(Number); s.pts[i][j] = b.checked; s.lvl[i] = null; show(i); recount(); }; });
     each('[data-lv] button', b => { b.onclick = () => { const i = +b.parentNode.dataset.lv; s.lvl[i] = +b.dataset.to; show(i); recount(); }; });
     each('[data-sa]', b => { b.onchange = () => { s.sa[+b.dataset.sa] = b.checked; recount(); }; });
-    /* 링크를 누르는 그 순간에 복사해야 새 창도 막히지 않음. 복사가 안 되면 창을 열지 않고 글을 보여 줌 */
+    const touch = matchMedia('(pointer: coarse)').matches, key = k => '<kbd>' + k + '</kbd>', ctrl = /Mac/.test(navigator.platform) ? '⌘' : 'Ctrl';
     const aiNote = (b, ok, text) => {
       const box = b.closest('.ai').querySelector('.aibox'), blank = /\[(화면에 쓰지|Not typed)/.test(text);
-      box.innerHTML = '<p><b>' + (ok ? '✅ ' + T('복사했어요. AI 대화창에 붙여넣고 보내세요.', 'Copied. Paste it into the AI chat and send it.') : '⚠️ ' + T('자동으로 복사하지 못했어요. 아래 글을 직접 복사해 붙여넣으세요.', 'Could not copy automatically. Copy the text below and paste it yourself.')) + '</b></p><ul>' +
-        (blank ? '<li>' + T('화면에 쓰지 않은 답이 있어요. 종이에 푼 사진도 함께 올리세요.', 'Some answers are not typed. Attach a photo of your work on paper too.') + '</li>' : '') +
-        (s.state === 'mark' ? '<li>' + T('AI의 설명을 읽고, 내 답을 다시 보며 위의 채점 기준에 직접 표시하세요.', 'Read the feedback, check your answer again, then tick the marking guide above yourself.') + '</li>' : '') +
-        '<li>' + T('AI도 틀릴 수 있으니 점수는 참고만 하세요.', 'AI can be wrong, so treat its score as a guide only.') + '</li><li>' + T('ChatGPT나 Claude에 붙여넣어도 돼요. 이름 같은 개인정보는 쓰지 마세요.', 'You can paste it into ChatGPT or Claude too. Do not add your name or other personal details.') + '</li><li>' + T('Gemini는 나이 제한이 있어요(만 13세 이상, 나라마다 달라요). 열리지 않으면 부모님께 부탁하세요.', 'Gemini has an age limit (13 or older, varies by country). If it does not open for you, ask a parent.') + '</li></ul>' +
-        '<details' + (ok ? '' : ' open') + '><summary>' + T('복사한 글 보기', 'See the text') + '</summary><pre tabindex="0">' + esc(text) + '</pre></details>' + (ok ? '' : '<p><a class="btn" href="' + MS.AI_URL + '" target="_blank" rel="noopener noreferrer">' + T('Gemini 열기', 'Open Gemini') + '</a></p>');
+      const paste = touch ? T('입력칸을 <b>길게 눌러 “붙여넣기”</b>를 고르고 <b>보내기</b>를 눌러요.', '<b>Press and hold</b> the message box, choose <b>Paste</b>, then tap <b>Send</b>.') : T('입력칸을 누르고 ' + key(ctrl) + ' + ' + key('V') + ' 로 붙여넣은 다음 ' + key('Enter') + ' 를 눌러요.', 'Click the message box, press ' + key(ctrl) + ' + ' + key('V') + ' to paste, then press ' + key('Enter') + '.');
+      box.innerHTML = '<p><b>' + (ok ? '✅ ' + T('채점을 부탁하는 글을 복사했어요. 이제 이렇게 하세요.', 'The marking request is copied. Now do this.') : '⚠️ ' + T('자동으로 복사하지 못했어요. 맨 아래 글을 직접 복사한 다음 이렇게 하세요.', 'Could not copy automatically. Copy the text at the bottom yourself, then do this.')) + '</b></p><ol>' +
+        '<li>' + T('아래 버튼으로 Gemini를 열어요. 빈 대화창이 나와요.', 'Open Gemini with the button below. An empty chat appears.') + '</li><li>' + paste + '</li>' +
+        (blank ? '<li>' + T('화면에 쓰지 않은 답이 있어요. 종이에 푼 사진도 함께 올려요.', 'Some answers are not typed. Attach a photo of your work on paper too.') + '</li>' : '') +
+        '<li>' + (s.state === 'mark' ? T('채점이 나오면 여기로 돌아와 위의 기준에 직접 표시해요.', 'When the feedback appears, come back here and tick the marking guide above yourself.') : T('채점이 나오면 읽고 내 답과 견주어 봐요.', 'When the feedback appears, compare it with your answer.')) + '</li></ol>' +
+        '<p><a class="btn go" href="' + MS.AI_URL + '" target="_blank" rel="noopener noreferrer">' + (touch ? T('Gemini 열기 (열리면 직접 붙여넣기)', 'Open Gemini (then paste it yourself)') : T('Gemini 열기 (열리면 ' + ctrl + '+V)', 'Open Gemini (then press ' + ctrl + '+V)')) + '</a></p>' +
+        '<small>' + T('AI도 틀릴 수 있으니 점수는 참고만 하세요. ChatGPT나 Claude에 붙여넣어도 돼요. 이름 같은 개인정보는 쓰지 마세요. Gemini는 나이 제한이 있어요(만 13세 이상, 나라마다 달라요). 열리지 않으면 부모님께 부탁하세요.', 'AI can be wrong, so treat its score as a guide only. ChatGPT or Claude work too. Do not add your name or other personal details. Gemini has an age limit (13 or older, varies by country). If it does not open for you, ask a parent.') + '</small>' +
+        '<details' + (ok ? '' : ' open') + '><summary>' + T('복사한 글 보기', 'See the text') + '</summary><pre tabindex="0">' + esc(text) + '</pre></details>';
+      /* 그사이 다른 것을 복사했을 수 있으니 열 때 한 번 더 복사 */
+      if (ok) box.querySelector('.go').onclick = () => { copyText(text); };
+      box.scrollIntoView({ block: 'nearest' });
     };
-    each('[data-ai],[data-aicopy]', b => { b.onclick = e => {
-      const text = asks[+(b.dataset.ai || b.dataset.aicopy)](), ok = copyText(text);
+    each('[data-ai]', b => { b.onclick = () => {
+      const text = asks[+b.dataset.ai](), ok = copyText(text);
       if (ok) { aiNote(b, true, text); return; }
-      e.preventDefault();
       (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => true, () => false).then(done => { aiNote(b, done, text); });
     }; });
     on('plang', () => { const y = window.scrollY; s.lang = s.lang === 'en' ? 'ko' : 'en'; db.paper = s.lang; save(); paperView(); window.scrollTo(0, y); });
